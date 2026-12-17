@@ -1,0 +1,32 @@
+# The production system, version 1. Every later change (a week of the scenario, an injected
+# fault, a release candidate) is a small diff on top of this file, so "what changed" is always
+# one readable list. Loaded by llm_evals.system_config.
+
+name: v1
+docs:
+  snapshots: [A]          # which docs snapshots are in the index
+  current: A              # pages from other snapshots are marked superseded
+chunking:
+  max_words: 300          # about 400 tokens
+  min_words: 25
+embedder:
+  model: BAAI/bge-small-en-v1.5
+search:
+  keyword: true           # BM25 leg
+  vector: true            # dense leg
+  candidates: 20          # per leg, before fusion
+  rrf_k: 60
+reranker:
+  enabled: true
+  model: cross-encoder/ms-marco-MiniLM-L6-v2
+  top_n: 5
+gate:
+  min_score: 0.0          # reranker score below which the assistant refuses; calibrated at M3
+prompt:
+  version: answer_v1
+generator:
+  model: groq:openai/gpt-oss-120b   # placeholder until the M1 bake-off picks the winner
+  temperature: 0
+  max_tokens: 600
+citations:
+  strict: true            # every cited source must be one of the retrieved chunks

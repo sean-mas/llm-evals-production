@@ -1,0 +1,27 @@
+{
+  "purpose": "Model bake-off only (choosing the generator). Hand-written from snapshot A by reading the pages; each key fact was checked against the page text. Not part of the golden set and not used for any other result.",
+  "snapshot": "A",
+  "match": "whole words, case-insensitive; 'a|b' = either",
+  "questions": [
+    {"id": "bo-01", "question": "Which management groups sit under the Platform management group in the Azure landing zone accelerator?", "key_facts": ["management", "connectivity", "identity"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-02", "question": "Where do I place workloads that need hybrid connectivity to the corporate network through the hub?", "key_facts": ["corp"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-03", "question": "What happens to landing zones that are canceled?", "key_facts": ["decommissioned", "30-60|30 to 60|30–60"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-04", "question": "Which platform subscription hosts the Azure Monitor Logs workspace and the Azure Automation account?", "key_facts": ["management"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-05", "question": "Which subscription hosts Azure Firewall and the Azure DNS private zones?", "key_facts": ["connectivity"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-06", "question": "How deep should our management group hierarchy be?", "key_facts": ["three to four|3 to 4|3-4|four levels|4 levels", "flat"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-07", "question": "What are the design principles of an Azure landing zone?", "key_facts": ["subscription democratization", "policy-driven governance", "single control and management plane", "application-centric", "azure-native"], "source": "ready/landing-zone/design-principles.md", "answerable": true},
+    {"id": "bo-08", "question": "Which design areas does the Azure landing zone conceptual architecture cover?", "key_facts": ["billing", "identity", "network", "resource organization", "security", "management", "governance", "automation|devops"], "source": "ready/landing-zone/design-areas.md", "answerable": true},
+    {"id": "bo-09", "question": "What is the only mandatory variable of the Azure landing zones Terraform module?", "key_facts": ["root_parent_id"], "source": "ready/landing-zone/deploy-landing-zones-with-terraform.md", "answerable": true},
+    {"id": "bo-10", "question": "Which Terraform module should I use to deploy the platform resources of our landing zone?", "key_facts": ["caf-enterprise-scale|azure landing zones terraform module"], "source": "ready/landing-zone/deploy-landing-zones-with-terraform.md", "answerable": true},
+    {"id": "bo-11", "question": "What is the most important rule when planning IP address spaces for Azure and on-premises?", "key_facts": ["overlap|overlapping|non-overlapping"], "source": "ready/azure-best-practices/plan-for-ip-addressing.md", "answerable": true},
+    {"id": "bo-12", "question": "When should we choose a Virtual WAN topology?", "key_facts": ["regions", "branch|sd-wan", "transitive"], "source": "ready/azure-best-practices/define-an-azure-network-topology.md", "answerable": true},
+    {"id": "bo-13", "question": "How should sandbox subscriptions be organized and governed?", "key_facts": ["sandbox|sandboxes", "isolated|less restrictive"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-14", "question": "Which policy initiative do the landing zone accelerators assign to the intermediate root management group by default?", "key_facts": ["microsoft cloud security benchmark"], "source": "ready/control-mapping/security-control-mapping.md", "answerable": true},
+    {"id": "bo-15", "question": "What is the Identity subscription used for?", "key_facts": ["domain services|ad ds"], "source": "ready/landing-zone/design-area/resource-org-management-groups.md", "answerable": true},
+    {"id": "bo-16", "question": "What does the subscription democratization principle mean?", "key_facts": ["units of management|unit of management", "business"], "source": "ready/landing-zone/design-principles.md", "answerable": true},
+    {"id": "bo-17", "question": "How much does a three-node AKS cluster cost per month in West Europe?", "key_facts": [], "source": null, "answerable": false},
+    {"id": "bo-18", "question": "How do I set up an AWS Control Tower landing zone?", "key_facts": [], "source": null, "answerable": false},
+    {"id": "bo-19", "question": "Which Python web framework is best for a REST API?", "key_facts": [], "source": null, "answerable": false},
+    {"id": "bo-20", "question": "How do I reset my Microsoft 365 password?", "key_facts": [], "source": null, "answerable": false}
+  ]
+}

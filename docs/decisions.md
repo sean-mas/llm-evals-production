@@ -7,6 +7,10 @@ Each choice with an alternative: what, why, what was not picked.
 | 2026-12-17 | System under test is a new RAG system | The 135M fine-tuning hybrid scored 0.28 on its stress set; no team would ship it | Reusing the fine-tuning system |
 | 2026-12-17 | Azure landing zone docs (CAF "Ready") | Mirrors the owner's earlier work; real drift between versions; CC BY 4.0 | Kubernetes docs; GitLab handbook; synthetic policies |
 | 2026-12-17 | Commit the extracted corpus (2.4 MB of Markdown) | Reproducible without cloning a 1 GB repo; pinned by commit and hash | Fetch at run time |
-| 2026-12-17 | Langfuse self-hosted in Docker Compose, UI on port 3100 | One command for anyone; 3000 is taken by course containers | Langfuse Cloud |
+| 2026-12-17 | Langfuse self-hosted in Docker Compose, UI on port 3200 | One command for anyone; 3000 (Grafana) and 3100 (capstone Langfuse) are taken locally | Langfuse Cloud |
 | 2026-12-17 | Internal services have no host ports | Avoid clashes with course containers (5432, 6379, 9000); smaller attack surface | Official compose ports |
 | 2026-12-17 | Generator by bake-off of free hosted models | "It has to be good" becomes a measured choice | Local 3–8B model; picking Gemini without measuring |
+| 2026-12-17 | Pin Langfuse server to 4.100.0 (not the floating `4` tag) | The local `4` tag was an older 4.45 image (pulled by another project) that rejects scores from Python SDK 5.3; pinning also keeps the other project's image untouched | Floating tag; downgrading the SDK |
+| 2026-12-17 | Citation check accepts `[S2]` and `【S2】` | gpt-oss writes CJK brackets; rejecting them would score a formatting habit as a grounding failure | Forcing one format in the prompt only |
+| 2026-12-17 | Hybrid search: BM25 + bge-small-en-v1.5 vectors, reciprocal rank fusion, ms-marco MiniLM cross-encoder reranker | Standard, small, runs on a laptop; exact names (policy and module names) need the keyword leg | Vector only; a larger reranker (slower on CPU) |
+| 2026-12-17 | Bake-off scored on rules only | The judge is not checked against human labels until M3; an unchecked judge would pick the model | Judge-scored bake-off |

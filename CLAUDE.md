@@ -13,6 +13,10 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | Lint and format | `uv run ruff format . && uv run ruff check .` |
 | Show paths, snapshots and which secrets are set | `uv run evals config` |
 | Re-extract docs snapshots A and B into `data/docs/` | `uv run evals snapshot` |
+| Chunk, embed and load the configured snapshots into Qdrant (cached) | `uv run evals index` |
+| Ask one question (trace goes to Langfuse; `--model groq:...` to override, `--json` for the full record) | `uv run evals ask "..."` |
+| Model bake-off on `data/dev/bakeoff.json` (e.g. `groq:openai/gpt-oss-120b gemini:...`), writes `reports/bakeoff.md` | `uv run evals bakeoff MODEL...` |
+| HTTP API on localhost:8000 (`POST /ask`, `GET /health`) | `uv run evals serve` |
 | Start the stack (Langfuse, Qdrant) | `docker compose up -d` |
 | Stop the stack | `docker compose down` (add `-v` to wipe traces) |
 
@@ -20,9 +24,9 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 
 | Service | Host port | Note |
 |---|---|---|
-| Langfuse UI | 3100 | 3000 is taken by course containers; login from `.env` (`LANGFUSE_INIT_USER_*`) |
+| Langfuse UI | 3200 | 3000 is Grafana (course), 3100 is the capstone's Langfuse; login from `.env` (`LANGFUSE_INIT_USER_*`) |
 | MinIO (Langfuse uploads) | 9190 | |
-| Qdrant | 6333 | |
+| Qdrant | 6333 | `QDRANT_URL` in `.env`; without it the index lives in memory (tests, CI) |
 | Postgres, ClickHouse, Redis | none | internal Docker network only |
 
 ## When you are...
@@ -30,6 +34,8 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | When you are... | Rule | Open |
 |---|---|---|
 | starting a milestone | Read `docs/adlc/intent.md` and `plan.md`; one PR per milestone, squash-merged after CI is green | `docs/adlc/` |
+| changing how the system behaves | Edit `config/system.yaml` (the production version) or pass an override dict; never hard-code settings. Every run records the config fingerprint | `src/llm_evals/system_config.py` |
+| changing the prompt | New file `prompts/answer_vN.md`, never edit an old one; switch via `prompt.version` | `prompts/` |
 | touching `data/docs/` | Only through `evals snapshot`; commits are pinned in `data/snapshots.json`; tests check the manifests | `src/llm_evals/snapshots.py` |
 | adding a CLI command or workflow | Add it to this file in the same PR; `tests/test_claude_md.py` fails otherwise | this file |
 | calling a model API | Free tiers only; cache every call; never print keys; judge must be a different family from the generator | `.env.example` |
@@ -54,6 +60,6 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 
 ## Status
 
-- 2026-12-17: M0 in progress: repo, corpus (A: 122 pages, B: 101 pages), Langfuse stack, ADLC docs.
-- Next: M1 (the assistant itself) and the model bake-off.
+- 2026-12-17: M0 merged (repo, corpus A: 122 pages, B: 101 pages, Langfuse on 3200, ADLC docs). M1 built: assistant, traces, bake-off on Groq models.
+- Next: Gemini bake-off row, pick generator, M2 golden set.
 - Open: owner's Gemini API key (needed for the bake-off).

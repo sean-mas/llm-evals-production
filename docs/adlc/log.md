@@ -11,3 +11,20 @@ Append-only. One entry per run, decision or surprise: date, milestone, what was 
 - **Surprise:** the drift is bigger than planned. Besides the Terraform page (removed when AVM became the default), Azure AD pages were renamed to Microsoft Entra and whole sections (`enterprise-scale/`, `azure-best-practices/` naming and subscriptions pages) were removed or moved. Good for W2; the version-sensitive slice will be drawn from the diff.
 - **Box moved:** none (no model yet).
 - **Next:** M1.
+
+## 2026-12-17 · M0 · stack surprises
+
+- **Port:** 3100 was already taken by the owner's capstone Langfuse; this project's Langfuse runs on 3200.
+- **Version:** the local `langfuse:4` image was an older 4.45 (pulled by that capstone). It accepted traces but rejected every score from Python SDK 5.3 ("Bad request"). Pinned this project to 4.100.0; the capstone's image is untouched.
+
+## 2026-12-17 · M1 · the assistant and the bake-off
+
+- **Intent:** a production-style RAG system worth evaluating, and a measured choice of generator.
+- **Done:** heading-based chunking (932 chunks from snapshot A, median 133 words), hybrid search (BM25 + bge-small-en-v1.5 in Qdrant, reciprocal rank fusion), ms-marco MiniLM cross-encoder reranker (top 20 → 5), evidence gate, versioned prompt, LLM client for Gemini, Groq, Cloudflare and Ollama with a disk cache and a replay-only mode, citation check, Langfuse traces with status and superseded-citation scores, FastAPI. Every setting lives in `config/system.yaml`; changes are override dicts with a fingerprint.
+- **Bake-off (rules rung, 20 dev questions, Groq models; Gemini pending the owner's key):** key facts gpt-oss-120b 0.91, Qwen 3.8 27B 0.78, gpt-oss-20b 0.78; decision accuracy 0.95 / 1.00 / 0.90; all three refused all 4 out-of-scope questions. Numbers in `reports/bakeoff.md`.
+- **Surprise 1, grader bug:** the first scores were 0.78 / 0.72 / 0.69. Reading the zero-score answers showed the models write non-breaking hyphens ("application‑centric", U+2011) and my whole-word rule missed them. Fixed with text normalisation plus a test; re-scored from cache. Lesson for the README: read failing answers before trusting a metric.
+- **Surprise 2, citation format:** gpt-oss cites as 【S2】, not [S2]. The citation check now accepts both, otherwise a formatting habit would count as a grounding failure.
+- **Surprise 3, retriever is the bottleneck:** the page each question was written from is in the top 5 for only 11 of 16 questions, the same for every model. Misses cluster on the management-group page (one large table). Models still answered some of those from other pages. This is the retriever box, not the generator; it goes into M3's launch check.
+- **Throughput:** Groq free tier is 8K tokens/minute; with ~1.4K tokens per question that is about 4 questions a minute per model.
+- **Box moved:** retriever (found as the limiting part), grader (rule bug fixed).
+- **Next:** Gemini in the bake-off; pick the generator; M2 golden set.

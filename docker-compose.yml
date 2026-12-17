@@ -1,11 +1,11 @@
 # The whole stack on one machine: `docker compose up -d`.
 # Langfuse (traces and scores) is a trimmed copy of Langfuse's official self-hosting compose file:
-# the AI gateway is left out, and only the web UI (3100), MinIO uploads (9190) and Qdrant (6333)
+# the AI gateway is left out, and only the web UI (3200), MinIO uploads (9190) and Qdrant (6333)
 # are reachable from the host. Everything else stays on the internal Docker network.
 # All credentials are local demo values from .env; change them before exposing anything.
 
 x-langfuse-env: &langfuse-env
-  NEXTAUTH_URL: http://localhost:${LANGFUSE_PORT:-3100}
+  NEXTAUTH_URL: http://localhost:${LANGFUSE_PORT:-3200}
   DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres
   SALT: ${LANGFUSE_SALT}
   ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY}
@@ -45,7 +45,7 @@ x-langfuse-depends: &langfuse-depends
 
 services:
   qdrant:
-    image: qdrant/qdrant:v1.15.0
+    image: qdrant/qdrant:v1.20.4
     restart: unless-stopped
     ports:
       - 127.0.0.1:6333:6333
@@ -53,18 +53,18 @@ services:
       - qdrant_data:/qdrant/storage
 
   langfuse-worker:
-    image: docker.langfuse.com/langfuse/langfuse-worker:${LANGFUSE_IMAGE_TAG:-4}
+    image: docker.langfuse.com/langfuse/langfuse-worker:${LANGFUSE_IMAGE_TAG:-4.100.0}
     restart: unless-stopped
     depends_on: *langfuse-depends
     environment:
       <<: *langfuse-env
 
   langfuse-web:
-    image: docker.langfuse.com/langfuse/langfuse:${LANGFUSE_IMAGE_TAG:-4}
+    image: docker.langfuse.com/langfuse/langfuse:${LANGFUSE_IMAGE_TAG:-4.100.0}
     restart: unless-stopped
     depends_on: *langfuse-depends
     ports:
-      - 127.0.0.1:${LANGFUSE_PORT:-3100}:3000
+      - 127.0.0.1:${LANGFUSE_PORT:-3200}:3000
     environment:
       <<: *langfuse-env
       NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET}
