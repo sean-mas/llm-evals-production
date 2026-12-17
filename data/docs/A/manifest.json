@@ -1,0 +1,741 @@
+{
+  "snapshot": "A",
+  "commit": "e06616c02",
+  "date": "2024-08-30",
+  "source": "https://github.com/MicrosoftDocs/cloud-adoption-framework",
+  "license": "CC-BY-4.0",
+  "pages": [
+    {
+      "path": "ready/azure-best-practices/ai-machine-learning-enterprise-security.md",
+      "title": "Machine learning enterprise security",
+      "words": 3098,
+      "sha256": "ec9ce5164443f7a9c7f917711c1f473ffd59855a7b3d63f6e588b9f5833c1880"
+    },
+    {
+      "path": "ready/azure-best-practices/ai-machine-learning-mlops.md",
+      "title": "Machine learning operations",
+      "words": 3871,
+      "sha256": "149e138e93f5b5e9ed23cafbc849827b62600f2ceb3f488603a3b8f8f99b0b99"
+    },
+    {
+      "path": "ready/azure-best-practices/ai-machine-learning-resource-organization.md",
+      "title": "Organize and set up Azure Machine Learning environments",
+      "words": 2122,
+      "sha256": "367aeee28f9d82de5b265efb0873d606da1b03fecd19e14f2b087543a86965b0"
+    },
+    {
+      "path": "ready/azure-best-practices/azure-virtual-network-manager.md",
+      "title": "Azure Virtual Network Manager in Azure landing zones",
+      "words": 1037,
+      "sha256": "b977e67281716b9f6161a1eeb4fae965107c37e9fb38fd1b526ba840cbb0f278"
+    },
+    {
+      "path": "ready/azure-best-practices/connectivity-to-azure-paas-services.md",
+      "title": "Connectivity to Azure PaaS services",
+      "words": 596,
+      "sha256": "cea2594ef278fc38d3879e93fe9ffae6e3d714d72851d7501b40c5236e03d973"
+    },
+    {
+      "path": "ready/azure-best-practices/connectivity-to-azure.md",
+      "title": "Connectivity to Azure",
+      "words": 615,
+      "sha256": "7d33fce94be12b0cd022ef13790261364ca185706e679dec0b393276402d1809"
+    },
+    {
+      "path": "ready/azure-best-practices/connectivity-to-other-providers-oci.md",
+      "title": "Connectivity to Oracle Cloud Infrastructure",
+      "words": 619,
+      "sha256": "58737e7f5e08f7daae770c0508f7e03ca61f5eedfaf1c19f0142f284afa62ad7"
+    },
+    {
+      "path": "ready/azure-best-practices/connectivity-to-other-providers.md",
+      "title": "Connectivity to other cloud providers",
+      "words": 640,
+      "sha256": "1efa09307516c2b35393944a18a71185c979e9e4d1f7f1a5fbeb4e2179c5f87f"
+    },
+    {
+      "path": "ready/azure-best-practices/define-an-azure-network-topology.md",
+      "title": "Define an Azure network topology",
+      "words": 360,
+      "sha256": "066291d8bfb7a5b544d9d4ff9d5f7a7f764781abff128e3a0faca0c1b67aa58b"
+    },
+    {
+      "path": "ready/azure-best-practices/define-network-encryption-requirements.md",
+      "title": "Define network encryption requirements",
+      "words": 337,
+      "sha256": "eac3e03f898ec945cb10f87edc1d2a995068343b19de0d1a461f6ec94d4d4778"
+    },
+    {
+      "path": "ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md",
+      "title": "DNS for on-premises and Azure",
+      "words": 449,
+      "sha256": "920a48e37404d18a19a20b23155ace5d419052bb4ceeeddcab0cb816b33b7626"
+    },
+    {
+      "path": "ready/azure-best-practices/hub-spoke-network-topology.md",
+      "title": "Hub-and-spoke network topology",
+      "words": 1135,
+      "sha256": "13d24389487a8c20dd1be10a4115f5de5b348671f3cd4f3db1c4d5118027f2af"
+    },
+    {
+      "path": "ready/azure-best-practices/initial-subscriptions.md",
+      "title": "Create your initial Azure subscriptions",
+      "words": 390,
+      "sha256": "ad10a8c0efb261bc6d508332d45c896cfa6817fe9f3c96022e7449d8207116b4"
+    },
+    {
+      "path": "ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md",
+      "title": "Limit cross-tenant private endpoint connections in Azure",
+      "words": 1722,
+      "sha256": "c41508926ff92cad26e8671b9d2b594119b04455dc8ec9ccfaad228e18c54544"
+    },
+    {
+      "path": "ready/azure-best-practices/naming-and-tagging.md",
+      "title": "Develop your naming and tagging strategy for Azure resources",
+      "words": 401,
+      "sha256": "2d4b49a17b6fdbb337297cba0def48c36b534588668d2468ebf6af7ab2da3b62"
+    },
+    {
+      "path": "ready/azure-best-practices/optimize-ai-machine-learning-cost.md",
+      "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+      "words": 3688,
+      "sha256": "d1947ee513d3ddd899ba9f390d85212bb2f8da48b587f87f16a8356d41daa8e1"
+    },
+    {
+      "path": "ready/azure-best-practices/perimeter-networks.md",
+      "title": "Perimeter networks",
+      "words": 1421,
+      "sha256": "0de28336609ff14052c659cab66e5c5ed9eb6454b81c264030b1ac402bbcf157"
+    },
+    {
+      "path": "ready/azure-best-practices/plan-for-app-delivery.md",
+      "title": "Plan for application delivery",
+      "words": 364,
+      "sha256": "7940dd86b69a32550a9db8a395781b1710b1d5d1f206471ce996ddbf54ddc86b"
+    },
+    {
+      "path": "ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md",
+      "title": "Plan for inbound and outbound internet connectivity",
+      "words": 901,
+      "sha256": "1803a05bcbc53b7770a8be7ed818c6063615e861f7540d574eda23a4698ca12a"
+    },
+    {
+      "path": "ready/azure-best-practices/plan-for-ip-addressing.md",
+      "title": "Plan for IP addressing",
+      "words": 1913,
+      "sha256": "d520d3f0bb79ebcfa4ae2243dc9b7c7e2d2121630b40f67db5da2f6d0522bd73"
+    },
+    {
+      "path": "ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md",
+      "title": "Plan for landing zone network segmentation",
+      "words": 575,
+      "sha256": "3d1486122f284cfc49f0db8cb3dfb743ec250bcdf582b7bfdd3074b6455f254e"
+    },
+    {
+      "path": "ready/azure-best-practices/plan-for-traffic-inspection.md",
+      "title": "Plan for traffic inspection",
+      "words": 539,
+      "sha256": "5bd406996f4e9a56cda22010d6931400279f01251f5593997191aa9bfc366fc8"
+    },
+    {
+      "path": "ready/azure-best-practices/plan-for-virtual-machine-remote-access.md",
+      "title": "Plan for virtual machine remote access",
+      "words": 927,
+      "sha256": "68e4df4122853ad657a29137a3edf08986e84f3012a9fd962edcf78a3a000291"
+    },
+    {
+      "path": "ready/azure-best-practices/private-link-and-dns-integration-at-scale.md",
+      "title": "Private Link and DNS integration at scale",
+      "words": 3457,
+      "sha256": "16bbcbfd81121df74fdb457f496bd525d10935d66f646772327633425bea24d5"
+    },
+    {
+      "path": "ready/azure-best-practices/resource-abbreviations.md",
+      "title": "Abbreviation recommendations for Azure resources",
+      "words": 2069,
+      "sha256": "7808283628ed40cf0d51754346a07ace736af1e845359addc080db3fed61822e"
+    },
+    {
+      "path": "ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md",
+      "title": "Resource naming and tagging decision guide",
+      "words": 1474,
+      "sha256": "c10e91f70dd94b82033298416e402fd7dd7e43673e85a19078ddea893f481386"
+    },
+    {
+      "path": "ready/azure-best-practices/resource-naming.md",
+      "title": "Define your naming convention",
+      "words": 1985,
+      "sha256": "6eabd6ad6d3a5f6653881425606719771659fd614b2c7f4a1c18b0258c3383d3"
+    },
+    {
+      "path": "ready/azure-best-practices/resource-tagging.md",
+      "title": "Define your tagging strategy",
+      "words": 654,
+      "sha256": "9ca4adfcfb44a3d1b94f94c6eae77a93b981491fe5524b53249c81f185160915"
+    },
+    {
+      "path": "ready/azure-best-practices/scale-subscriptions.md",
+      "title": "Create additional subscriptions to scale your Azure environment",
+      "words": 476,
+      "sha256": "882d59896017dfd46e68b624586001a0b20a6e9a6cbb7b47c56bc8a6c5e972d6"
+    },
+    {
+      "path": "ready/azure-best-practices/track-costs.md",
+      "title": "Track costs across business units, environments, or projects",
+      "words": 1270,
+      "sha256": "bbfe89192f69f693480daa8f7e110a99f0fab0debe8a2efcd37fedbcb96da63b"
+    },
+    {
+      "path": "ready/azure-best-practices/traditional-azure-networking-topology.md",
+      "title": "Traditional Azure networking topology",
+      "words": 1828,
+      "sha256": "43a3c2791d8703fffa40cda31b2ff34098c308bad2b73098f6c3b3e561e79959"
+    },
+    {
+      "path": "ready/azure-best-practices/virtual-wan-network-topology.md",
+      "title": "Virtual WAN network topology",
+      "words": 1240,
+      "sha256": "5777d9acf31d4d0895a6bd0267027ffe8fcef6bb847eeb3b2e8c67ae9ebb6122"
+    },
+    {
+      "path": "ready/azure-setup-guide/govern-org-compliance.md",
+      "title": "Governance, security, and compliance in Azure",
+      "words": 468,
+      "sha256": "c1921c645ac661f418bfbf9709a433857ed13e983eae848bae04923f21c48379"
+    },
+    {
+      "path": "ready/azure-setup-guide/index.md",
+      "title": "Azure setup guide overview",
+      "words": 262,
+      "sha256": "2eb9ad2d9f4834abe0cf525948c0cb38aa5c742f5fe53605a9640d66541023c8"
+    },
+    {
+      "path": "ready/azure-setup-guide/manage-access.md",
+      "title": "Manage access to your Azure environment with Azure role-based access control",
+      "words": 315,
+      "sha256": "c7c99afef239f32a0a1c02b5bf33d9767676f9b32d7f548b8c46cb740a645a4d"
+    },
+    {
+      "path": "ready/azure-setup-guide/manage-costs.md",
+      "title": "Manage costs and billing for your Azure resources",
+      "words": 355,
+      "sha256": "f9ed9f994be26d7477408d87684dcb78b3dda0724d75cccf6a53b0fed4a88e26"
+    },
+    {
+      "path": "ready/azure-setup-guide/monitoring-reporting.md",
+      "title": "Monitoring and reporting in Azure",
+      "words": 1046,
+      "sha256": "fcb48406df871e76f00c1828ad7684351de9791906f1a24fe617312c493a5252"
+    },
+    {
+      "path": "ready/azure-setup-guide/organize-resources.md",
+      "title": "Organize your Azure resources effectively",
+      "words": 1182,
+      "sha256": "3254386bbcc2e21698958084ac2b52257accce8f736f9e03dc0010f47e8e6f5d"
+    },
+    {
+      "path": "ready/azure-setup-guide/regions.md",
+      "title": "Select Azure regions",
+      "words": 2941,
+      "sha256": "8b655ec86495adb591a22a027d98b0a5a703b5f6b22c45e5c1e5ae3be64445b6"
+    },
+    {
+      "path": "ready/azure-setup-guide/staying-current.md",
+      "title": "Stay current with Azure",
+      "words": 369,
+      "sha256": "123093e4b8537a69345a6d3bb942f9ee3081dea25d1c02ce5a50558029c2a477"
+    },
+    {
+      "path": "ready/considerations/automation.md",
+      "title": "Automation",
+      "words": 1520,
+      "sha256": "a5e3f78fbda10463443070832391df2088364560847c1ffd9fed430239bed559"
+    },
+    {
+      "path": "ready/considerations/development-strategy-development-lifecycle.md",
+      "title": "Development lifecycle",
+      "words": 1332,
+      "sha256": "487f0f19904f80f990ed0386c1996ee628d532c1d5e41fc980e5db520b23d72e"
+    },
+    {
+      "path": "ready/considerations/development-strategy-test-driven-development.md",
+      "title": "Test-driven development for Azure Landing Zones",
+      "words": 1553,
+      "sha256": "9aab1633d35c7b0b7a17289e022158413bb00b7a9b58c17afdb0661617674097"
+    },
+    {
+      "path": "ready/considerations/devops-principles-and-practices.md",
+      "title": "DevOps considerations",
+      "words": 1386,
+      "sha256": "916af3d05be85f9173089166df288d2944415761a09e817224989a42ea7a934a"
+    },
+    {
+      "path": "ready/considerations/devops-teams-topologies.md",
+      "title": "DevOps teams topologies",
+      "words": 1039,
+      "sha256": "70cdbe4c253e4a42f87e45b7c0c984438aef5359ce5cb397dd9a9239a026a04c"
+    },
+    {
+      "path": "ready/considerations/devops-toolchain.md",
+      "title": "DevOps toolchain",
+      "words": 1738,
+      "sha256": "dbebcb517dc426282461bc3968166fa765f724fdafb93b8e0e12e8a39da702f4"
+    },
+    {
+      "path": "ready/considerations/environments.md",
+      "title": "Environments",
+      "words": 660,
+      "sha256": "41803dcb8af56bc3945ff45d516017c6400b3c705927b3d0fd98282395e7315a"
+    },
+    {
+      "path": "ready/considerations/fundamental-concepts.md",
+      "title": "Azure fundamental concepts",
+      "words": 1180,
+      "sha256": "ae9df8375bf986e682b79d1a3c21401b23ae19255735db6343c4e2529307b744"
+    },
+    {
+      "path": "ready/considerations/index.md",
+      "title": "Expand your landing zone",
+      "words": 241,
+      "sha256": "cc66b3c62ba355740ec4d6a98ca4cd55e38cc3f6fddfdbd90951d38fa8e3bc4c"
+    },
+    {
+      "path": "ready/considerations/infrastructure-as-code.md",
+      "title": "Infrastructure as Code",
+      "words": 1480,
+      "sha256": "b3a8ea6c7ee4a74f81cdcf8ebbd638d23a19b15769e3b9e2226b2e7935d4a088"
+    },
+    {
+      "path": "ready/considerations/landing-zone-governance.md",
+      "title": "Improve landing zone governance",
+      "words": 192,
+      "sha256": "c107804b39f81ac7a72bd90e2522f69e0c1b2296ba098e68e1198f55f3839491"
+    },
+    {
+      "path": "ready/considerations/landing-zone-operations.md",
+      "title": "Improve Azure landing zone operations",
+      "words": 924,
+      "sha256": "970e8ea9ce327b454045a683414345d4d34c98eda0aadcdff33a5d188c292fc4"
+    },
+    {
+      "path": "ready/considerations/landing-zone-security.md",
+      "title": "Improve landing zone security",
+      "words": 1439,
+      "sha256": "964382bf10a05209a2130453672d48e5451e9b75d3d02f6b90a567d7e8b07fdc"
+    },
+    {
+      "path": "ready/considerations/regions.md",
+      "title": "Landing zone regions",
+      "words": 1881,
+      "sha256": "47bb251eca61e571d5826ba7dabff48252de76902a82d493924a1bb33b04211a"
+    },
+    {
+      "path": "ready/considerations/roles.md",
+      "title": "Recommended Azure role-based access control",
+      "words": 1077,
+      "sha256": "e70032e59630adbb34bf833d49b4f05f4b0dc78097c2b4b95b5b7e792185f2d0"
+    },
+    {
+      "path": "ready/considerations/sandbox-environments.md",
+      "title": "Landing zone sandbox environments",
+      "words": 1066,
+      "sha256": "ac4d744bc95946ff69fcb640d173d675fc672f69d4cdaed764ebc9a6afdcb723"
+    },
+    {
+      "path": "ready/considerations/security-considerations-overview.md",
+      "title": "DevOps security considerations overview",
+      "words": 862,
+      "sha256": "f074a480cdf52aa548c831902bbb70c6649ce38bb84011be0d8284fcc575b262"
+    },
+    {
+      "path": "ready/considerations/security-considerations-tools.md",
+      "title": "Role-based access control for DevOps tools",
+      "words": 920,
+      "sha256": "928ae8efa84169e099f072cbbe972a671542e82740ae2bec94de773f9ce54da1"
+    },
+    {
+      "path": "ready/control-mapping/security-control-mapping.md",
+      "title": "Security control mapping with Azure landing zones",
+      "words": 2139,
+      "sha256": "68e4a6d61fad5cbc7482f4645be138373b7e392ebf314b03a59ad2d3b77fa82b"
+    },
+    {
+      "path": "ready/enterprise-scale/dine-guidance.md",
+      "title": "Adopt policy-driven guardrails",
+      "words": 2579,
+      "sha256": "de25a46a8e83dce4508fb0e7d5feb1055a3d04d8fdf69714e5cf473be8d18e5a"
+    },
+    {
+      "path": "ready/enterprise-scale/faq.md",
+      "title": "Azure landing zone frequently asked questions (FAQ)",
+      "words": 1777,
+      "sha256": "eef95d6ae3ec5c4fa27737cc56e433a35ab443da1733050ed3b7d81943b9b3b5"
+    },
+    {
+      "path": "ready/enterprise-scale/implementation.md",
+      "title": "Cloud Adoption Framework enterprise-scale landing zones in Azure",
+      "words": 294,
+      "sha256": "25443ed1dc56d40d47ddeecc1caf32c29f16c679270014db20590f6f3e9202de"
+    },
+    {
+      "path": "ready/enterprise-scale/index.md",
+      "title": "Start with Cloud Adoption Framework enterprise-scale landing zones",
+      "words": 376,
+      "sha256": "cf31d4ac2d9e4cdb3b0781a99b0610ba0eaa51875ee6f4a174e8fad22d5470e8"
+    },
+    {
+      "path": "ready/enterprise-scale/scenario-specific-enterprise-scale-landing-zones.md",
+      "title": "Scenario-specific enterprise-scale landing zones in Azure",
+      "words": 265,
+      "sha256": "e4e359de662b90c9bba8f4ca0cee5f2c27c65b90d9083e5f9c0865de6ca4a278"
+    },
+    {
+      "path": "ready/enterprise-scale/testing-approach.md",
+      "title": "Testing approach for Azure landing zones",
+      "words": 1757,
+      "sha256": "93e01d09c862d0a5fbd02779cc4f27b54fb7660c172fec4473f670ef694b2859"
+    },
+    {
+      "path": "ready/enterprise-scale/transition.md",
+      "title": "",
+      "words": 1204,
+      "sha256": "0434328abaa29136886aa2b5ab0f3d966fdad65f3d65034e5d4331ee9be0f82e"
+    },
+    {
+      "path": "ready/index.md",
+      "title": "Prepare for cloud adoption",
+      "words": 183,
+      "sha256": "bfce8944a452684b827f7ce229355db8ef80271c10dbca3676fd9ddbef748dcf"
+    },
+    {
+      "path": "ready/landing-zone/align-approach-duplicate-brownfield-audit-only.md",
+      "title": "Scenario- Transition an environment by duplicating a landing zone management group",
+      "words": 519,
+      "sha256": "79af01ec613f14dbae6c818c8f487f7fdf4372b48a8133ca0e9d60f1eb97dc60"
+    },
+    {
+      "path": "ready/landing-zone/align-scenario-multiple-management-groups.md",
+      "title": "Scenario- Transition management groups to the Azure landing zone conceptual architecture",
+      "words": 697,
+      "sha256": "7f39d9c69e5889ebd14e696dd042b646dcc82716c52aac9ad1b73460507ce07c"
+    },
+    {
+      "path": "ready/landing-zone/align-scenario-regional-org.md",
+      "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+      "words": 797,
+      "sha256": "89d08a886dbaf6277845c59a0b56afff60eb4af320c5e57d5571d98fed4bcad4"
+    },
+    {
+      "path": "ready/landing-zone/align-scenario-single-subscription.md",
+      "title": "Scenario- Transition a single subscription with no management groups to the Azure landing zone conceptual architecture",
+      "words": 657,
+      "sha256": "6a92c6a88c069cf1336fff47e78c248aebfca80113b75fd581ae25d3b6daa0dd"
+    },
+    {
+      "path": "ready/landing-zone/brownfield-considerations.md",
+      "title": "Brownfield landing zone considerations",
+      "words": 748,
+      "sha256": "b00e391f3440899e62685852239d545bea2595317b228f618b6c1f7889c52e7a"
+    },
+    {
+      "path": "ready/landing-zone/deploy-landing-zones-with-terraform.md",
+      "title": "Deploy Azure landing zones by using Terraform",
+      "words": 2346,
+      "sha256": "7428a0ec5b4d20e833bd8d617b102ed3c9f98b6d8065dbe16cb0d68081a4c2a9"
+    },
+    {
+      "path": "ready/landing-zone/design-area/azure-ad-define.md",
+      "title": "Define Microsoft Entra tenants",
+      "words": 620,
+      "sha256": "cdd23e2749c7e17fe060c080c56c405aecdd976ff0ac82d22e2bcb673c36f106"
+    },
+    {
+      "path": "ready/landing-zone/design-area/azure-billing-ad-tenant.md",
+      "title": "Azure billing offers and Active Directory tenants",
+      "words": 325,
+      "sha256": "d7e48b9710ae808937a1272aab62639ad877a87c7e1eae01dace69979ce4f74d"
+    },
+    {
+      "path": "ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md",
+      "title": "Cloud Solution Provider service",
+      "words": 452,
+      "sha256": "601111bbd0a737f61c91c9e7e040d2f799c3f3b9deabd8cfdde2702f97f7a714"
+    },
+    {
+      "path": "ready/landing-zone/design-area/azure-billing-enterprise-agreement.md",
+      "title": "Azure Enterprise Agreement enrollment design area guidance",
+      "words": 915,
+      "sha256": "c99ddb7fdf5e90883eb0fb09cb7927f2f1c21b4bb7a7073d055f594c574543d6"
+    },
+    {
+      "path": "ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md",
+      "title": "Microsoft customer agreement and Microsoft Entra tenants",
+      "words": 579,
+      "sha256": "30e9f8f601433abe3223ba2c2499ce37d137521dda7f5334eea843185ba8945d"
+    },
+    {
+      "path": "ready/landing-zone/design-area/encryption-and-keys.md",
+      "title": "Encryption and key management in Azure",
+      "words": 522,
+      "sha256": "74994fe36602db7b815e87bc065e06efae5e17d8d916e471d59ff4214cd7950d"
+    },
+    {
+      "path": "ready/landing-zone/design-area/governance.md",
+      "title": "Azure governance design area",
+      "words": 1604,
+      "sha256": "bc0f19c25683feeeeba3968ffd10547a5396a6e529dab2d250922e74de6a1493"
+    },
+    {
+      "path": "ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md",
+      "title": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones",
+      "words": 2141,
+      "sha256": "6c91e81e2ec71cd47d16d00589d0daff8b5444b6445e9e590b6d2d3474c44c36"
+    },
+    {
+      "path": "ready/landing-zone/design-area/identity-access-application-access.md",
+      "title": "Application identity and access management",
+      "words": 1678,
+      "sha256": "2c41854241b40b7fd0c0ef4db5cfa30030fa90dd30840e45eda070cf308b3f81"
+    },
+    {
+      "path": "ready/landing-zone/design-area/identity-access-landing-zones.md",
+      "title": "Landing zone identity and access management",
+      "words": 4168,
+      "sha256": "fa9b24efea3ddc01fa959f5c6a24314afc899ba5e8f002440231b13836a268e6"
+    },
+    {
+      "path": "ready/landing-zone/design-area/identity-access.md",
+      "title": "Azure identity and access management design area",
+      "words": 791,
+      "sha256": "1e1bdf74eb954224a30d7a8af449ff98a3370e319460713d4ae5c50f0a658ae3"
+    },
+    {
+      "path": "ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md",
+      "title": "Keep your Azure landing zone up to date",
+      "words": 470,
+      "sha256": "1d2c2ea435edb29f8630a35b31e6c572bc75de065f7098d293496f694b8169f4"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management-application-environments.md",
+      "title": "Manage application development environments in Azure landing zones",
+      "words": 2022,
+      "sha256": "42da8752350d058745cd35526280306885e2270bdc907452c006bb87dad8e6c4"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md",
+      "title": "Business continuity and disaster recovery",
+      "words": 585,
+      "sha256": "d5dedc84acdfd77d711855e1d1e584d9271d47381516435ca2ffe7271ea1e729"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management-monitor.md",
+      "title": "Monitor Azure platform landing zone components",
+      "words": 1095,
+      "sha256": "9595e26f89519162bcfcc7321c2e6d103fac4cdb7305a1b9bd17c78bc49d5db4"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management-operational-compliance.md",
+      "title": "Operational compliance considerations",
+      "words": 433,
+      "sha256": "6657e23b6bc1aa8314e2131dd89923fc9c6e34eaa0bbb9f24262d5a413b38a75"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management-platform.md",
+      "title": "Inventory and visibility considerations",
+      "words": 1038,
+      "sha256": "99f5b26ada5530cdb0c87f49cfe230aed55504c73b3a9c626dec9bfedad49d4a"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management-workloads.md",
+      "title": "Azure workload management and monitoring",
+      "words": 462,
+      "sha256": "2b851e3ca7a44bec8785533de0936f8932503520e4ac4e61d603afb75b8f47c5"
+    },
+    {
+      "path": "ready/landing-zone/design-area/management.md",
+      "title": "Management for Azure environments",
+      "words": 760,
+      "sha256": "2ad55be4efbc4311e7442069cd9dd076fa7817bb4db730be3169b532047e8b1c"
+    },
+    {
+      "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+      "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+      "words": 1059,
+      "sha256": "97b1b86bfc5ebaea18ea86a324d89201c8fabdbad8c79c09e67e080472a8a238"
+    },
+    {
+      "path": "ready/landing-zone/design-area/multi-tenant/automation.md",
+      "title": "Automate Azure landing zones across multiple tenants",
+      "words": 1208,
+      "sha256": "7ccb336aaef81874694dcda9648ace78f6cde85e2fcc74c1e96e214759a8967f"
+    },
+    {
+      "path": "ready/landing-zone/design-area/multi-tenant/canary.md",
+      "title": "Azure landing zones canary approach with multiple tenants",
+      "words": 232,
+      "sha256": "772d59d5b689d6f27fa8b90eac4f7bf70133fd97e19845aa2ddcdc7e86168334"
+    },
+    {
+      "path": "ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md",
+      "title": "Considerations and recommendations for multi-tenant Azure landing zone scenarios",
+      "words": 1867,
+      "sha256": "5f475352d189e52d8c253667a687d756a3c6fd1c6a954a2b7f76e7c16c8b0528"
+    },
+    {
+      "path": "ready/landing-zone/design-area/multi-tenant/lighthouse.md",
+      "title": "Azure Lighthouse usage in Azure landing zones multi-tenant scenarios",
+      "words": 410,
+      "sha256": "a3896aadd33fdf5b4898f8495e5b4155dce1126999e58a9a527594a1394e63f8"
+    },
+    {
+      "path": "ready/landing-zone/design-area/multi-tenant/overview.md",
+      "title": "Azure landing zones and multiple Microsoft Entra tenants",
+      "words": 1132,
+      "sha256": "be9b7b48520edc45495e1c35c7f0d5313ce6d4bb23cc183ba67c2d8416cae25e"
+    },
+    {
+      "path": "ready/landing-zone/design-area/multi-tenant/scenarios.md",
+      "title": "Scenarios for multiple Microsoft Entra tenants",
+      "words": 1506,
+      "sha256": "863bdcd65dcce1494d319b97e12efbece59fcbf9600cc4af1fd2036898bc85ed"
+    },
+    {
+      "path": "ready/landing-zone/design-area/network-topology-and-connectivity.md",
+      "title": "Overview of network topology and connectivity for Azure",
+      "words": 831,
+      "sha256": "0dc0cb57f96fdfdfefd94d5f39484e3fa9f12da0097c4016238b226bb2c00b3c"
+    },
+    {
+      "path": "ready/landing-zone/design-area/platform-automation-devops.md",
+      "title": "Platform automation and DevOps design area",
+      "words": 502,
+      "sha256": "5abc29ae27c54959bd495da4b9ea751766086f74884c128878dae46b42732c4a"
+    },
+    {
+      "path": "ready/landing-zone/design-area/resource-org-management-groups.md",
+      "title": "Management groups",
+      "words": 1548,
+      "sha256": "a07ac9dd8c7ec20a350a5daad2144c8609573072e607fccd99ab831d6ed2832c"
+    },
+    {
+      "path": "ready/landing-zone/design-area/resource-org-subscriptions.md",
+      "title": "Subscription considerations and recommendations",
+      "words": 2065,
+      "sha256": "9c533751fb3efae5a0a8a3f9bb5bfa91f085c9dcd1efb23b1978fedb90c4abcb"
+    },
+    {
+      "path": "ready/landing-zone/design-area/resource-org.md",
+      "title": "Resource organization design area overview",
+      "words": 655,
+      "sha256": "054a9e97db75d11c46edc46596d9870fb1b1128761e687a7c373ad2f27460427"
+    },
+    {
+      "path": "ready/landing-zone/design-area/security-zero-trust.md",
+      "title": "Incorporate Zero Trust practices in your landing zone",
+      "words": 1821,
+      "sha256": "f59285bc9f0ee4a1385e4c38f6d8525ca4e89d6f7fcfa0ef6391d3ba9c005104"
+    },
+    {
+      "path": "ready/landing-zone/design-area/security.md",
+      "title": "Security design in Azure",
+      "words": 1819,
+      "sha256": "87e130ecd31b0723749e81864ecafbd169b3d3be0f15feec0e2bed991e445ad4"
+    },
+    {
+      "path": "ready/landing-zone/design-area/service-enablement-framework.md",
+      "title": "Service enablement framework",
+      "words": 844,
+      "sha256": "8b7e455d2ca36a77fb985cf92b143a54300d6f0ff74bc920839d730383afbcd1"
+    },
+    {
+      "path": "ready/landing-zone/design-area/subscription-vending-product-lines.md",
+      "title": "Establish common subscription vending product lines",
+      "words": 3882,
+      "sha256": "2aa7aaf0bd84cb3250cc4be0bf2676059a8eb2e3d96eb07165f0687cb4bcb782"
+    },
+    {
+      "path": "ready/landing-zone/design-area/subscription-vending.md",
+      "title": "Subscription vending",
+      "words": 1930,
+      "sha256": "69fe9c1529d1d40d33d653e93d6bbbf991f5c8cd106cfe735a0c5958e456c331"
+    },
+    {
+      "path": "ready/landing-zone/design-area/update-custom-policies.md",
+      "title": "Update Azure landing zone custom policies",
+      "words": 1412,
+      "sha256": "74f363ec2c215df557b245242487cea9b22ee7efa19e869ec9079742969d5f60"
+    },
+    {
+      "path": "ready/landing-zone/design-areas.md",
+      "title": "Azure landing zone design areas",
+      "words": 718,
+      "sha256": "bdeca56a5b6b3ae0c268eff9ea0e1bf66e73628a66392282a831a92952e8a3ed"
+    },
+    {
+      "path": "ready/landing-zone/design-principles.md",
+      "title": "Azure landing zone design principles",
+      "words": 1074,
+      "sha256": "ee8d343603c8164f483c3b45f7485283f93a4eaaa4ce564f8d1596df21cce75c"
+    },
+    {
+      "path": "ready/landing-zone/implementation-options.md",
+      "title": "Landing zone implementation options",
+      "words": 800,
+      "sha256": "06d90de20c7dc5a3de56a84535446bf5a430802f65ef2cb701acf682bb86f672"
+    },
+    {
+      "path": "ready/landing-zone/index.md",
+      "title": "What is an Azure landing zone?",
+      "words": 943,
+      "sha256": "95e5a925fcb4c4cf832a77608f921577eb507e1ef1e06443d427404a82d46a22"
+    },
+    {
+      "path": "ready/landing-zone/isv-landing-zone.md",
+      "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+      "words": 3517,
+      "sha256": "c04dbea567096e218a009b11993c4a44cbf46def566dae023c0a2292ada1f409"
+    },
+    {
+      "path": "ready/landing-zone/landing-zone-journey.md",
+      "title": "Journey toward the target architecture",
+      "words": 483,
+      "sha256": "725dc59a6ac67b15e9f108084480e73899fddb1818ee4362f5c2bed3546d3570"
+    },
+    {
+      "path": "ready/landing-zone/landing-zone-multinational.md",
+      "title": "Modify an Azure landing zone architecture to meet requirements across multiple locations",
+      "words": 1802,
+      "sha256": "d4310c0726a7651317ecbf0e161652be65b435f9e76f7e4dc92bd6e20a1d930b"
+    },
+    {
+      "path": "ready/landing-zone/partner-landing-zone.md",
+      "title": "Get help building a landing zone",
+      "words": 840,
+      "sha256": "cc96ebb8c42441099c97b4032bd0855f9ede9053509e53b9504d8a8768d0126c"
+    },
+    {
+      "path": "ready/landing-zone/sovereign-landing-zone.md",
+      "title": "Sovereignty considerations for Azure landing zones",
+      "words": 1331,
+      "sha256": "240ed659a81a41dfd88ffd42e583dc4ce3688f0bfa837dc4d00dfa728f557de4"
+    },
+    {
+      "path": "ready/landing-zone/tailoring-alz.md",
+      "title": "Tailor the Azure landing zone architecture",
+      "words": 1509,
+      "sha256": "4afb6cca64a539a9912ebd402baaef2d28e5101d349b75ce8892026479dc4639"
+    },
+    {
+      "path": "ready/policy-management/enterprise-policy-as-code.md",
+      "title": "Advanced Azure Policy management",
+      "words": 676,
+      "sha256": "653bd38caf471efb11fb264d75418607929027b964e9b73343403261a8e05876"
+    },
+    {
+      "path": "ready/suggested-skills.md",
+      "title": "Skills readiness path during the readiness phase of a migration journey",
+      "words": 829,
+      "sha256": "ae115e4039d84ebfca0d1360600b1170c7fe8af2d0bf437606dfa9bd055eb7df"
+    }
+  ]
+}

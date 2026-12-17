@@ -1,0 +1,20 @@
+{
+  "source": {
+    "repo": "https://github.com/MicrosoftDocs/cloud-adoption-framework",
+    "license": "CC-BY-4.0",
+    "paths": ["docs/ready"],
+    "published_at": "https://learn.microsoft.com/azure/cloud-adoption-framework/"
+  },
+  "snapshots": {
+    "A": {
+      "commit": "e06616c02",
+      "date": "2024-08-30",
+      "why": "Launch snapshot: before Azure Verified Modules replaced the caf-enterprise-scale Terraform module as the recommended way to deploy."
+    },
+    "B": {
+      "commit": "0b1ab7ca7",
+      "date": "2026-12-16",
+      "why": "Refresh snapshot: AVM is the default; Azure AD pages renamed to Microsoft Entra; some pages removed or moved."
+    }
+  }
+}

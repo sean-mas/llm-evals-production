@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Partial git clones of the source docs; the extracted corpus in data/docs/ is committed.
+data/raw/
+# Model and index caches
+artifacts/
+storage/
+.DS_Store
