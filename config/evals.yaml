@@ -1,0 +1,7 @@
+# How the system is evaluated (not part of the system itself). Chosen by the owner 2026-12-18.
+judge:
+  model: groq:qwen/qwen3.8-27b    # other maker than the generator (self-preference bias); checked against human labels at M3
+  temperature: 0
+runs:
+  full: golden          # all ~150 golden questions: launch check and release gates only
+  quick: 30             # fixed stratified subset: fault library, drills, weekly checks

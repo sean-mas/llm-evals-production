@@ -25,7 +25,8 @@ gate:
 prompt:
   version: answer_v1
 generator:
-  model: groq:openai/gpt-oss-120b   # placeholder until the M1 bake-off picks the winner
+  model: groq:openai/gpt-oss-120b   # M1 bake-off winner, chosen by the owner 2026-12-18
+  backup: [cloudflare:@cf/openai/gpt-oss-120b]   # same model, other host; only when Groq's daily quota is out
   temperature: 0
   max_tokens: 600
 citations:

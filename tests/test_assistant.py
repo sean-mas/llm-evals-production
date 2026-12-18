@@ -151,3 +151,34 @@ def test_bakeoff_summary_counts_outages_separately():
     s = summarize(rows)
     assert s["api_errors"] == 1 and s["completed"] == 1 and s["fact_coverage"] == 1.0
     assert summarize([{"answerable": True, "status": "error"}]) == {"api_errors": 1, "completed": 0}
+
+
+def test_backup_answers_only_when_primary_quota_is_out(monkeypatch):
+    from llm_evals import llm
+
+    calls = []
+
+    def fake_complete(name, messages, **kw):
+        calls.append(name)
+        if name == "groq:primary":
+            raise llm.QuotaExhausted("out")
+        return llm.Reply("ok [S1]", "m", 1, 1, 0.1, False, served_by=name)
+
+    monkeypatch.setattr(llm, "complete", fake_complete)
+    gen = {"model": "groq:primary", "backup": ["cloudflare:backup"], "temperature": 0, "max_tokens": 10}
+    assert asst.generate(gen, "p").served_by == "cloudflare:backup"
+    assert calls == ["groq:primary", "cloudflare:backup"]
+    with pytest.raises(llm.QuotaExhausted):
+        asst.generate({**gen, "backup": []}, "p")
+
+
+def test_system_config_names_generator_backup_and_a_different_family_judge():
+    import yaml
+
+    from llm_evals import system_config
+    from llm_evals.config import ROOT
+
+    gen = system_config.load()["generator"]
+    judge = yaml.safe_load((ROOT / "config" / "evals.yaml").read_text())["judge"]["model"]
+    assert gen["model"].endswith("gpt-oss-120b") and all(b.endswith("gpt-oss-120b") for b in gen["backup"])
+    assert "gpt-oss" not in judge

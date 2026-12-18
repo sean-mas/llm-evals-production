@@ -61,6 +61,24 @@ def check_citations(text: str, n_sources: int, strict: bool = True) -> tuple[str
     return "answered", "ok", cited
 
 
+def generate(gen: dict, prompt: str) -> llm.Reply:
+    """Primary model first; a backup from config only when the primary's daily quota is used up."""
+    names = [gen["model"], *gen.get("backup", [])]
+    for i, name in enumerate(names):
+        try:
+            return llm.complete(
+                name,
+                [{"role": "user", "content": prompt}],
+                temperature=gen["temperature"],
+                max_tokens=gen["max_tokens"],
+                extra=gen.get("extra"),
+            )
+        except llm.QuotaExhausted:
+            if i == len(names) - 1:
+                raise
+    raise AssertionError("unreachable")
+
+
 class Assistant:
     def __init__(self, config: dict, index: Index, tracer: Tracer | None = None):
         self.config = config
@@ -105,17 +123,16 @@ class Assistant:
                     model_parameters={"temperature": gen["temperature"], "max_tokens": gen["max_tokens"]},
                     metadata={"prompt_version": cfg["prompt"]["version"]},
                 ) as obs:
-                    reply = llm.complete(
-                        gen["model"],
-                        [{"role": "user", "content": prompt}],
-                        temperature=gen["temperature"],
-                        max_tokens=gen["max_tokens"],
-                        extra=gen.get("extra"),
-                    )
+                    reply = generate(gen, prompt)
                     obs.update(
                         output=reply.text,
                         usage_details={"input": reply.prompt_tokens, "output": reply.completion_tokens},
-                        metadata={"cached": reply.cached, "served_model": reply.model},
+                        metadata={
+                            "cached": reply.cached,
+                            "served_model": reply.model,
+                            "served_by": reply.served_by,
+                            "backup_used": reply.served_by != gen["model"],
+                        },
                     )
                 status, reason, cited = check_citations(reply.text, len(hits), cfg["citations"]["strict"])
                 answer = Answer(

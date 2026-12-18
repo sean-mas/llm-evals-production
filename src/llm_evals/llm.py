@@ -2,8 +2,9 @@
 
 A model is named "<provider>:<model>", e.g. "groq:openai/gpt-oss-120b" or "gemini:gemini-flash-latest".
 Every call is cached by (provider, model, messages, params), so re-running a report never spends
-quota twice. There is deliberately no silent fallback to another model: a fault-library case
-injects exactly that failure to show why.
+quota twice. There is no silent fallback: when a provider's daily quota runs out, complete()
+raises QuotaExhausted, and only a backup named in config/system.yaml may answer instead. The
+reply records which provider served it, so every trace and run file shows the switch.
 """
 
 import hashlib
@@ -28,6 +29,10 @@ PROVIDERS = {
 }
 
 
+class QuotaExhausted(RuntimeError):
+    """The provider's daily quota is used up: waiting minutes will not help."""
+
+
 @dataclass
 class Reply:
     text: str
@@ -36,6 +41,7 @@ class Reply:
     completion_tokens: int
     latency_s: float
     cached: bool
+    served_by: str = ""  # "<provider>:<model>" that produced this reply
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -76,7 +82,7 @@ def complete(
     key = cache_key(name, messages, params)
     path = CACHE / key[:2] / f"{key}.json"
     if use_cache and path.exists():
-        return Reply(**{**json.loads(path.read_text()), "cached": True})
+        return Reply(**{"served_by": name, **json.loads(path.read_text()), "cached": True})
     if os.getenv("EVALS_REPLAY_ONLY"):
         raise RuntimeError(f"replay mode: no cached answer for {name} (key {key[:12]})")
     provider, model = split_name(name)
@@ -101,7 +107,10 @@ def complete(
             status = getattr(err, "status_code", None)
             if status not in (429, 500, 502, 503) or attempt == max_attempts - 1:
                 raise
-            retry_after = float(err.response.headers.get("retry-after", 0) or 0)
+            headers = err.response.headers
+            retry_after = float(headers.get("retry-after", 0) or 0)
+            if status == 429 and (retry_after > 300 or headers.get("x-ratelimit-remaining-requests") == "0"):
+                raise QuotaExhausted(f"{name}: daily quota used up (retry in {retry_after:.0f} s)") from err
             time.sleep(min(max(retry_after, 2**attempt), 90))
     usage = resp.usage
     reply = Reply(
@@ -111,6 +120,7 @@ def complete(
         completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
         latency_s=round(time.perf_counter() - start, 3),
         cached=False,
+        served_by=name,
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(reply.to_dict()))

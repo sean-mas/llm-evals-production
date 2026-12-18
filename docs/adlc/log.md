@@ -39,3 +39,10 @@ Append-only. One entry per run, decision or surprise: date, milestone, what was 
 - **Quota (read from Groq response headers):** every Groq model has its own 100 requests/day and 8,000 tokens/minute. The planned ~4,000 generations would take 40 days on one Groq model.
 - **Box moved:** model (choice narrowed), grader (citation parser fixed).
 - **Next:** owner picks the generator given the quota trade-off; then M2.
+
+## 2026-12-18 · M1 · generator chosen
+
+- **Decision (owner):** gpt-oss-120b on Groq answers; the same model on Cloudflare Workers AI is the named backup, used only when Groq returns a daily-quota 429. Judge: Qwen 3.8 27B. Full golden set for launch and release checks only, a 30-question quick set for everything else.
+- **Done:** `QuotaExhausted` (429 with a long retry-after or zero remaining requests) instead of minutes of pointless retries; `generate()` tries the backup and every reply records `served_by`, also in the Langfuse generation metadata (`backup_used`). Tests cover both.
+- **Open check:** "same model on another host" is an assumption, not a fact: hosts can differ in quantization and defaults. Once the Cloudflare token is in, run the bake-off on the backup and compare before trusting it.
+- **Next:** M2 golden set.
