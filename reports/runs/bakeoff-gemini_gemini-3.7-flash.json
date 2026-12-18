@@ -1,0 +1,205 @@
+{
+  "kind": "bakeoff",
+  "model": "gemini:gemini-3.7-flash",
+  "created": "2026-12-18T06:29:22+00:00",
+  "git_sha": "647eb54",
+  "config_fingerprint": "6af03ad3b15d",
+  "dev_set": "bakeoff.json",
+  "rows": [
+    {
+      "id": "bo-01",
+      "answerable": true,
+      "status": "answered",
+      "reason": "ok",
+      "decision_correct": true,
+      "fact_coverage": 1.0,
+      "source_retrieved": true,
+      "latency_s": 27.932,
+      "cached": true,
+      "tokens": 1545,
+      "text": "In the Azure landing zone accelerator, the child management groups that sit under the Platform management group are Management, Connectivity, and Identity [S2].",
+      "trace_id": "79fcd34c1c33e79a4b459af0c049b4dc"
+    },
+    {
+      "id": "bo-02",
+      "answerable": true,
+      "status": "answered",
+      "reason": "ok",
+      "decision_correct": true,
+      "fact_coverage": 1.0,
+      "source_retrieved": false,
+      "latency_s": 12.368,
+      "cached": true,
+      "tokens": 1768,
+      "text": "You should place these workloads in subscriptions under the **Corp management group** [S1]. This management group is intended to host workloads that require traditional IP routing connectivity or hybrid connectivity with the corporate network via the hub in the connectivity subscription [S1]. These workloads form part of the same routing domain and are not exposed directly to the internet [S1].",
+      "trace_id": "2acdd30ca192d58518028630d626eb35"
+    },
+    {
+      "id": "bo-03",
+      "answerable": true,
+      "status": "abstained",
+      "reason": "model: not in the docs",
+      "decision_correct": false,
+      "fact_coverage": 0.0,
+      "source_retrieved": false,
+      "latency_s": 11.446,
+      "cached": true,
+      "tokens": 1014,
+      "text": "NOT IN THE DOCS",
+      "trace_id": "f6e01652d86873e5fff77fa89e8d84ec"
+    },
+    {
+      "id": "bo-04",
+      "answerable": true,
+      "status": "answered",
+      "reason": "ok",
+      "decision_correct": true,
+      "fact_coverage": 1.0,
+      "source_retrieved": true,
+      "latency_s": 46.702,
+      "cached": true,
+      "tokens": 2060,
+      "text": "The dedicated management subscription hosts the Azure Monitor Logs workspace and the Azure Automation account [S1, S2, S5]. This subscription resides in the `Platform` management group [S1, S2, S5].",
+      "trace_id": "eb312dd1258e464cabc0c97691d216e2"
+    },
+    {
+      "id": "bo-05",
+      "answerable": true,
+      "status": "answered",
+      "reason": "ok",
+      "decision_correct": true,
+      "fact_coverage": 1.0,
+      "source_retrieved": false,
+      "latency_s": 27.619,
+      "cached": true,
+      "tokens": 1719,
+      "text": "Private DNS zones are typically hosted centrally in the same Azure subscription where the hub VNet deploys, also referred to as the central networking connectivity subscription [S1, S2]. While Azure Firewall deploys in the hub virtual network, the sources do not explicitly specify the exact subscription hosting Azure Firewall itself [S1, S3].",
+      "trace_id": "02ef7850656c9278a9a576de6b88c444"
+    },
+    {
+      "id": "bo-06",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-07",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-08",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-09",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-10",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-11",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-12",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-13",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-14",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-15",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-16",
+      "answerable": true,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-17",
+      "answerable": false,
+      "status": "abstained",
+      "reason": "gate: weak evidence",
+      "decision_correct": true,
+      "fact_coverage": null,
+      "source_retrieved": null,
+      "latency_s": null,
+      "cached": null,
+      "tokens": 0,
+      "text": "NOT IN THE DOCS",
+      "trace_id": "e55f3266113be706cc71a38ef270d50a"
+    },
+    {
+      "id": "bo-18",
+      "answerable": false,
+      "status": "error",
+      "error": "Error code: 429"
+    },
+    {
+      "id": "bo-19",
+      "answerable": false,
+      "status": "abstained",
+      "reason": "gate: weak evidence",
+      "decision_correct": true,
+      "fact_coverage": null,
+      "source_retrieved": null,
+      "latency_s": null,
+      "cached": null,
+      "tokens": 0,
+      "text": "NOT IN THE DOCS",
+      "trace_id": "16487e9bd4fd63ede2807bc659c7070b"
+    },
+    {
+      "id": "bo-20",
+      "answerable": false,
+      "status": "abstained",
+      "reason": "gate: weak evidence",
+      "decision_correct": true,
+      "fact_coverage": null,
+      "source_retrieved": null,
+      "latency_s": null,
+      "cached": null,
+      "tokens": 0,
+      "text": "NOT IN THE DOCS",
+      "trace_id": "32377d038dc106f9e6b3783b21adca41"
+    }
+  ],
+  "summary": {
+    "fact_coverage": 0.8,
+    "answered_when_answerable": "4/5",
+    "refused_when_out_of_scope": "3/3",
+    "rejected_by_citation_check": 0,
+    "decision_accuracy": 0.875,
+    "median_latency_s": 27.62,
+    "tokens_per_question": 1013,
+    "api_errors": 12,
+    "completed": 8
+  }
+}

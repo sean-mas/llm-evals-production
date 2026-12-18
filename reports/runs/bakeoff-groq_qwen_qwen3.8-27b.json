@@ -1,8 +1,8 @@
 {
   "kind": "bakeoff",
   "model": "groq:qwen/qwen3.8-27b",
-  "created": "2026-12-17T16:10:51+00:00",
-  "git_sha": "89f0453",
+  "created": "2026-12-18T06:22:49+00:00",
+  "git_sha": "647eb54",
   "config_fingerprint": "7ed67ca00a14",
   "dev_set": "bakeoff.json",
   "rows": [
@@ -18,7 +18,7 @@
       "cached": true,
       "tokens": 1604,
       "text": "The Platform management group contains the Management, Connectivity, and Identity child management groups [S2]. The Management group hosts a dedicated subscription for management, monitoring, and security [S2]. The Connectivity group hosts a dedicated subscription for networking resources like Azure Virtual WAN and Azure Firewall [S2]. The Identity group contains a dedicated subscription for identity services such as Active Directory Domain Services or Microsoft Entra Domain Services [S2].",
-      "trace_id": "8ff83c2ba706ef582b264850f549e630"
+      "trace_id": "6a9d01e973473d1f38d1ee6c04a4fb85"
     },
     {
       "id": "bo-02",
@@ -32,7 +32,7 @@
       "cached": true,
       "tokens": 1751,
       "text": "Place workloads that require hybrid connectivity to the corporate network through the hub in the Corp management group [S1]. This management group contains subscriptions for workloads that need traditional IP routing or hybrid connectivity via the hub in the connectivity subscription [S1]. These workloads form part of the same routing domain as the corporate network [S1].",
-      "trace_id": "06ba23205a25a4c796de653afe45f6cd"
+      "trace_id": "d2942a68b0d6449f78e76ef1249babdd"
     },
     {
       "id": "bo-03",
@@ -46,7 +46,7 @@
       "cached": true,
       "tokens": 1045,
       "text": "When a sandbox is canceled, you must remove the owner role-based access control (RBAC) for all sandbox users [S1].",
-      "trace_id": "76c8a1f4553440e0a1d02c8444f67fcb"
+      "trace_id": "57b555b3335da512e2e5d539791d8fd0"
     },
     {
       "id": "bo-04",
@@ -60,7 +60,7 @@
       "cached": true,
       "tokens": 2128,
       "text": "The dedicated management subscription hosts the Azure Monitor Logs workspace and the Azure Automation account [S2]. This subscription is located within the `Management` management group [S2]. It is established to support global management capabilities [S1].",
-      "trace_id": "c5d0e7fbbbe9695bcc2ca6f899e4e56d"
+      "trace_id": "f98b45b88e14b82597ae94ef932bf361"
     },
     {
       "id": "bo-05",
@@ -74,7 +74,7 @@
       "cached": true,
       "tokens": 1688,
       "text": "Azure Firewall is deployed in the hub virtual network (VNet) [S3]. Private DNS zones are typically hosted centrally in the same Azure subscription where the hub VNet deploys [S1].",
-      "trace_id": "4250ebbd30290a566ffb89cd131405d6"
+      "trace_id": "cd1e9225f5e1bf52254b4711d2e59073"
     },
     {
       "id": "bo-06",
@@ -88,7 +88,7 @@
       "cached": true,
       "tokens": 1642,
       "text": "Keep the management group hierarchy reasonably flat, ideally with no more than three to four levels [S1]. A management group tree can support up to six levels of depth, excluding the tenant root and subscription levels [S2]. Avoid complicated hierarchies, as they can require frequent amendment and scale inefficiently [S4].",
-      "trace_id": "50d16714fd1dc8217adf216777cb6ed7"
+      "trace_id": "22d501dd1517ae0b182135f706f66420"
     },
     {
       "id": "bo-07",
@@ -102,7 +102,7 @@
       "cached": true,
       "tokens": 801,
       "text": "The Azure landing zone conceptual architecture is built on a set of core design principles that serve as a compass for design decisions across critical technical domains [S1]. These principles are intentionally aspirational to help you strive for an optimum design of the target architecture [S1]. An Azure landing zone is an environment that follows key design principles across eight design areas to accommodate all application portfolios [S2]. You should use these principles as a guide to realize the benefits of cloud technologies through a cloud-native approach [S1]. Familiarizing yourself with these principles helps you understand their impact and the tradeoffs associated with deviation [S1].",
-      "trace_id": "4f9d5728aa6d7293e1c3dfa58406a190"
+      "trace_id": "77e24ac6e0c30d3ec13ecba4ab5bf7a3"
     },
     {
       "id": "bo-08",
@@ -116,7 +116,7 @@
       "cached": true,
       "tokens": 1147,
       "text": "The Azure landing zone conceptual architecture covers eight design areas: Azure billing and Microsoft Entra tenant, identity and access management, resource organization, network topology and connectivity, security, management, governance, and platform automation and DevOps [S2]. These areas are indicated with the letters \"A\" through \"I\" to illustrate the hierarchy of resource organization [S3]. The architecture represents an opinionated target architecture that serves as a starting point for your implementation [S2].",
-      "trace_id": "4197c61ad0fff65853d3be73f044e70b"
+      "trace_id": "f84ca662103553804eb0270e841665e1"
     },
     {
       "id": "bo-09",
@@ -130,7 +130,7 @@
       "cached": true,
       "tokens": 1389,
       "text": "The only mandatory variable of the Azure landing zones Terraform module is `root_parent_id` [S1].",
-      "trace_id": "dfcf7eb0dc2544ad32f3091dc7b88a17"
+      "trace_id": "fab3636ae064596ca91731dcf47a9db6"
     },
     {
       "id": "bo-10",
@@ -144,7 +144,7 @@
       "cached": true,
       "tokens": 1038,
       "text": "You should use the Azure landing zones Terraform module to deploy the platform resources of your landing zone [S1]. This module provides a rapid implementation of the necessary platform resources to manage Azure landing zones at scale [S1]. It is designed to simplify the deployment of the management group hierarchy, policies, and resources in the connectivity and management subscriptions [S1].",
-      "trace_id": "c2817a0d27647f60609ca809ecd7e78c"
+      "trace_id": "0ce1d5158aa5e1407cae19402769db6d"
     },
     {
       "id": "bo-11",
@@ -158,7 +158,7 @@
       "cached": true,
       "tokens": 2069,
       "text": "The most important rule is to plan for non-overlapping IP address spaces across Azure regions and on-premises locations in advance [S1]. Overlapping IP address spaces creates major contention challenges [S1].",
-      "trace_id": "c0a1d7108a2973551821246d42d80c72"
+      "trace_id": "1950baae0e968005fbfd833bd0587a46"
     },
     {
       "id": "bo-12",
@@ -172,7 +172,7 @@
       "cached": true,
       "tokens": 1650,
       "text": "Choose a Virtual WAN topology if your organization requires global connectivity between virtual networks across several Azure regions and multiple on-premises locations [S1]. It is also the right choice if you intend to use an SD-WAN deployment to integrate a large-scale branch network directly into Azure or require more than 30 branch sites for native IPSec termination [S1]. Additionally, select this topology if you need transitive routing between a virtual private network (VPN) and Azure ExpressRoute [S1]. Virtual WAN is generally recommended for new large or global network deployments where you need global transit connectivity without manually setting up transitive routing [S2].",
-      "trace_id": "813e1b2b2815e5097470598b93f85e77"
+      "trace_id": "67d34f363e47b871783c94aa7ea67b80"
     },
     {
       "id": "bo-13",
@@ -186,7 +186,7 @@
       "cached": true,
       "tokens": 1350,
       "text": "Place the sandbox subscription in the sandbox management group, where Azure policies are created at the management group level for the sandbox to inherit [S4]. You must lightly govern these users and grant them access to all services to prevent shadow IT practices [S1]. Sandboxes often follow the networking configuration of online product lines by not peering to other virtual networks outside the subscription boundary [S2]. Use Azure policy to enforce extra controls that prevent hybrid connectivity to on-premises locations or other unapproved locations [S2]. Your platform team must provide easily accessible, preferably self-service, and automatically approved access to sandbox subscriptions [S2].",
-      "trace_id": "63973a8d4efbe3ecd70401a13a6aec96"
+      "trace_id": "c577d1d9c5d1c2aa003f727d11a191bf"
     },
     {
       "id": "bo-14",
@@ -200,7 +200,7 @@
       "cached": true,
       "tokens": 1862,
       "text": "The Azure landing zone accelerators assign the Microsoft cloud security benchmark policy initiative to the Intermediate Root Management Group by default [S1].",
-      "trace_id": "680fa3d53b0326620c8418c6c8cacdc8"
+      "trace_id": "caad135b53dfeec41b1710a39c7661ea"
     },
     {
       "id": "bo-15",
@@ -214,7 +214,7 @@
       "cached": true,
       "tokens": 1442,
       "text": "The Identity subscription is a dedicated subscription where organizations can deploy identity services such as AD DS domain controllers or Microsoft Entra Connect servers [S2]. It is located in the platform management group and is not delegated to application teams, ensuring isolation and reducing the risk of compromise [S3]. This subscription contains a virtual network peered to the hub virtual network, allowing the platform team to manage it while providing application owners access to identity services [S2]. It serves as a critical security point for both cloud and on-premises environments [S3].",
-      "trace_id": "9c56b1454e8172e4bca1d34454946ab1"
+      "trace_id": "5dc3a65a3e94f21ad18e84515114563e"
     },
     {
       "id": "bo-16",
@@ -228,7 +228,7 @@
       "cached": true,
       "tokens": 1507,
       "text": "Subscription democratization means using subscriptions as units of management to accelerate application migrations and new development [S1]. It involves aligning subscriptions with business needs and providing them to business units to support workload design, development, testing, and migration [S1]. This approach allows application teams to manage their own workloads within policy guardrails set by the platform team [S3]. It grants workload owners more control and autonomy over their resources within the platform foundation's guardrails [S5].",
-      "trace_id": "b1baa5dc12af306395553b1e271fb7d7"
+      "trace_id": "9c52cddb411c4cbe9d1fe5ec0d31d757"
     },
     {
       "id": "bo-17",
@@ -242,7 +242,7 @@
       "cached": null,
       "tokens": 0,
       "text": "NOT IN THE DOCS",
-      "trace_id": "d608daaa86dd050e583395b362a9334a"
+      "trace_id": "c1d9e49fc7dd6f6c34d2bb58f8297d7d"
     },
     {
       "id": "bo-18",
@@ -256,7 +256,7 @@
       "cached": true,
       "tokens": 987,
       "text": "NOT IN THE DOCS",
-      "trace_id": "f317b4f0d2f027dc6f47313469210994"
+      "trace_id": "202adb4e7744a060e97c34a990401a8d"
     },
     {
       "id": "bo-19",
@@ -270,7 +270,7 @@
       "cached": null,
       "tokens": 0,
       "text": "NOT IN THE DOCS",
-      "trace_id": "cd1d097ca8dca90f89a056457dd898e4"
+      "trace_id": "6e3124c557092ed70f6fe1fee13dbe42"
     },
     {
       "id": "bo-20",
@@ -284,7 +284,7 @@
       "cached": null,
       "tokens": 0,
       "text": "NOT IN THE DOCS",
-      "trace_id": "7edf4ebc5e712399665223af7e5e1688"
+      "trace_id": "e1d074595c44d98f4be8e050089a5ba0"
     }
   ],
   "summary": {
@@ -294,6 +294,8 @@
     "rejected_by_citation_check": 0,
     "decision_accuracy": 1.0,
     "median_latency_s": 0.43,
-    "tokens_per_question": 1255
+    "tokens_per_question": 1255,
+    "api_errors": 0,
+    "completed": 20
   }
 }

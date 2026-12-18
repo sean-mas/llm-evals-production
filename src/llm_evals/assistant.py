@@ -16,8 +16,9 @@ from llm_evals.system_config import fingerprint
 from llm_evals.tracing import Tracer
 
 NO_ANSWER = "NOT IN THE DOCS"
-# Models differ in bracket style: gpt-oss writes 【S2】, others [S2]. Both count.
-CITATION = re.compile(r"[\[【]S(\d+)[\]】]")
+# Models differ: gpt-oss writes 【S2】, Gemini groups them as [S1, S3]. All count.
+CITATION_GROUP = re.compile(r"[\[【]([^\]】]*S\d+[^\]】]*)[\]】]")
+SOURCE_NUMBER = re.compile(r"S(\d+)")
 PROMPTS = ROOT / "prompts"
 
 
@@ -51,7 +52,7 @@ def check_citations(text: str, n_sources: int, strict: bool = True) -> tuple[str
     """Status, reason and cited source numbers for a model reply."""
     if text.strip().upper().startswith(NO_ANSWER):
         return "abstained", "model: not in the docs", []
-    cited = sorted({int(n) for n in CITATION.findall(text)})
+    cited = sorted({int(n) for group in CITATION_GROUP.findall(text) for n in SOURCE_NUMBER.findall(group)})
     if not cited:
         return "rejected", "no citation", cited
     invalid = [n for n in cited if not 1 <= n <= n_sources]

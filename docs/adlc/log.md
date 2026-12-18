@@ -28,3 +28,14 @@ Append-only. One entry per run, decision or surprise: date, milestone, what was 
 - **Throughput:** Groq free tier is 8K tokens/minute; with ~1.4K tokens per question that is about 4 questions a minute per model.
 - **Box moved:** retriever (found as the limiting part), grader (rule bug fixed).
 - **Next:** Gemini in the bake-off; pick the generator; M2 golden set.
+
+## 2026-12-18 · M1 · bake-off with Gemini
+
+- **Intent:** add the owner's Gemini key and finish the model bake-off.
+- **Surprise 1, thinking budget:** Gemini 3.8 Flash returned 21 visible tokens out of 600 and stopped mid-sentence: its hidden reasoning used the answer budget. Fixed with `reasoning_effort: low` in `config/models.yaml` (per-model provider settings). A good fault-library case: "answer cut by the reasoning budget".
+- **Surprise 2, grouped citations:** Gemini cites as `[S1, S3]`; the parser now reads groups (test added). Re-scoring from cache moved gpt-oss-120b from 15/16 answered with 1 rejection to 16/16 with none: that rejection was a parser miss, not the model.
+- **Surprise 3, free-tier availability:** during the run Google's free tier answered "503 high demand" or hung for Gemini 3.8 Flash, 3.6 Flash and Gemma 4, while Flash-Lite models answered in about 2 s. The bake-off now records failed calls as API errors instead of crashing. Gemini 3.7 Flash failed 12 of 20 calls, 3.8 Flash 14 of 20, both with about 30 s median latency.
+- **Result (rules rung, `reports/bakeoff.md`):** gpt-oss-120b key facts 0.91, decision accuracy 1.00, 1.2 s, 0 errors. Qwen 3.8 27B 0.78 / 1.00 / 0.4 s. gpt-oss-20b 0.78 / 0.90. Gemini 3.5 Flash-Lite 0.69 / 0.85 / 2.2 s, 0 errors. Gemini 3.7 and 3.8 Flash: too few completed calls to compare.
+- **Quota (read from Groq response headers):** every Groq model has its own 100 requests/day and 8,000 tokens/minute. The planned ~4,000 generations would take 40 days on one Groq model.
+- **Box moved:** model (choice narrowed), grader (citation parser fixed).
+- **Next:** owner picks the generator given the quota trade-off; then M2.

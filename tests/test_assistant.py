@@ -78,6 +78,8 @@ def test_superseded_pages_are_marked():
     [
         ("Use management groups [S1].", "answered"),
         ("Use management groups 【S2】.", "answered"),
+        ("Use management groups [S1, S3].", "answered"),
+        ("Use management groups [S1, S9].", "rejected"),
         ("NOT IN THE DOCS", "abstained"),
         ("Use management groups.", "rejected"),
         ("Use management groups [S9].", "rejected"),
@@ -135,3 +137,17 @@ def test_fact_rules_ignore_unicode_hyphens_and_bold():
 
     text = "An **application‑centric** model and policy–driven governance."
     assert metrics.fact_hits(text, ["application-centric", "policy-driven governance"]) == [True, True]
+
+
+def test_grouped_citations_are_all_counted():
+    assert asst.check_citations("A [S1, S3] and B [S2][S4].", n_sources=5)[2] == [1, 2, 3, 4]
+
+
+def test_bakeoff_summary_counts_outages_separately():
+    from llm_evals.bakeoff import summarize
+
+    ok = {"answerable": True, "status": "answered", "decision_correct": True, "fact_coverage": 1.0}
+    rows = [{**ok, "latency_s": 1.0, "cached": False, "tokens": 100}, {"answerable": True, "status": "error"}]
+    s = summarize(rows)
+    assert s["api_errors"] == 1 and s["completed"] == 1 and s["fact_coverage"] == 1.0
+    assert summarize([{"answerable": True, "status": "error"}]) == {"api_errors": 1, "completed": 0}

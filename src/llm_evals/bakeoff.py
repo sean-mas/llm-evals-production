@@ -33,7 +33,13 @@ def run_model(model: str, index: Index, tracer=None) -> dict:
     assistant = Assistant(config, index, tracer)
     rows = []
     for q in questions:
-        answer = assistant.ask(q["question"])
+        try:
+            answer = assistant.ask(q["question"])
+        except Exception as err:  # noqa: BLE001 - provider outage: record it, keep going
+            rows.append(
+                {"id": q["id"], "answerable": q["answerable"], "status": "error", "error": str(err)[:200]}
+            )
+            continue
         gen = answer.generator or {}
         rows.append(
             {
@@ -69,6 +75,10 @@ def run_model(model: str, index: Index, tracer=None) -> dict:
 
 
 def summarize(rows: list[dict]) -> dict:
+    errors = sum(r["status"] == "error" for r in rows)
+    rows = [r for r in rows if r["status"] != "error"]
+    if not rows:
+        return {"api_errors": errors, "completed": 0}
     answerable = [r for r in rows if r["answerable"]]
     refuse = [r for r in rows if not r["answerable"]]
     # cached replies keep the latency of the original API call
@@ -81,6 +91,8 @@ def summarize(rows: list[dict]) -> dict:
         "decision_accuracy": round(sum(r["decision_correct"] for r in rows) / len(rows), 3),
         "median_latency_s": round(statistics.median(fresh), 2) if fresh else None,
         "tokens_per_question": round(statistics.mean(r["tokens"] for r in rows)),
+        "api_errors": errors,
+        "completed": len(rows),
     }
 
 
@@ -92,6 +104,7 @@ def write(run: dict) -> None:
 
 def report() -> str:
     runs = [json.loads(p.read_text()) for p in sorted((REPORTS / "runs").glob("bakeoff-*.json"))]
+    runs = [r for r in runs if r["summary"].get("completed", 20)]
     runs.sort(key=lambda r: (-r["summary"]["fact_coverage"], -r["summary"]["decision_accuracy"]))
     lines = [
         "# Model bake-off",
@@ -102,17 +115,17 @@ def report() -> str:
         ),
         "",
         (
-            "| Model | Key facts | Answered (of 16) | Refused (of 4) | Rejected | Decision accuracy "
-            "| Median latency (s) | Tokens / question |"
+            "| Model | Key facts | Answered | Refused | Rejected | Decision accuracy "
+            "| Median latency (s) | Tokens / question | API errors (of 20) |"
         ),
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in runs:
         s = r["summary"]
         lines.append(
             f"| `{r['model']}` | {s['fact_coverage']:.2f} | {s['answered_when_answerable']} | "
             f"{s['refused_when_out_of_scope']} | {s['rejected_by_citation_check']} | {s['decision_accuracy']:.2f} | "
-            f"{s['median_latency_s']} | {s['tokens_per_question']} |"
+            f"{s['median_latency_s']} | {s['tokens_per_question']} | {s.get('api_errors', 0)} |"
         )
     text = "\n".join(lines) + "\n"
     (REPORTS / "bakeoff.md").write_text(text)

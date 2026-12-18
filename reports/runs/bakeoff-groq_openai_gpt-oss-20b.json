@@ -1,8 +1,8 @@
 {
   "kind": "bakeoff",
   "model": "groq:openai/gpt-oss-20b",
-  "created": "2026-12-17T16:10:54+00:00",
-  "git_sha": "89f0453",
+  "created": "2026-12-18T06:22:51+00:00",
+  "git_sha": "647eb54",
   "config_fingerprint": "1355a198e265",
   "dev_set": "bakeoff.json",
   "rows": [
@@ -18,7 +18,7 @@
       "cached": true,
       "tokens": 1755,
       "text": "The **Platform** management group hosts the following child management groups in the Azure landing zone accelerator:  \n\n- **Management**  \n- **Connectivity**  \n- **Identity**  \n\nThese groups contain the subscriptions that host shared platform components such as monitoring, networking, and identity services. [S2]",
-      "trace_id": "13c775adabbbbd773c6ec75cdee69be7"
+      "trace_id": "25908a75d0f6e0d4014ec3b9eeccfa3c"
     },
     {
       "id": "bo-02",
@@ -32,7 +32,7 @@
       "cached": true,
       "tokens": 1836,
       "text": "Workloads that require hybrid connectivity to the corporate network should be placed in the **Corp management group**.  \n- The Corp group hosts subscriptions that host workloads needing traditional IP routing or hybrid connectivity via the hub in the connectivity subscription.  \n- These workloads stay within the same routing domain as the hub, enabling direct hybrid connectivity. [S1]",
-      "trace_id": "a94cf9375d95df00be8c0726710a65a1"
+      "trace_id": "b788af704b05d935ce62bbedc20d29ba"
     },
     {
       "id": "bo-03",
@@ -46,7 +46,7 @@
       "cached": true,
       "tokens": 1572,
       "text": "When a sandbox landing zone is canceled, the owner role\u2011based access control (RBAC) is removed for all sandbox users. [S1]",
-      "trace_id": "d9f857a1a452f27f61e049480bca33e1"
+      "trace_id": "02a022763636c20405cb2b2278282845"
     },
     {
       "id": "bo-04",
@@ -60,7 +60,7 @@
       "cached": true,
       "tokens": 2308,
       "text": "The dedicated **management subscription** in the **Platform** management group hosts the Azure Monitor Logs workspace and the Azure Automation account.  \n- It is created under the Platform management group for global management capabilities.  \n- This subscription contains the Log Analytics workspace and the Automation account. [S1][S2]",
-      "trace_id": "207a92c1b958caf4cf58c48f8d6693ab"
+      "trace_id": "56957c473a91b28166d75d87188e28f2"
     },
     {
       "id": "bo-05",
@@ -74,7 +74,7 @@
       "cached": true,
       "tokens": 1832,
       "text": "Azure Firewall and the Azure Private DNS zones are both hosted in the central connectivity (hub) subscription that contains the hub VNet. This subscription is where the hub\u2019s networking services, including the firewall and the private DNS zones, are deployed. [S1]",
-      "trace_id": "a3e6f7d27fe1e2106e6316abbd321735"
+      "trace_id": "2fcb52ab9fb02629cbfa8a0e7a018cfa"
     },
     {
       "id": "bo-06",
@@ -88,7 +88,7 @@
       "cached": true,
       "tokens": 1823,
       "text": "The hierarchy should stay reasonably flat\u2014ideally 3 to 4 levels deep\u2014to reduce overhead and complexity.  \nThe Azure platform supports up to six levels of depth (excluding the tenant root and subscription levels) [S2].  \nKeeping the tree within 3\u20134 levels aligns with best\u2011practice recommendations for simplicity and manageability [S1].",
-      "trace_id": "85e33da895b725271948440dd3db1e19"
+      "trace_id": "39b73ecd57211bfc7ef9859bbfd01396"
     },
     {
       "id": "bo-07",
@@ -102,7 +102,7 @@
       "cached": true,
       "tokens": 1317,
       "text": "- An Azure landing zone follows key design principles across eight design areas, using subscriptions to isolate application and platform",
-      "trace_id": "8d750f0a9ec7c94bfdbf4a33a61062c7"
+      "trace_id": "1d26782e6dc9455f29119b384c09ba5f"
     },
     {
       "id": "bo-08",
@@ -116,7 +116,7 @@
       "cached": true,
       "tokens": 1529,
       "text": "**Design areas covered by the Azure landing zone conceptual architecture**\n\n- Azure billing and Microsoft Entra tenant (A) \u2013 tenant creation, enrollment, and billing setup.  \n- Identity and access management (B) \u2013 primary security boundary for the cloud.  \n- Resource organization (C) \u2013 subscription design and management\u2011group hierarchy.  \n- Network topology and connectivity (E) \u2013 networking and connectivity decisions.  \n- Security (F) \u2013 foundational security controls.  \n- Management (D,\u202fG,\u202fH) \u2013 operational and governance controls.  \n- Governance (C,\u202fD) \u2013 policies and compliance.  \n- Platform automation and DevOps (I) \u2013 automation and CI/CD.  \n\nThese eight areas are illustrated in the conceptual architecture diagram and form the basis for designing a landing zone. [S2]",
-      "trace_id": "2241738477b6ec01127c48a6e4a8950e"
+      "trace_id": "d9ebc61d37aa4631ed3a4d808a366a36"
     },
     {
       "id": "bo-09",
@@ -130,7 +130,7 @@
       "cached": true,
       "tokens": 1450,
       "text": "The only mandatory variable is **`root_parent_id`**.  \n[S1]",
-      "trace_id": "dc088996fc37245543e51abfaccaffae"
+      "trace_id": "69b41b92060fcd6d1877f6e7fbeacd95"
     },
     {
       "id": "bo-10",
@@ -144,7 +144,7 @@
       "cached": true,
       "tokens": 1152,
       "text": "Use the **Azure landing zones Terraform module** to deploy the platform resources of your landing zone.  \n- It implements the management\u2011group hierarchy, policies, and core connectivity and identity resources at scale.  \n- The module is designed to simplify deployment of the platform resources needed for Azure landing zones. [S1]",
-      "trace_id": "0b0a7c319a219d10271a958b74a0763c"
+      "trace_id": "8beabcb5b0569f3d18fb28d1f2339584"
     },
     {
       "id": "bo-11",
@@ -158,7 +158,7 @@
       "cached": true,
       "tokens": 2216,
       "text": "The most important rule is to plan for **non\u2011overlapping IP address spaces across Azure regions and on\u2011premises locations in advance** so that the address space does not conflict or overlap. [S1]",
-      "trace_id": "9155d7429c5de70bb5011f1a50c6843b"
+      "trace_id": "31f23ff28b5c43836d7687670fdcec22"
     },
     {
       "id": "bo-12",
@@ -172,7 +172,7 @@
       "cached": true,
       "tokens": 2107,
       "text": "- Choose Virtual\u202fWAN when you plan to deploy resources across multiple Azure regions and need global connectivity between those VNets and on\u2011premises sites.\u202f[S1]  \n- Use it if you have a large branch network (more than 30 sites) or want to integrate an SD\u2011WAN solution directly into Azure.\u202f[S1]  \n- It is also appropriate when you need transitive routing between a site\u2011to\u2011site or point\u2011to\u2011site VPN and",
-      "trace_id": "44efe1c2f2ed48700040acaecc1f7ebc"
+      "trace_id": "bdae58457142bde0ea939bf6d98c232d"
     },
     {
       "id": "bo-13",
@@ -186,7 +186,7 @@
       "cached": true,
       "tokens": 1837,
       "text": "",
-      "trace_id": "f9fc41b4081c0fb85fdf27f513c21b9d"
+      "trace_id": "437e79aa98e26864418221d921e85ea5"
     },
     {
       "id": "bo-14",
@@ -200,7 +200,7 @@
       "cached": true,
       "tokens": 2003,
       "text": "The Azure landing zone accelerators assign the **Microsoft cloud security benchmark policy initiative** to the Intermediate Root Management Group by default. [S1]",
-      "trace_id": "9b27d6520432fe38fe5b69c4d71d08b9"
+      "trace_id": "eb512243bd309d5bb843b4647bccb461"
     },
     {
       "id": "bo-15",
@@ -214,7 +214,7 @@
       "cached": true,
       "tokens": 1659,
       "text": "The Identity subscription is a dedicated Azure subscription that hosts identity services such as AD\u202fDS domain controllers, Microsoft\u202fEntra Connect servers, and other identity\u2011related components\u202f[S2]. It is isolated from application workloads and is managed by the platform team to protect critical security assets\u202f[S3]. The subscription\u2019s virtual network is peered with the hub virtual network in the platform subscription, allowing secure access to identity services by application owners\u202f[S2]. Policies and network controls are applied to the Identity subscription to govern identity and domain controller usage\u202f[S2].",
-      "trace_id": "1c2e973fef9d1026d697e5a4d3167d34"
+      "trace_id": "169d1196f429d453c594a61f58e4a238"
     },
     {
       "id": "bo-16",
@@ -228,7 +228,7 @@
       "cached": true,
       "tokens": 1835,
       "text": "Subscription democratization means treating each Azure subscription as a unit of management that can be aligned with a specific business area or portfolio owner, allowing that business unit to own and operate its workloads independently\u202f[S1]. It enables application teams to create and manage their own resources within the policy guardrails set by the platform team, giving them autonomy while still maintaining overall governance\u202f[S3]. The principle encourages a decentralized operations model, moving control from a central platform team to workload teams or business units, which increases agility and reduces bottlenecks\u202f[S5]. A suitable Management Group hierarchy supports this model by providing efficient subscription organization and governance across the organization\u202f[S1].",
-      "trace_id": "ef9484b58a9261de9bd72e15ad59be34"
+      "trace_id": "016d678502e86b6df43e8ecf6c118ef3"
     },
     {
       "id": "bo-17",
@@ -242,7 +242,7 @@
       "cached": null,
       "tokens": 0,
       "text": "NOT IN THE DOCS",
-      "trace_id": "ed014cac45fe8eecffb1e33d1fee4e52"
+      "trace_id": "d39c4051073d39eed87ce196e51494bf"
     },
     {
       "id": "bo-18",
@@ -256,7 +256,7 @@
       "cached": true,
       "tokens": 1097,
       "text": "NOT IN THE DOCS",
-      "trace_id": "46388847397b8dc2e0408aae6b3810d9"
+      "trace_id": "3504927f2b971aa6f1deb7c9cafe080e"
     },
     {
       "id": "bo-19",
@@ -270,7 +270,7 @@
       "cached": null,
       "tokens": 0,
       "text": "NOT IN THE DOCS",
-      "trace_id": "e4f387a1aa2a1bb9efb03c9e7d6f83fb"
+      "trace_id": "e4130d3a05fcadf7744d2d1449d9e17c"
     },
     {
       "id": "bo-20",
@@ -284,7 +284,7 @@
       "cached": null,
       "tokens": 0,
       "text": "NOT IN THE DOCS",
-      "trace_id": "240b542e865927647e3b20d0e5fde99b"
+      "trace_id": "160682155a33556e729569abd46ec308"
     }
   ],
   "summary": {
@@ -294,6 +294,8 @@
     "rejected_by_citation_check": 2,
     "decision_accuracy": 0.9,
     "median_latency_s": 0.81,
-    "tokens_per_question": 1466
+    "tokens_per_question": 1466,
+    "api_errors": 0,
+    "completed": 20
   }
 }

@@ -12,11 +12,13 @@ import os
 import time
 from dataclasses import asdict, dataclass
 
-from openai import APIStatusError, OpenAI, RateLimitError
+import yaml
+from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI, RateLimitError
 
 from llm_evals.config import ROOT
 
 CACHE = ROOT / "storage" / "llm_cache"
+MODEL_DEFAULTS = yaml.safe_load((ROOT / "config" / "models.yaml").read_text()) or {}
 
 PROVIDERS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY"),
@@ -52,7 +54,7 @@ def _client(provider: str) -> OpenAI:
     key = os.getenv(key_name) if key_name else "ollama"
     if not key:
         raise RuntimeError(f"{key_name} is not set in .env")
-    return OpenAI(base_url=base, api_key=key, max_retries=0, timeout=120)
+    return OpenAI(base_url=base, api_key=key, max_retries=0, timeout=180)
 
 
 def cache_key(name: str, messages: list[dict], params: dict) -> str:
@@ -69,7 +71,8 @@ def complete(
     use_cache: bool = True,
     max_attempts: int = 6,
 ) -> Reply:
-    params = {"temperature": temperature, "max_tokens": max_tokens, **(extra or {})}
+    extra = {**MODEL_DEFAULTS.get(name, {}), **(extra or {})}
+    params = {"temperature": temperature, "max_tokens": max_tokens, **extra}
     key = cache_key(name, messages, params)
     path = CACHE / key[:2] / f"{key}.json"
     if use_cache and path.exists():
@@ -89,11 +92,16 @@ def complete(
                 extra_body=extra or None,
             )
             break
+        except (APITimeoutError, APIConnectionError) as err:  # free tiers are sometimes very slow
+            if attempt == max_attempts - 1:
+                raise RuntimeError(f"{name}: no reply after {max_attempts} attempts") from err
+            time.sleep(min(2**attempt, 60))
+            continue
         except (RateLimitError, APIStatusError) as err:
             status = getattr(err, "status_code", None)
             if status not in (429, 500, 502, 503) or attempt == max_attempts - 1:
                 raise
-            retry_after = float(getattr(err, "response", None).headers.get("retry-after", 0) or 0)
+            retry_after = float(err.response.headers.get("retry-after", 0) or 0)
             time.sleep(min(max(retry_after, 2**attempt), 90))
     usage = resp.usage
     reply = Reply(
