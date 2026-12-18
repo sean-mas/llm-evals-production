@@ -5,6 +5,7 @@ Same retrieval and prompt for every model; bakeoff.json (16 answerable, 4 out of
 | Model | Key facts | Answered | Refused | Rejected | Decision accuracy | Median latency (s) | Tokens / question | API errors (of 20) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `groq:openai/gpt-oss-120b` | 0.91 | 16/16 | 4/4 | 0 | 1.00 | 1.15 | 1420 | 0 |
+| `cloudflare:@cf/openai/gpt-oss-120b` | 0.82 | 16/16 | 4/4 | 0 | 1.00 | 3.08 | 1422 | 0 |
 | `gemini:gemini-3.7-flash` | 0.80 | 4/5 | 3/3 | 0 | 0.88 | 27.62 | 1013 | 12 |
 | `groq:qwen/qwen3.8-27b` | 0.78 | 16/16 | 4/4 | 0 | 1.00 | 0.43 | 1255 | 0 |
 | `groq:openai/gpt-oss-20b` | 0.78 | 14/16 | 4/4 | 2 | 0.90 | 0.81 | 1466 | 0 |

@@ -63,4 +63,4 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 
 - 2026-12-18: M0 and M1 merged. Generator gpt-oss-120b on Groq (backup: same model on Cloudflare), judge Qwen 3.8 27B (`config/evals.yaml`).
 - Next: M2 golden set (owner checks 30 drafted questions).
-- Open: owner's Cloudflare account id and token; bake-off on the backup host before trusting it.
+- Backup host checked: decisions match Groq, 2 of 16 answers differ in wording (log 2026-12-18).

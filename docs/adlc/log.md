@@ -46,3 +46,11 @@ Append-only. One entry per run, decision or surprise: date, milestone, what was 
 - **Done:** `QuotaExhausted` (429 with a long retry-after or zero remaining requests) instead of minutes of pointless retries; `generate()` tries the backup and every reply records `served_by`, also in the Langfuse generation metadata (`backup_used`). Tests cover both.
 - **Open check:** "same model on another host" is an assumption, not a fact: hosts can differ in quantization and defaults. Once the Cloudflare token is in, run the bake-off on the backup and compare before trusting it.
 - **Next:** M2 golden set.
+
+## 2026-12-18 · M1 · is the backup host really the same model?
+
+- **Intent:** check the assumption "same model on another host gives the same answers" before trusting Cloudflare as the backup.
+- **First run:** Cloudflare gpt-oss-120b scored key facts 0.79 vs Groq's 0.91, with one empty answer. The empty answer had 600 completion tokens and no text: hidden reasoning used the whole budget. Retrying with an explicit `reasoning_effort: medium` (Groq's default) fixed it, so Cloudflare's default reasons longer. Pinned in `config/models.yaml`.
+- **Second run:** 0.82 vs 0.91; 16/16 answered, 4/4 refused, decision accuracy 1.00 on both. Only 2 of 16 questions differ, both wording: "the hub subscription" instead of "connectivity" (same meaning, my rule can't see it), and one missing "isolated". On 16 questions that gap is about 2 answers, too small to call; the judge rung at M3 re-checks it.
+- **Lesson (fault-library material):** "same model" is not "same system". Host defaults such as reasoning length change behaviour; pin every setting you rely on, and report results split by `served_by`.
+- **Box moved:** model (backup host checked), grader (rule misses paraphrases, expected at this rung).
