@@ -16,7 +16,7 @@ every step → one Langfuse trace with scores
 | Embedder + index | Query and index use the same embedder version | silent embedder mismatch |
 | Hybrid search | Both legs return results; exact names (policy names, `Corp`) found by BM25 | one leg silently off |
 | Reranker | Reorders the top 20 to the best 5 | silent fallback to raw order |
-| Evidence gate | Refuses below a threshold chosen on the calibration set only | loosened by hand |
+| Evidence gate | Refuses below a threshold fixed at the pre-existing default for the first baseline, subsequent tuning on separate development data only | loosened by hand |
 | Prompt | One versioned template; asks for cited sources | rule dropped in an edit; context overflow |
 | LLM | Pinned model name; every call cached by (prompt hash, model, params) | alias moves; silent fallback on rate limit |
 | Citation check | Every cited source is in the retrieved set | loosened check |
@@ -25,7 +25,7 @@ every step → one Langfuse trace with scores
 ## Data
 
 - **Docs:** `data/docs/A` (commit `e06616c02`, 2024-08-30) and `data/docs/B` (commit `0b1ab7ca7`, 2026-12-16), extracted by `evals snapshot`, with a manifest of page hashes. Between them: 27 pages removed, 6 added, 93 changed, including the Terraform deployment page (removed when AVM became the default) and Azure AD → Microsoft Entra renames.
-- **Golden set (M2):** about 150 question / reference answer / source page triples from snapshot A, owner checks 30; about 30 out-of-scope questions; about 40 version-sensitive questions whose answer differs between A and B; frozen and hash-locked.
+- **Golden set (M2):** 180 questions: 120 normal (question, reference answer, key facts, source page from snapshot A), 30 changed (answer differs between A and B, both answers kept), 30 out of scope. Gemini family for normal and refusal, Claude with recorded edits for changed. Owner checked the sample and every changed item. See the [audit](../../reports/golden-audit.json) and versioned scoring overlay. Owner decision 2026-12-18 (was about 150 + 30 + 40).
 - **Traffic (M5):** weekly streams from templates with known answers.
 
 ## Evaluation (by box)

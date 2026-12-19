@@ -4,7 +4,7 @@ import json
 
 import click
 
-from llm_evals import config
+from llm_evals import config, system_config
 from llm_evals import snapshots as snaps
 
 
@@ -106,3 +106,76 @@ def bakeoff(models: tuple[str, ...]) -> None:
         click.echo(f"{model}: {run['summary']}")
     a.tracer.flush()
     click.echo(bo.report())
+
+
+@main.command("golden-draft")
+@click.option("--only", default="normal,changed,out_of_scope", help="Comma-separated slices to (re-)draft")
+def golden_draft(only: str) -> None:
+    """Draft golden-set questions with the drafter model (cached) into data/golden/drafts.json."""
+    from llm_evals import golden
+
+    click.echo(golden.draft_all(tuple(only.split(","))))
+
+
+@main.command("golden-import-changed")
+@click.argument("files", nargs=-1, required=True)
+@click.option("--drafter", default="claude:claude-opus-5-5", help="Who wrote the drafts")
+def golden_import_changed(files: tuple[str, ...], drafter: str) -> None:
+    """Replace changed-slice drafts with externally written ones (JSON lists naming their pair index)."""
+    from llm_evals import golden
+
+    click.echo(golden.import_changed(list(files), drafter))
+
+
+@main.command("golden-import-changed-pages")
+@click.argument("files", nargs=-1, required=True)
+@click.option("--drafter", default="claude:claude-opus-5-5", help="Who wrote the drafts")
+def golden_import_changed_pages(files: tuple[str, ...], drafter: str) -> None:
+    """Add changed-slice drafts written from page-level diffs (JSON lists naming their page path)."""
+    from llm_evals import golden
+
+    click.echo(golden.import_changed_pages(list(files), drafter))
+
+
+@main.command("golden-build")
+def golden_build() -> None:
+    """Check, dedupe and select drafts into data/golden/candidates.json, with the configured review sample."""
+    from llm_evals import golden
+    from llm_evals.retrieval import Encoders
+
+    cfg = system_config.load()
+    enc = Encoders.load(cfg["embedder"]["model"], cfg["reranker"]["model"])
+    click.echo(json.dumps(golden.build(enc.embed), indent=1))
+
+
+@main.command("golden-review-page")
+@click.option("--slices", default="normal,changed,out_of_scope", help="Comma-separated slices to include")
+def golden_review_page(slices: str) -> None:
+    """Write the owner's check page for the sampled candidates (reports/review/golden-check.html)."""
+    from llm_evals import review_page
+
+    click.echo(review_page.write(tuple(slices.split(","))))
+
+
+@main.command("golden-audit")
+def golden_audit() -> None:
+    """Check whether the scoring rules credit the reference answers. No model calls."""
+    from llm_evals import golden
+
+    path = config.ROOT / "reports" / "golden-audit.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(golden.audit(golden.load_candidates()), indent=2, ensure_ascii=False) + "\n")
+    click.echo(path)
+
+
+@main.command("scoring-check")
+def scoring_check() -> None:
+    """Verify the M2 lock and audit the effective scoring rules."""
+    from llm_evals import scoring
+
+    scoring.verify()
+    report = scoring.report()
+    (config.ROOT / "reports/scoring-v1.json").write_text(json.dumps(report, indent=2) + "\n")
+    click.echo({s: report[s] for s in "AB"})
+    if any(report[s]["reference_misses"] for s in "AB"):
+        raise click.ClickException("Reference scoring mismatch")

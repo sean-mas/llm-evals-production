@@ -1,0 +1,3680 @@
+{
+ "status": "Owner sample complete. Pending scoring audit and M2 gate approval.",
+ "created": "2026-12-19",
+ "settings": {
+  "drafter": "gemini:gemini-3.7-flash",
+  "drafter_backup": "gemini:gemini-3.5-flash-lite",
+  "changed_drafter": "claude:claude-opus-5-5",
+  "seed": 20261218,
+  "sizes": {
+   "normal": 120,
+   "changed": 30,
+   "out_of_scope": 30
+  },
+  "passages_normal": 200,
+  "pairs_changed": 120,
+  "human_check": {
+   "normal": 16,
+   "changed": 30,
+   "out_of_scope": 7
+  },
+  "accept_if_rejected_at_most": 3
+ },
+ "prompts": [
+  "golden_normal_v1",
+  "golden_changed_v2",
+  "golden_oos_v1"
+ ],
+ "report": {
+  "drafted": {
+   "changed": 32
+  },
+  "dropped": {
+   "changed": {
+    "old key fact also in the new passage": 1,
+    "near-duplicate": 1
+   }
+  },
+  "selected": {
+   "normal": 120,
+   "out_of_scope": 30,
+   "changed": 30
+  }
+ },
+ "human_check_ids": [
+  "n-021",
+  "n-023",
+  "n-027",
+  "n-041",
+  "n-045",
+  "n-048",
+  "n-066",
+  "n-068",
+  "n-070",
+  "n-076",
+  "n-077",
+  "n-080",
+  "n-088",
+  "n-091",
+  "n-111",
+  "n-114",
+  "o-006",
+  "o-008",
+  "o-009",
+  "o-011",
+  "o-013",
+  "o-017",
+  "o-026",
+  "c-004",
+  "c-009",
+  "c-010",
+  "c-005",
+  "c-022",
+  "c-013",
+  "c-027",
+  "c-023",
+  "c-015",
+  "c-007",
+  "c-018",
+  "c-030",
+  "c-017",
+  "c-012",
+  "c-014",
+  "c-029",
+  "c-020",
+  "c-003",
+  "c-002",
+  "c-008",
+  "c-016",
+  "c-011",
+  "c-019",
+  "c-006",
+  "c-024",
+  "c-001",
+  "c-025",
+  "c-026",
+  "c-028",
+  "c-021"
+ ],
+ "items": [
+  {
+   "id": "n-001",
+   "slice": "normal",
+   "question": "Which teams or functions usually help make decisions for platform automation and DevOps?",
+   "answerable": true,
+   "reference_answer": "Decision-making may require support from the cloud platform role or a cloud center of excellence.",
+   "key_facts": [
+    "cloud platform",
+    "cloud center of excellence"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/platform-automation-devops.md",
+    "chunk": "A:ready/landing-zone/design-area/platform-automation-devops.md#0",
+    "title": "Platform automation and DevOps design area",
+    "section": "Platform automation and DevOps > Design area review"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-002",
+   "slice": "normal",
+   "question": "How can we tell training and inferencing spend apart in Azure Machine Learning?",
+   "answerable": true,
+   "reference_answer": "You can filter by the system-injected \"Compute type\" tag on the Cost Analysis page. This provides a compute-level breakdown of your total spend, helping you differentiate between training and inferencing costs.",
+   "key_facts": [
+    "Compute type",
+    "Cost Analysis",
+    "training vs inferencing"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/optimize-ai-machine-learning-cost.md",
+    "chunk": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#15",
+    "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+    "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Plan, manage and share budgets, cost, and quota > Track spending patterns and achieve better reporting with tagging"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-003",
+   "slice": "normal",
+   "question": "Why is a single subscription type a bad idea for app teams?",
+   "answerable": true,
+   "reference_answer": "A one-size-fits-all approach limits internal customer flexibility, which can restrict architectural choices and lead to compromised designs.",
+   "key_facts": [
+    "one size fits all",
+    "limit their internal customers' flexibility"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/subscription-vending-product-lines.md",
+    "chunk": "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#1",
+    "title": "Establish common subscription vending product lines",
+    "section": "Establish common subscription vending product lines > Take advantage of various product lines"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-004",
+   "slice": "normal",
+   "question": "Which groups need to be involved for the billing and tenant design area?",
+   "answerable": true,
+   "reference_answer": "Decision making and implementation will likely need help from cloud strategy, cloud platform, and cloud center of excellence functions or roles.",
+   "key_facts": [
+    "cloud strategy",
+    "cloud platform",
+    "cloud center of excellence"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-billing-ad-tenant.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#1",
+    "title": "Azure billing offers and Active Directory tenants",
+    "section": "Azure billing offers and Active Directory tenants > Design area review"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-005",
+   "slice": "normal",
+   "question": "Why should we regularly update our Azure landing zones?",
+   "answerable": true,
+   "reference_answer": "Keeping your landing zone updated improves security by matching evolving threats, minimizes configuration drift and technical debt, and lets you take advantage of new or modified Azure features. Additionally, because landing zone reference implementations are open-source, staying up to date makes getting community support more likely.",
+   "key_facts": [
+    "improved security",
+    "Avoid platform configuration drift|configuration drift",
+    "technical debt",
+    "support is limited to community engagement|community support"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md",
+    "chunk": "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#1",
+    "title": "Keep your Azure landing zone up to date",
+    "section": "Keep your Azure landing zone up to date > Why update your Azure landing zones?"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-006",
+   "slice": "normal",
+   "question": "What does enterprise-scale architecture represent for our Azure environment?",
+   "answerable": true,
+   "reference_answer": "It represents the strategic design path and target technical state for the environment.",
+   "key_facts": [
+    "strategic design path",
+    "target technical state"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/enterprise-scale/index.md",
+    "chunk": "A:ready/enterprise-scale/index.md#0",
+    "title": "Start with Cloud Adoption Framework enterprise-scale landing zones",
+    "section": "Start with Cloud Adoption Framework enterprise-scale landing zones"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-007",
+   "slice": "normal",
+   "question": "What are the main reasons to use multiple Azure regions for workloads?",
+   "answerable": true,
+   "reference_answer": "Organizations use multiple regions to run workloads near specific users or partners, comply with data sovereignty rules, achieve high resiliency, improve network performance, optimize costs, and bypass resource quotas or capacity limits.",
+   "key_facts": [
+    "Comply with data sovereignty requirements",
+    "Achieve high resiliency",
+    "Optimize costs"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/azure-setup-guide/regions.md",
+    "chunk": "A:ready/azure-setup-guide/regions.md#10",
+    "title": "Select Azure regions",
+    "section": "Select Azure regions > Operate in multiple geographic regions"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-008",
+   "slice": "normal",
+   "question": "What tool should we use to handle direct outbound traffic to the internet?",
+   "answerable": true,
+   "reference_answer": "You should use Azure NAT Gateway for direct outbound connectivity, as it is a fully managed and resilient service providing scalable SNAT.",
+   "key_facts": [
+    "Azure NAT Gateway"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#1",
+    "title": "Plan for inbound and outbound internet connectivity",
+    "section": "Plan for inbound and outbound internet connectivity > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-009",
+   "slice": "normal",
+   "question": "What branching model should development teams use?",
+   "answerable": true,
+   "reference_answer": "Teams should adopt a trunk-based development model where all feature work is done in a single branch to facilitate continuous integration.",
+   "key_facts": [
+    "trunk-based development model",
+    "commit to a single branch"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/development-strategy-development-lifecycle.md",
+    "chunk": "A:ready/considerations/development-strategy-development-lifecycle.md#3",
+    "title": "Development lifecycle",
+    "section": "Development lifecycle > Branch strategy > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-010",
+   "slice": "normal",
+   "question": "What is the recommended subscription setup for an App Service workload with multiple environments?",
+   "answerable": true,
+   "reference_answer": "The best option is using a single subscription for the workload, allowing application owners to secure resource groups with Azure RBAC and PIM.",
+   "key_facts": [
+    "single subscription for the application",
+    "Azure role-based access control (RBAC)"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-application-environments.md",
+    "chunk": "A:ready/landing-zone/design-area/management-application-environments.md#10",
+    "title": "Manage application development environments in Azure landing zones",
+    "section": "Manage application development environments in Azure landing zones > Environments, subscriptions, and management groups > Scenario: Azure App Service"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-011",
+   "slice": "normal",
+   "question": "Which tool is recommended for monitoring VM configuration drift inside guest machines?",
+   "answerable": true,
+   "reference_answer": "Use Azure Policy to monitor in-machine VM configuration drift by enabling Azure Automanage Machine Configuration audit capabilities.",
+   "key_facts": [
+    "Azure Policy",
+    "Azure Automanage Machine Configuration audit"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-operational-compliance.md",
+    "chunk": "A:ready/landing-zone/design-area/management-operational-compliance.md#3",
+    "title": "Operational compliance considerations",
+    "section": "Operational compliance considerations > Operational compliance recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-012",
+   "slice": "normal",
+   "question": "Which policies stop sandbox networks from connecting to outside infrastructure?",
+   "answerable": true,
+   "reference_answer": "You can isolate sandbox networks by applying the deny virtual network peering cross subscription policy. Additionally, apply the deny ExpressRoute/VPN/Virtual WAN creation policy to prevent creating ExpressRoute gateways, VPN gateways, and Virtual WAN hubs.",
+   "key_facts": [
+    "deny virtual network peering cross subscription",
+    "deny ExpressRoute/VPN/Virtual WAN creation"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/considerations/sandbox-environments.md",
+    "chunk": "A:ready/considerations/sandbox-environments.md#2",
+    "title": "Landing zone sandbox environments",
+    "section": "Landing zone sandbox environments > Sandbox architecture > Networking"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-013",
+   "slice": "normal",
+   "question": "Which tool does the ALZ reference implementation deploy to quickly establish visibility for Zero Trust?",
+   "answerable": true,
+   "reference_answer": "The reference implementations deploy Microsoft Sentinel to rapidly establish visibility across your Azure environment.",
+   "key_facts": [
+    "Microsoft Sentinel"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/security-zero-trust.md",
+    "chunk": "A:ready/landing-zone/design-area/security-zero-trust.md#9",
+    "title": "Incorporate Zero Trust practices in your landing zone",
+    "section": "Incorporate Zero Trust practices in your landing zone > Visibility, automation, and orchestration"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-014",
+   "slice": "normal",
+   "question": "Where should we stream Azure DevOps audit logs for long-term retention and querying?",
+   "answerable": true,
+   "reference_answer": "You can send an audit stream to an Azure Monitor Log Analytics workspace or export to a SIEM system such as Microsoft Sentinel.",
+   "key_facts": [
+    "Azure Monitor Log Analytics workspace",
+    "SIEM|security information and event management",
+    "Microsoft Sentinel"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/security-considerations-overview.md",
+    "chunk": "A:ready/considerations/security-considerations-overview.md#8",
+    "title": "DevOps security considerations overview",
+    "section": "Security considerations for DevOps platforms > Do security scanning and testing"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-015",
+   "slice": "normal",
+   "question": "Can an Azure EA subscription belong to multiple accounts simultaneously?",
+   "answerable": true,
+   "reference_answer": "No, a subscription can belong to only one account at a time.",
+   "key_facts": [
+    "only one account at a time"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-billing-enterprise-agreement.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#2",
+    "title": "Azure Enterprise Agreement enrollment design area guidance",
+    "section": "Plan for Enterprise Agreement enrollment > Design considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-016",
+   "slice": "normal",
+   "question": "What elements are considered out of scope for the management design area exercise?",
+   "answerable": true,
+   "reference_answer": "Advanced operations, tech platform operations, and workload operations are out of scope for this exercise.",
+   "key_facts": [
+    "advanced operations",
+    "tech platform operations",
+    "workload operations"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/management.md",
+    "chunk": "A:ready/landing-zone/design-area/management.md#1",
+    "title": "Management for Azure environments",
+    "section": "Design area: Management for Azure environments > Design area review"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-017",
+   "slice": "normal",
+   "question": "What happens to the source and target resource groups while a resource move is in progress?",
+   "answerable": true,
+   "reference_answer": "Both the source and target resource groups are locked during the move operation. You cannot add, update, or delete resources in these groups while the move is taking place.",
+   "key_facts": [
+    "locked during the move operation",
+    "can't add, update, or delete resources|cannot add, update, or delete resources"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/enterprise-scale/transition.md",
+    "chunk": "A:ready/enterprise-scale/transition.md#6",
+    "title": "",
+    "section": "Transition an existing Azure environment to the Azure landing zone conceptual architecture > Move resources"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-018",
+   "slice": "normal",
+   "question": "How can I spot idle Azure resources to lower our spend?",
+   "answerable": true,
+   "reference_answer": "You can use Optimize with recommendations to spot idle and underused resources and reduce waste.",
+   "key_facts": [
+    "Optimize with recommendations",
+    "idle and underused resources|idle and underused resources"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-setup-guide/manage-costs.md",
+    "chunk": "A:ready/azure-setup-guide/manage-costs.md#1",
+    "title": "Manage costs and billing for your Azure resources",
+    "section": "Manage costs and billing for your Azure resources > Manage your costs with Microsoft Cost Management"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-019",
+   "slice": "normal",
+   "question": "Can billing roles be assigned at the management group level?",
+   "answerable": true,
+   "reference_answer": "No, billing roles and assignments are separate from standard Azure RBAC roles and cannot be assigned at a management group or resource group scope.",
+   "key_facts": [
+    "outside of standard Azure RBAC",
+    "management group or resource group scope"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#1",
+    "title": "Microsoft customer agreement and Microsoft Entra tenants",
+    "section": "Plan for the Microsoft customer agreement service > Design considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-020",
+   "slice": "normal",
+   "question": "Do I have to migrate apps to new subscriptions during landing zone transitions?",
+   "answerable": true,
+   "reference_answer": "No, you do not necessarily need to migrate existing applications or services into new landing zones or Azure subscriptions.",
+   "key_facts": [
+    "don't necessarily have to migrate"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/align-approach-duplicate-brownfield-audit-only.md",
+    "chunk": "A:ready/landing-zone/align-approach-duplicate-brownfield-audit-only.md#2",
+    "title": "Scenario- Transition an environment by duplicating a landing zone management group",
+    "section": "Scenario: Transition an environment by duplicating a landing zone management group > Transition to the Azure landing zone conceptual architecture"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-021",
+   "slice": "normal",
+   "question": "Who handles the MPA in a CSP setup?",
+   "answerable": true,
+   "reference_answer": "The partner CSP completely manages the Microsoft Partner Agreement.",
+   "key_facts": [
+    "partner CSP completely manages"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#0",
+    "title": "Cloud Solution Provider service",
+    "section": "Plan for the Cloud Solution Provider service"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-022",
+   "slice": "normal",
+   "question": "How do we handle landing zones when different regulations have conflicting connectivity requirements?",
+   "answerable": true,
+   "reference_answer": "You can create a dedicated connectivity management group associated with each specific set of regulations.",
+   "key_facts": [
+    "create a connectivity management group"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/landing-zone-multinational.md",
+    "chunk": "A:ready/landing-zone/landing-zone-multinational.md#8",
+    "title": "Modify an Azure landing zone architecture to meet requirements across multiple locations",
+    "section": "Modify an Azure landing zone architecture to meet requirements across multiple locations > Scenarios that require modification > Management groups"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-023",
+   "slice": "normal",
+   "question": "How do we roll out the landing zone accelerator without breaking our existing environment?",
+   "answerable": true,
+   "reference_answer": "Deploy the Azure landing zone accelerator in parallel with the current environment under the same Microsoft Entra ID tenant. This builds a new management group structure that follows landing zone principles without impacting your existing setup.",
+   "key_facts": [
+    "in parallel with the current environment",
+    "same Microsoft Entra ID tenant",
+    "new management group structure"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/align-scenario-multiple-management-groups.md",
+    "chunk": "A:ready/landing-zone/align-scenario-multiple-management-groups.md#2",
+    "title": "Scenario- Transition management groups to the Azure landing zone conceptual architecture",
+    "section": "Scenario: Transition management groups to the Azure landing zone conceptual architecture > Transition to the Azure landing zone conceptual architecture"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-024",
+   "slice": "normal",
+   "question": "Where should we deploy Azure Application Gateway instead of putting it in the hub?",
+   "answerable": true,
+   "reference_answer": "Treat Application Gateway as an application component and deploy it in a spoke virtual network within the landing zone.",
+   "key_facts": [
+    "spoke virtual network",
+    "landing-zone virtual network"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-app-delivery.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-app-delivery.md#0",
+    "title": "Plan for application delivery",
+    "section": "Plan for application delivery"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-025",
+   "slice": "normal",
+   "question": "How is cybersecurity risk defined here?",
+   "answerable": true,
+   "reference_answer": "It refers to all potential damage or destruction of the business caused by human attackers attempting to steal currency, inside information, or technology.",
+   "key_facts": [
+    "potential damage or destruction",
+    "human attackers"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/landing-zone-security.md",
+    "chunk": "A:ready/considerations/landing-zone-security.md#2",
+    "title": "Improve landing zone security",
+    "section": "Improve landing zone security > Secure > Risk insights"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-026",
+   "slice": "normal",
+   "question": "How do we avoid complex failovers when setting up disaster recovery networks?",
+   "answerable": true,
+   "reference_answer": "You should avoid using overlapping IP address ranges in your production and DR networks. Planning a network architecture that gives concurrent connectivity to all sites helps prevent delayed application failovers.",
+   "key_facts": [
+    "Avoid using overlapping IP address ranges"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md",
+    "chunk": "A:ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md#3",
+    "title": "Business continuity and disaster recovery",
+    "section": "Business continuity and disaster recovery > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-027",
+   "slice": "normal",
+   "question": "which environment dev approach is suggested first?",
+   "answerable": true,
+   "reference_answer": "The Azure landing zone accelerator is recommended because it provides the fastest path to a mature, scaled-out environment.",
+   "key_facts": [
+    "Azure landing zone accelerator is recommended"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/implementation-options.md",
+    "chunk": "A:ready/landing-zone/implementation-options.md#1",
+    "title": "Landing zone implementation options",
+    "section": "Landing zone implementation options > Environment development approaches"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-028",
+   "slice": "normal",
+   "question": "When setting up cost visibility, what is the difference between roles and scopes?",
+   "answerable": true,
+   "reference_answer": "Roles determine the actions a user can take on assets. Scope specifies which assets that user can actually affect.",
+   "key_facts": [
+    "what a user can do",
+    "which assets"
+   ],
+   "type": "compare",
+   "source": {
+    "path": "ready/azure-best-practices/track-costs.md",
+    "chunk": "A:ready/azure-best-practices/track-costs.md#4",
+    "title": "Track costs across business units, environments, or projects",
+    "section": "Track costs across business units, environments, or projects > Provide the right level of cost access"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-029",
+   "slice": "normal",
+   "question": "What permissions does a rogue admin need in a subscription to create an unauthorized private endpoint?",
+   "answerable": true,
+   "reference_answer": "A rogue administrator requires join action rights on a specific subnet along with private endpoint write access to a resource group.",
+   "key_facts": [
+    "join/action",
+    "privateEndpoints/write"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md",
+    "chunk": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#2",
+    "title": "Limit cross-tenant private endpoint connections in Azure",
+    "section": "Limit cross-tenant private endpoint connections in Azure > Deny private endpoints linked to services in other tenants"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-030",
+   "slice": "normal",
+   "question": "How should I scale my workloads so I don't hit platform limits?",
+   "answerable": true,
+   "reference_answer": "Treat subscriptions as scale units and scale out resources and subscriptions as needed to avoid reaching platform limits.",
+   "key_facts": [
+    "subscriptions as scale units",
+    "scale out resources and subscriptions"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/resource-org-subscriptions.md",
+    "chunk": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#11",
+    "title": "Subscription considerations and recommendations",
+    "section": "Subscription considerations and recommendations > Subscription recommendations > Quota and capacity recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-031",
+   "slice": "normal",
+   "question": "Which subnet should host our private endpoints in an Azure Machine Learning network setup?",
+   "answerable": true,
+   "reference_answer": "You should use separate subnets for training and scoring, placing all private endpoints in the training subnet.",
+   "key_facts": [
+    "training subnet"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/ai-machine-learning-enterprise-security.md",
+    "chunk": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#3",
+    "title": "Machine learning enterprise security",
+    "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (Azure Virtual Network) > Virtual network and private endpoint design"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-032",
+   "slice": "normal",
+   "question": "How do I filter Azure Customer Enablement Offers for landing zones in my area?",
+   "answerable": true,
+   "reference_answer": "Under the Cloud Adoption Framework Methodology dropdown, check the Ready box, and then select your region from the Regions dropdown.",
+   "key_facts": [
+    "Cloud Adoption Framework Methodology",
+    "Ready",
+    "Regions"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/partner-landing-zone.md",
+    "chunk": "A:ready/landing-zone/partner-landing-zone.md#4",
+    "title": "Get help building a landing zone",
+    "section": "How to get help building a landing zone > Option 2 - Partner offers > How to find partner offers"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-033",
+   "slice": "normal",
+   "question": "What factors determine how long it takes to reach the target cloud architecture?",
+   "answerable": true,
+   "reference_answer": "The duration depends on the size of the company, existing technical footprint, and technical team skilling maturity.",
+   "key_facts": [
+    "size of the organization",
+    "current technical footprint",
+    "skilling maturity"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/landing-zone-journey.md",
+    "chunk": "A:ready/landing-zone/landing-zone-journey.md#0",
+    "title": "Journey toward the target architecture",
+    "section": "Journey toward the target architecture"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-034",
+   "slice": "normal",
+   "question": "How can teams enforce peer review for code changes?",
+   "answerable": true,
+   "reference_answer": "Teams should use version control systems like Git and Git repositories to define important branches and protect them with branch policies that require a minimum number of member approvals.",
+   "key_facts": [
+    "version control systems like Git|Git repositories",
+    "protect them with branch policies|branch policies"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/considerations/automation.md",
+    "chunk": "A:ready/considerations/automation.md#1",
+    "title": "Automation",
+    "section": "Automation > Platform automation considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-035",
+   "slice": "normal",
+   "question": "How can the platform team stop developers from creating separate Entra tenants for grassroots innovation?",
+   "answerable": true,
+   "reference_answer": "Platform teams should provide an easily accessible and efficient process to grant access to Azure sandbox subscriptions homed in the organization's primary or corporate Microsoft Entra tenant.",
+   "key_facts": [
+    "Azure sandbox subscription|Azure sandbox subscriptions",
+    "corporate or primary Microsoft Entra tenant"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/scenarios.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#7",
+    "title": "Scenarios for multiple Microsoft Entra tenants",
+    "section": "Scenarios for multiple Microsoft Entra tenants > Grassroots / Shadow IT / Start-ups"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-036",
+   "slice": "normal",
+   "question": "What's the benefit of using an Azure Dev/Test subscription for non-production environments?",
+   "answerable": true,
+   "reference_answer": "Azure Dev/Test subscription offerings offer discounted rates on software licensing and Azure services. They can also serve as isolated sandbox environments that let teams quickly build and dismantle resources while assisting with security and data protection concerns.",
+   "key_facts": [
+    "discounted rates",
+    "isolated sandbox environments"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-best-practices/initial-subscriptions.md",
+    "chunk": "A:ready/azure-best-practices/initial-subscriptions.md#1",
+    "title": "Create your initial Azure subscriptions",
+    "section": "Create your initial Azure subscriptions > Create subscriptions"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-037",
+   "slice": "normal",
+   "question": "When should we use a traditional hub-and-spoke network topology regarding site-to-site tunnels?",
+   "answerable": true,
+   "reference_answer": "You should use it when you have few branch locations per region and need fewer than 30 IPSec site-to-site tunnels.",
+   "key_facts": [
+    "fewer than 30 IPSec site-to-site tunnels"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-best-practices/define-an-azure-network-topology.md",
+    "chunk": "A:ready/azure-best-practices/define-an-azure-network-topology.md#2",
+    "title": "Define an Azure network topology",
+    "section": "Define an Azure network topology > Traditional Azure networking topology"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-038",
+   "slice": "normal",
+   "question": "What details should app teams submit during subscription intake?",
+   "answerable": true,
+   "reference_answer": "Application teams should provide requirements such as anticipated budgets, subscription owners, networking expectations, and business criticality & confidentiality classification.",
+   "key_facts": [
+    "anticipated budgets",
+    "subscription owners",
+    "networking expectations",
+    "business criticality & confidentiality classification"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/subscription-vending.md",
+    "chunk": "A:ready/landing-zone/design-area/subscription-vending.md#3",
+    "title": "Subscription vending",
+    "section": "Subscription vending > How to implement subscription vending > Establish business logic and approval process"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-039",
+   "slice": "normal",
+   "question": "Which components have predefined alerts?",
+   "answerable": true,
+   "reference_answer": "Alerts are defined for components such as ExpressRoute, Firewall, Virtual Network, Virtual WAN, Log Analytics workspace, Private DNS zone, Key Vault, Virtual Machine, and Storage account.",
+   "key_facts": [
+    "Azure ExpressRoute",
+    "Azure Firewall",
+    "Azure Virtual Network",
+    "Azure Virtual WAN"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-monitor.md",
+    "chunk": "A:ready/landing-zone/design-area/management-monitor.md#1",
+    "title": "Monitor Azure platform landing zone components",
+    "section": "Monitor Azure platform landing zone components > Azure landing zone monitoring guidance"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-040",
+   "slice": "normal",
+   "question": "Why should we integrate CI/CD tools with Microsoft Entra ID rather than using personal access tokens?",
+   "answerable": true,
+   "reference_answer": "Integrating with Microsoft Entra ID allows you to utilize all of its features. It helps streamline identity lifecycle management and the role assignment process.",
+   "key_facts": [
+    "streamline your role assignment process",
+    "identity lifecycle management"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/considerations/security-considerations-tools.md",
+    "chunk": "A:ready/considerations/security-considerations-tools.md#1",
+    "title": "Role-based access control for DevOps tools",
+    "section": "Role-based access control for DevOps tools > Prerequisites"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-041",
+   "slice": "normal",
+   "question": "What role does an Azure subscription play regarding billing and legal terms?",
+   "answerable": true,
+   "reference_answer": "An Azure subscription acts as both a legal agreement tied to a specific rate plan and terms, and a payment agreement where monthly costs are billed to the provided payment method.",
+   "key_facts": [
+    "A legal agreement",
+    "A payment agreement"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/fundamental-concepts.md",
+    "chunk": "A:ready/considerations/fundamental-concepts.md#2",
+    "title": "Azure fundamental concepts",
+    "section": "Azure fundamental concepts > Azure subscription purposes"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-042",
+   "slice": "normal",
+   "question": "What are the two editions available for Microsoft Defender for Cloud?",
+   "answerable": true,
+   "reference_answer": "Microsoft Defender for Cloud is available in a Free tier and an Enhanced security features tier.",
+   "key_facts": [
+    "Free",
+    "Enhanced security features"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/azure-setup-guide/monitoring-reporting.md",
+    "chunk": "A:ready/azure-setup-guide/monitoring-reporting.md#4",
+    "title": "Monitoring and reporting in Azure",
+    "section": "Monitoring and reporting in Azure > Microsoft Defender for Cloud"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-043",
+   "slice": "normal",
+   "question": "What core problems does a hub-and-spoke network solve in Azure?",
+   "answerable": true,
+   "reference_answer": "Hub-and-spoke networking addresses cost savings and management efficiency by centralizing shared services like NVAs and DNS servers. It also overcomes Azure subscription resource limits through virtual network peering and institutes a separation of concerns between central IT and workload teams.",
+   "key_facts": [
+    "Saving on costs and efficient management",
+    "Overcoming subscription limits",
+    "separation of concerns"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/azure-best-practices/hub-spoke-network-topology.md",
+    "chunk": "A:ready/azure-best-practices/hub-spoke-network-topology.md#0",
+    "title": "Hub-and-spoke network topology",
+    "section": "Hub-and-spoke network topology"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-044",
+   "slice": "normal",
+   "question": "What reference implementations are provided for Azure landing zones?",
+   "answerable": true,
+   "reference_answer": "The available reference implementation options are Azure landing zone with Azure Virtual WAN, traditional hub and spoke, foundation, and for small enterprises.",
+   "key_facts": [
+    "Azure Virtual WAN",
+    "traditional hub and spoke",
+    "Azure landing zone foundation",
+    "Azure landing zone for small enterprises"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/tailoring-alz.md",
+    "chunk": "A:ready/landing-zone/tailoring-alz.md#0",
+    "title": "Tailor the Azure landing zone architecture",
+    "section": "Tailor the Azure landing zone architecture to meet requirements"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-045",
+   "slice": "normal",
+   "question": "Why should we keep daily web and email tasks away from admin accounts?",
+   "answerable": true,
+   "reference_answer": "Web browsing and email are frequent attack vectors, so separating them from administrative access reduces the impact if an account is compromised.",
+   "key_facts": [
+    "common attack vectors"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access-landing-zones.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#7",
+    "title": "Landing zone identity and access management",
+    "section": "Landing zone identity and access management > Design recommendations > General recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-046",
+   "slice": "normal",
+   "question": "Does standard ExpressRoute private peering encrypt traffic by default?",
+   "answerable": true,
+   "reference_answer": "No, traffic over ExpressRoute with private peering is not currently encrypted.",
+   "key_facts": [
+    "traffic isn't currently encrypted|isn't currently encrypted"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/define-network-encryption-requirements.md",
+    "chunk": "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+    "title": "Define network encryption requirements",
+    "section": "Define network encryption requirements"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-047",
+   "slice": "normal",
+   "question": "What tools or docs show when built-in Azure policies supersede our landing zone policies?",
+   "answerable": true,
+   "reference_answer": "You can periodically check the Azure Enterprise Scale What's new wiki for superseded policies, or run the Azure Governance Visualizer script to identify policies flagged as obsolete.",
+   "key_facts": [
+    "Azure Enterprise Scale What's new wiki",
+    "Azure Governance Visualizer"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+    "chunk": "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#1",
+    "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+    "section": "Azure landing zone governance guide: Migrate Azure landing zone policies to Azure built-in policies > Manual update steps for Azure landing zone environments > Detect updates for Azure landing zone policies"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-048",
+   "slice": "normal",
+   "question": "Where should we host private DNS zones for Azure PaaS?",
+   "answerable": true,
+   "reference_answer": "You should create the Azure Private DNS zones inside a global connectivity subscription.",
+   "key_facts": [
+    "global connectivity subscription"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md",
+    "chunk": "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#1",
+    "title": "DNS for on-premises and Azure",
+    "section": "DNS for on-premises and Azure resources"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-049",
+   "slice": "normal",
+   "question": "What is the sovereign landing zone meant for?",
+   "answerable": true,
+   "reference_answer": "It is a tailored variant of the Azure landing zone architecture intended for organizations requiring advanced sovereignty controls.",
+   "key_facts": [
+    "advanced sovereignty controls",
+    "sovereign landing zone (preview)"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/sovereign-landing-zone.md",
+    "chunk": "A:ready/landing-zone/sovereign-landing-zone.md#2",
+    "title": "Sovereignty considerations for Azure landing zones",
+    "section": "Sovereignty considerations for Azure landing zones > Sovereign landing zone"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-050",
+   "slice": "normal",
+   "question": "What's the best way to link our on-prem datacenters to Azure?",
+   "answerable": true,
+   "reference_answer": "ExpressRoute should serve as the primary connectivity channel for connecting an on-premises network to Azure, with VPNs used as a backup. You should also use dual circuits from different peering locations to remove single points of failure.",
+   "key_facts": [
+    "ExpressRoute as the primary connectivity channel",
+    "dual ExpressRoute circuits"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/connectivity-to-azure.md",
+    "chunk": "A:ready/azure-best-practices/connectivity-to-azure.md#1",
+    "title": "Connectivity to Azure",
+    "section": "Connectivity to Azure"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-051",
+   "slice": "normal",
+   "question": "What is the purpose of Azure Policy?",
+   "answerable": true,
+   "reference_answer": "Azure Policy helps create, assign, and manage policies that enforce rules on resources to maintain compliance with corporate standards and SLAs. It also scans resources to identify non-compliant ones.",
+   "key_facts": [
+    "enforce rules",
+    "stay compliant|compliant",
+    "scans your resources"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-setup-guide/govern-org-compliance.md",
+    "chunk": "A:ready/azure-setup-guide/govern-org-compliance.md#1",
+    "title": "Governance, security, and compliance in Azure",
+    "section": "Governance, security, and compliance in Azure > Azure Policy"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-052",
+   "slice": "normal",
+   "question": "What tool should brownfield environments use to give on-prem AD DS users SSO to Entra-backed apps?",
+   "answerable": true,
+   "reference_answer": "You should deploy Microsoft Entra Connect cloud sync. This enables secure single sign-on for your local AD DS users.",
+   "key_facts": [
+    "Microsoft Entra Connect cloud sync",
+    "single sign-on|SSO"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/brownfield-considerations.md",
+    "chunk": "A:ready/landing-zone/brownfield-considerations.md#2",
+    "title": "Brownfield landing zone considerations",
+    "section": "Brownfield landing zone considerations > Security"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-053",
+   "slice": "normal",
+   "question": "Why is accurate resource naming important during a security incident?",
+   "answerable": true,
+   "reference_answer": "Accurate naming helps quickly identify affected systems, their supported functions, and their potential business impact. In addition, security tools like Microsoft Defender for Cloud and Microsoft Sentinel use resource names to reference resources, logs, and alerts.",
+   "key_facts": [
+    "identify affected systems",
+    "potential business impact",
+    "Microsoft Defender for Cloud",
+    "Microsoft Sentinel"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-best-practices/naming-and-tagging.md",
+    "chunk": "A:ready/azure-best-practices/naming-and-tagging.md#1",
+    "title": "Develop your naming and tagging strategy for Azure resources",
+    "section": "Develop your naming and tagging strategy for Azure resources > Purpose of naming and tagging"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-054",
+   "slice": "normal",
+   "question": "What two elements make up our cloud security perimeter?",
+   "answerable": true,
+   "reference_answer": "The cloud perimeter consists of network security controls and Zero Trust access controls, as traditional datacenter boundaries no longer apply.",
+   "key_facts": [
+    "network security controls",
+    "Zero Trust access controls"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/security.md",
+    "chunk": "A:ready/landing-zone/design-area/security.md#9",
+    "title": "Security design in Azure",
+    "section": "Design area: Security > Security design considerations > Access control design considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-055",
+   "slice": "normal",
+   "question": "How should we automate creating new subscriptions if possible?",
+   "answerable": true,
+   "reference_answer": "Subscriptions should be created programmatically using a service principal that has been granted permission to create them. You should also establish a security group authorized to request subscriptions through an automated workflow.",
+   "key_facts": [
+    "programmatically create new subscriptions",
+    "service principal",
+    "security group",
+    "automated workflow"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/scale-subscriptions.md",
+    "chunk": "A:ready/azure-best-practices/scale-subscriptions.md#5",
+    "title": "Create additional subscriptions to scale your Azure environment",
+    "section": "Create additional subscriptions to scale your Azure environment > Tips for creating new subscriptions"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-056",
+   "slice": "normal",
+   "question": "What are the eight design areas shown in the landing zone conceptual architecture?",
+   "answerable": true,
+   "reference_answer": "The eight design areas cover Azure billing and Microsoft Entra tenant, identity and access management, resource organization, network topology and connectivity, security, management, governance, and platform automation and DevOps.",
+   "key_facts": [
+    "Azure billing and Microsoft Entra tenant",
+    "identity and access management",
+    "resource organization",
+    "network topology and connectivity"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/index.md",
+    "chunk": "A:ready/landing-zone/index.md#1",
+    "title": "What is an Azure landing zone?",
+    "section": "What is an Azure landing zone? > Azure landing zone architecture"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-057",
+   "slice": "normal",
+   "question": "Is there a maximum limit for vnet connections inside a virtual hub?",
+   "answerable": true,
+   "reference_answer": "Yes, you should avoid creating more than 500 virtual network connections for each Virtual WAN virtual hub.",
+   "key_facts": [
+    "500 virtual network connections"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/virtual-wan-network-topology.md",
+    "chunk": "A:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+    "title": "Virtual WAN network topology",
+    "section": "Virtual WAN network topology > Virtual WAN network design recommendations"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-058",
+   "slice": "normal",
+   "question": "where should we put policy definitions?",
+   "answerable": true,
+   "reference_answer": "You should establish Azure Policy definitions at the top-level root management group so they can be assigned at inherited scopes.",
+   "key_facts": [
+    "top-level root management group"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/governance.md",
+    "chunk": "A:ready/landing-zone/design-area/governance.md#11",
+    "title": "Azure governance design area",
+    "section": "Design area: Azure governance > Azure governance recommendations > Deployment acceleration recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-059",
+   "slice": "normal",
+   "question": "What are the four phases of the landing zone journey in the Ready guide?",
+   "answerable": true,
+   "reference_answer": "The landing zone journey comprises four main phases: bootstrapping your environment, deploying Azure platform landing zone components, the subscription landing zone vending process, and deploying workload landing zone components.",
+   "key_facts": [
+    "Bootstrap your environment",
+    "Deploy Azure platform landing zone components",
+    "Subscription landing zone vending process",
+    "Deploy workload landing zone components"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/index.md",
+    "chunk": "A:ready/index.md#1",
+    "title": "Prepare for cloud adoption",
+    "section": "Prepare for cloud adoption > Landing zone journey"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-060",
+   "slice": "normal",
+   "question": "What four levels of scope are used to organize resources in Azure?",
+   "answerable": true,
+   "reference_answer": "Azure resources are organized across four scope levels: management groups, subscriptions, resource groups, and resources.",
+   "key_facts": [
+    "management groups",
+    "subscriptions",
+    "resource groups",
+    "resources"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/resource-org.md",
+    "chunk": "A:ready/landing-zone/design-area/resource-org.md#2",
+    "title": "Resource organization design area overview",
+    "section": "Resource organization > Design area overview"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-061",
+   "slice": "normal",
+   "question": "Can I use the same managed identity for dev and prod apps?",
+   "answerable": true,
+   "reference_answer": "No, you should not share credentials or managed identities among different environments or applications to reduce security risks and simplify revocation.",
+   "key_facts": [
+    "shouldn't share credentials",
+    "among various environments"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access-application-access.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access-application-access.md#5",
+    "title": "Application identity and access management",
+    "section": "Application identity and access management > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-062",
+   "slice": "normal",
+   "question": "What security and management issues come with using multiple Microsoft Entra tenants?",
+   "answerable": true,
+   "reference_answer": "Using multiple tenants increases the attack surface area, creates management overhead and user friction, and lacks centralized configuration or management.",
+   "key_facts": [
+    "increase the attack surface area",
+    "management overhead",
+    "No centralized configuration or management"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/overview.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/overview.md#3",
+    "title": "Azure landing zones and multiple Microsoft Entra tenants",
+    "section": "Azure landing zones and multiple Microsoft Entra tenants > Why a single Microsoft Entra tenant is sufficient > Complexities with multiple Microsoft Entra tenants"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-063",
+   "slice": "normal",
+   "question": "How should multi-tenant consumers handle canary environments?",
+   "answerable": true,
+   "reference_answer": "Multi-tenant ALZ consumers should follow the canary guidance in each Microsoft Entra tenant separately.",
+   "key_facts": [
+    "separately|in each Microsoft Entra tenant separately"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/canary.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/canary.md#0",
+    "title": "Azure landing zones canary approach with multiple tenants",
+    "section": "Azure landing zones canary approach with multiple tenants"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-064",
+   "slice": "normal",
+   "question": "Why might a company choose the complete isolation approach for automation?",
+   "answerable": true,
+   "reference_answer": "Some organizations must use this segregation because of regulatory compliance controls enforced on them.",
+   "key_facts": [
+    "regulatory compliance controls"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/automation.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/automation.md#2",
+    "title": "Automate Azure landing zones across multiple tenants",
+    "section": "Automate Azure landing zones across multiple tenants > Approaches > Approach 1 – Complete isolation"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-065",
+   "slice": "normal",
+   "question": "How can we connect Azure to another cloud provider if ExpressRoute isn't an option?",
+   "answerable": true,
+   "reference_answer": "You can use a Site-to-Site VPN over the internet to establish the connection between Azure and the other cloud provider.",
+   "key_facts": [
+    "Site-to-Site VPN over the internet"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/connectivity-to-other-providers.md",
+    "chunk": "A:ready/azure-best-practices/connectivity-to-other-providers.md#3",
+    "title": "Connectivity to other cloud providers",
+    "section": "Connectivity to other cloud providers > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-066",
+   "slice": "normal",
+   "question": "What happens to private DNS zone records when someone removes a private endpoint?",
+   "answerable": true,
+   "reference_answer": "When an application owner deletes the private endpoint, the matching records in the private DNS zone are automatically removed.",
+   "key_facts": [
+    "automatically removed"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/private-link-and-dns-integration-at-scale.md",
+    "chunk": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#14",
+    "title": "Private Link and DNS integration at scale",
+    "section": "Private Link and DNS integration at scale > Application owner experience"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-067",
+   "slice": "normal",
+   "question": "How many concurrent packet captures can I run on a single Azure VPN Gateway?",
+   "answerable": true,
+   "reference_answer": "You can run a maximum of five packet captures in parallel per gateway, covering gateway-wide or per-connection sessions.",
+   "key_facts": [
+    "maximum of five packet captures",
+    "run in parallel"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-traffic-inspection.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#1",
+    "title": "Plan for traffic inspection",
+    "section": "Plan for traffic inspection > Design considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-068",
+   "slice": "normal",
+   "question": "Why should we use groups instead of individual users for Azure access?",
+   "answerable": true,
+   "reference_answer": "Using groups simplifies access policy maintenance, ensures consistent team access management, and minimizes configuration mistakes.",
+   "key_facts": [
+    "simplifies maintenance of access policies",
+    "consistent access management",
+    "reduces configuration errors"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-setup-guide/manage-access.md",
+    "chunk": "A:ready/azure-setup-guide/manage-access.md#0",
+    "title": "Manage access to your Azure environment with Azure role-based access control",
+    "section": "Manage access to your Azure environment with Azure role-based access control"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-069",
+   "slice": "normal",
+   "question": "How can we use the same NetOps role for both central IT and spoke teams without granting excessive permissions?",
+   "answerable": true,
+   "reference_answer": "You can assign the identical role definition at different scopes. For example, central IT receives the NetOps role on the hub subscription, while workload teams are assigned the same role only within their specific spoke subscription.",
+   "key_facts": [
+    "different scopes",
+    "scope-based assignments"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/considerations/roles.md",
+    "chunk": "A:ready/considerations/roles.md#5",
+    "title": "Recommended Azure role-based access control",
+    "section": "Azure role-based access control > Separation of responsibilities and roles for large organizations"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-070",
+   "slice": "normal",
+   "question": "What should we use as our primary units of management?",
+   "answerable": true,
+   "reference_answer": "You should use subscriptions as units of management to scale and speed up app migrations and development.",
+   "key_facts": [
+    "subscriptions as units of management"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-principles.md",
+    "chunk": "A:ready/landing-zone/design-principles.md#2",
+    "title": "Azure landing zone design principles",
+    "section": "Azure landing zone design principles > Subscription democratization"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-071",
+   "slice": "normal",
+   "question": "What role does DevOps play in managing Azure landing zones?",
+   "answerable": true,
+   "reference_answer": "DevOps serves as the framework directing the team or teams managing the entire Azure landing zones lifecycle. It guides team organization, architectural evolution, CI/CD code implementation, incident response, and landing zone provisioning automation.",
+   "key_facts": [
+    "framework that guides your team",
+    "entire Azure landing zones lifecycle management"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/considerations/devops-principles-and-practices.md",
+    "chunk": "A:ready/considerations/devops-principles-and-practices.md#0",
+    "title": "DevOps considerations",
+    "section": "DevOps considerations > What is DevOps"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-072",
+   "slice": "normal",
+   "question": "Where can I check out docs and examples for the enterprise-scale Terraform module?",
+   "answerable": true,
+   "reference_answer": "You can explore the module documentation on GitHub to find more examples and tutorials for customizing your deployment.",
+   "key_facts": [
+    "module documentation on GitHub",
+    "examples and tutorials"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/deploy-landing-zones-with-terraform.md",
+    "chunk": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#13",
+    "title": "Deploy Azure landing zones by using Terraform",
+    "section": "Azure landing zones Terraform module > Next steps"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-073",
+   "slice": "normal",
+   "question": "How does Azure Policy link Private DNS zones when using Azure Lighthouse?",
+   "answerable": true,
+   "reference_answer": "Azure Policy for Private Endpoints Private DNS Zone automatically links spoke Microsoft Entra tenants to the centralized Private DNS Zones in the hub Microsoft Entra tenant.",
+   "key_facts": [
+    "spoke Microsoft Entra tenants",
+    "hub Microsoft Entra tenant"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/lighthouse.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/lighthouse.md#3",
+    "title": "Azure Lighthouse usage in Azure landing zones multi-tenant scenarios",
+    "section": "Azure Lighthouse usage in Azure landing zones multi-tenant scenarios > Azure landing zones scenario - Azure Lighthouse and Private DNS at scale"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-074",
+   "slice": "normal",
+   "question": "When should we choose Azure Virtual WAN instead of a traditional hub-and-spoke setup across regions?",
+   "answerable": true,
+   "reference_answer": "You should use an Azure Virtual WAN architecture if you need hub-and-spoke networks across more than two regions, require global transit connectivity among cross-region landing zones, and wish to minimize network management overhead.",
+   "key_facts": [
+    "across more than two Azure regions",
+    "global transit connectivity",
+    "minimize network management overhead"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-best-practices/traditional-azure-networking-topology.md",
+    "chunk": "A:ready/azure-best-practices/traditional-azure-networking-topology.md#5",
+    "title": "Traditional Azure networking topology",
+    "section": "Traditional Azure networking topology > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-075",
+   "slice": "normal",
+   "question": "What components should I include when building a good Bicep module?",
+   "answerable": true,
+   "reference_answer": "A quality Bicep module should define multiple related resources that form a logical grouping, such as an app, its hosting plan, and a storage account.",
+   "key_facts": [
+    "multiple related resources",
+    "logical grouping of resources"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/infrastructure-as-code.md",
+    "chunk": "A:ready/considerations/infrastructure-as-code.md#5",
+    "title": "Infrastructure as Code",
+    "section": "Infrastructure as Code > Infrastructure as Code modules > Bicep modules"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-076",
+   "slice": "normal",
+   "question": "Why would we make a separate archetype for PCI workloads under Landing Zones?",
+   "answerable": true,
+   "reference_answer": "You should use a separate PCI DSS archetype if a subsystem of your SaaS product needs to meet PCI-DSS compliance, ensuring all relevant subscriptions are grouped together.",
+   "key_facts": [
+    "PCI-DSS compliant|PCI DSS compliant",
+    "PCI DSS archetype|PCI-DSS archetype"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/isv-landing-zone.md",
+    "chunk": "A:ready/landing-zone/isv-landing-zone.md#14",
+    "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+    "section": "Independent software vendor (ISV) considerations for Azure landing zones > Management groups > Landing Zones management group"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-077",
+   "slice": "normal",
+   "question": "Can application security groups protect resources across different virtual networks?",
+   "answerable": true,
+   "reference_answer": "No, application security groups do not span or provide protection across virtual networks.",
+   "key_facts": [
+    "don't span|do not span",
+    "across virtual networks"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+    "title": "Plan for landing zone network segmentation",
+    "section": "Plan for landing zone network segmentation"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-078",
+   "slice": "normal",
+   "question": "What's the recommendation for scoping and locating our Virtual Network Manager instance?",
+   "answerable": true,
+   "reference_answer": "You should create the Virtual Network Manager instance in the Connectivity subscription. Its scope should be set to the intermediate root management group.",
+   "key_facts": [
+    "Connectivity subscription",
+    "intermediate root management group"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/azure-virtual-network-manager.md",
+    "chunk": "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+    "title": "Azure Virtual Network Manager in Azure landing zones",
+    "section": "Azure Virtual Network Manager in Azure landing zones > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-079",
+   "slice": "normal",
+   "question": "How many monitor logs workspaces should we deploy for central management?",
+   "answerable": true,
+   "reference_answer": "You should use a single monitor logs workspace for central management, unless data retention, data sovereignty, or Azure RBAC policies require separate ones.",
+   "key_facts": [
+    "single monitor logs workspace"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-platform.md",
+    "chunk": "A:ready/landing-zone/design-area/management-platform.md#3",
+    "title": "Inventory and visibility considerations",
+    "section": "Inventory and visibility considerations > Inventory and visibility recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-080",
+   "slice": "normal",
+   "question": "Where can I find an interactive version of the Azure setup guide?",
+   "answerable": true,
+   "reference_answer": "You can find an interactive experience of the guide in the Azure portal by going to the Azure Quickstart Center, choosing the Projects and guides tab, and selecting Azure Setup Guide.",
+   "key_facts": [
+    "Azure Quickstart Center",
+    "Projects and guides",
+    "Azure Setup Guide"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-setup-guide/index.md",
+    "chunk": "A:ready/azure-setup-guide/index.md#0",
+    "title": "Azure setup guide overview",
+    "section": "Azure setup guide overview"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-081",
+   "slice": "normal",
+   "question": "Can I modify our tenant's initial onmicrosoft.com domain name after it's set up?",
+   "answerable": true,
+   "reference_answer": "No, the `*.onmicrosoft.com` domain name assigned to a Microsoft Entra tenant cannot be changed once it has been created.",
+   "key_facts": [
+    "cannot be changed once created"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-ad-define.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-ad-define.md#0",
+    "title": "Define Microsoft Entra tenants",
+    "section": "Define Microsoft Entra tenants"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-082",
+   "slice": "normal",
+   "question": "Why do we need identity and access management in the cloud?",
+   "answerable": true,
+   "reference_answer": "It builds a security perimeter, ensures proper authorization so only verified users access apps, and provides reliable audit logging.",
+   "key_facts": [
+    "security perimeter",
+    "audit logging"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access.md#0",
+    "title": "Azure identity and access management design area",
+    "section": "Identity and access management design area"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-083",
+   "slice": "normal",
+   "question": "What is EPAC and what can it do for policy management?",
+   "answerable": true,
+   "reference_answer": "EPAC is an open-source project built on a PowerShell module that integrates IaC with Azure Policy. It allows you to handle stateful policy deployments, complex scenarios like sovereign clouds, exemptions, documentation, workflows, and noncompliance reports.",
+   "key_facts": [
+    "open-source project",
+    "PowerShell module",
+    "stateful policy deployments",
+    "exemptions and policy documentation"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/policy-management/enterprise-policy-as-code.md",
+    "chunk": "A:ready/policy-management/enterprise-policy-as-code.md#1",
+    "title": "Advanced Azure Policy management",
+    "section": "Advanced Azure Policy management > What is Enterprise Policy as Code (EPAC)?"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-084",
+   "slice": "normal",
+   "question": "What is the main objective of using TDD?",
+   "answerable": true,
+   "reference_answer": "The goal of TDD is to address better design, rather than just creating a suite of tests.",
+   "key_facts": [
+    "address better design"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/considerations/development-strategy-test-driven-development.md",
+    "chunk": "A:ready/considerations/development-strategy-test-driven-development.md#2",
+    "title": "Test-driven development for Azure Landing Zones",
+    "section": "Test-driven development for Azure landing zones > Test-driven development cycle"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-085",
+   "slice": "normal",
+   "question": "How can we target tag policies to specific Azure regions during assignment?",
+   "answerable": true,
+   "reference_answer": "You can configure a resource selector, such as resourceLocation, when creating the policy assignment to target and filter specific regions within your scope.",
+   "key_facts": [
+    "resource selector",
+    "resourceLocation"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md",
+    "chunk": "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#7",
+    "title": "Resource naming and tagging decision guide",
+    "section": "Resource naming and tagging decision guide > Multiregion resource tagging"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-086",
+   "slice": "normal",
+   "question": "What maintenance differences exist between AD DS on Azure VMs and Domain Services?",
+   "answerable": true,
+   "reference_answer": "AD DS on Windows VMs is an IaaS solution fully controlled by administrators. With Domain Services, administrators lack direct access to domain controllers and are not responsible for patching or maintenance operations.",
+   "key_facts": [
+    "fully control",
+    "don't have direct access",
+    "aren't responsible for patching"
+   ],
+   "type": "compare",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#5",
+    "title": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones",
+    "section": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones > Microsoft Entra ID, Domain Services, and AD DS"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.7-flash"
+  },
+  {
+   "id": "n-087",
+   "slice": "normal",
+   "question": "Where can we get the diagram to edit for our requirements?",
+   "answerable": true,
+   "reference_answer": "You can download the Visio file and modify it to fit your specific business and technical requirements.",
+   "key_facts": [
+    "Download the Visio file"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-areas.md",
+    "chunk": "A:ready/landing-zone/design-areas.md#0",
+    "title": "Azure landing zone design areas",
+    "section": "Azure landing zone design areas and conceptual architecture"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-088",
+   "slice": "normal",
+   "question": "How do key vault access policies handle permissions for individual secrets?",
+   "answerable": true,
+   "reference_answer": "Access policy assignments grant permissions separately to keys, secrets, or certificates, but they do not support granular, object-level permissions for a specific key, secret, or certificate.",
+   "key_facts": [
+    "grant permissions separately",
+    "don't support granular, object-level permissions"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/encryption-and-keys.md",
+    "chunk": "A:ready/landing-zone/design-area/encryption-and-keys.md#1",
+    "title": "Encryption and key management in Azure",
+    "section": "Encryption and key management in Azure > Design considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-089",
+   "slice": "normal",
+   "question": "What problems can config drift cause?",
+   "answerable": true,
+   "reference_answer": "Discrepancies in environment configurations lead to configuration drift, which can cause data loss, slower deployments, and failures.",
+   "key_facts": [
+    "data loss",
+    "slower deployments",
+    "failures"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/considerations/environments.md",
+    "chunk": "A:ready/considerations/environments.md#1",
+    "title": "Environments",
+    "section": "Environments > Design considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-090",
+   "slice": "normal",
+   "question": "what gateway SKUs are needed for FastPath with OCI?",
+   "answerable": true,
+   "reference_answer": "The virtual network gateway must use either the Ultra Performance SKU or the ErGw3AZ SKU to enable route management for FastPath.",
+   "key_facts": [
+    "Ultra Performance SKU|ErGw3AZ SKU"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/connectivity-to-other-providers-oci.md",
+    "chunk": "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#0",
+    "title": "Connectivity to Oracle Cloud Infrastructure",
+    "section": "Connectivity to Oracle Cloud Infrastructure"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-091",
+   "slice": "normal",
+   "question": "When do we have to use Azure DevOps repos instead of GitHub?",
+   "answerable": true,
+   "reference_answer": "You must use Azure DevOps repositories when local data residency rules apply and GitHub Repos cannot satisfy them.",
+   "key_facts": [
+    "Azure DevOps repositories",
+    "data sovereignty/residency requirements"
+   ],
+   "type": "when",
+   "source": {
+    "path": "ready/considerations/devops-toolchain.md",
+    "chunk": "A:ready/considerations/devops-toolchain.md#3",
+    "title": "DevOps toolchain",
+    "section": "DevOps toolchain > DevOps toolchain considerations > Continuous Integration and Continuous Delivery"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-092",
+   "slice": "normal",
+   "question": "What functions should enabling teams handle regarding templates?",
+   "answerable": true,
+   "reference_answer": "Enabling teams should establish a common set of reusable templates and libraries for application or platform teams while fostering InnerSourcing, such as Azure verified modules.",
+   "key_facts": [
+    "reusable templates and libraries",
+    "Azure verified modules"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/devops-teams-topologies.md",
+    "chunk": "A:ready/considerations/devops-teams-topologies.md#6",
+    "title": "DevOps teams topologies",
+    "section": "DevOps teams topologies > Design recommendations > Define functions for enabling teams"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-093",
+   "slice": "normal",
+   "question": "Why does Contoso maintain separate Microsoft Entra tenants for Fabrikam and Tailwind?",
+   "answerable": true,
+   "reference_answer": "They keep these tenants separated because parts of the Contoso Corporation and its acquired companies might be sold in the future.",
+   "key_facts": [
+    "kept separated because parts",
+    "sold in the future"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#1",
+    "title": "Considerations and recommendations for multi-tenant Azure landing zone scenarios",
+    "section": "Considerations and recommendations for multi-tenant Azure landing zone scenarios > Azure landing zones with multiple Microsoft Entra tenants"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-094",
+   "slice": "normal",
+   "question": "What's an AI factory?",
+   "answerable": true,
+   "reference_answer": "An AI factory is a system of repeatable business processes and standardized artifacts that helps organizations develop and deploy many machine learning use cases.",
+   "key_facts": [
+    "repeatable business processes",
+    "standardized artifacts"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/azure-best-practices/ai-machine-learning-mlops.md",
+    "chunk": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#17",
+    "title": "Machine learning operations",
+    "section": "Machine learning operations > AI factory for organization machine learning operations"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-095",
+   "slice": "normal",
+   "question": "How is the current management group hierarchy structured in the regional organization scenario?",
+   "answerable": true,
+   "reference_answer": "The management group hierarchy is based on dev/test/prod environments at the first level and on geography at the second level.",
+   "key_facts": [
+    "dev/test/prod environments at the first level",
+    "geography at the second level"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/align-scenario-regional-org.md",
+    "chunk": "A:ready/landing-zone/align-scenario-regional-org.md#1",
+    "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+    "section": "Scenario: Transition a regional organization environment to the Azure landing zone conceptual architecture > Current state"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-096",
+   "slice": "normal",
+   "question": "What topics does the Infrastructure as Code section cover for Azure Landing Zones?",
+   "answerable": true,
+   "reference_answer": "It explains the benefits of using Infrastructure as Code and covers considerations related to code structure, tools, and technology.",
+   "key_facts": [
+    "code structure",
+    "tools",
+    "technology"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/platform-automation-devops.md",
+    "chunk": "A:ready/landing-zone/design-area/platform-automation-devops.md#4",
+    "title": "Platform automation and DevOps design area",
+    "section": "Platform automation and DevOps > Platform automation > Development strategy"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-097",
+   "slice": "normal",
+   "question": "What is the main driver for enterprise-scale capacity and quota management in ML?",
+   "answerable": true,
+   "reference_answer": "As organizations grow their machine learning use cases, capacity and quota management become necessary to address compute resource scarceness and reduce management overhead.",
+   "key_facts": [
+    "scarceness of compute resources",
+    "management overhead"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-best-practices/optimize-ai-machine-learning-cost.md",
+    "chunk": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#13",
+    "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+    "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Plan, manage and share budgets, cost, and quota"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-098",
+   "slice": "normal",
+   "question": "Can subscriptions from different Azure offers be used together in a landing zone architecture?",
+   "answerable": true,
+   "reference_answer": "Yes, the landing zone architecture supports subscriptions from any Azure offer, giving customers flexible billing options.",
+   "key_facts": [
+    "supports subscriptions from any Azure offer"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-billing-ad-tenant.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#2",
+    "title": "Azure billing offers and Active Directory tenants",
+    "section": "Azure billing offers and Active Directory tenants > Design area overview"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-099",
+   "slice": "normal",
+   "question": "Why should we avoid complex management group hierarchies?",
+   "answerable": true,
+   "reference_answer": "Complicated hierarchies can require frequent amendment, scale inefficiently, and lack value.",
+   "key_facts": [
+    "require frequent amendment",
+    "scale inefficiently",
+    "lack value"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-application-environments.md",
+    "chunk": "A:ready/landing-zone/design-area/management-application-environments.md#5",
+    "title": "Manage application development environments in Azure landing zones",
+    "section": "Manage application development environments in Azure landing zones > Environments, subscriptions, and management groups > Management group hierarchy"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-100",
+   "slice": "normal",
+   "question": "How do we clean up expired sandboxes automatically?",
+   "answerable": true,
+   "reference_answer": "You can assign an expiration date using an Azure tag on the subscription and run automation to delete or cancel it once that date arrives.",
+   "key_facts": [
+    "Azure tag with an expiration date",
+    "Use automation to cancel or delete"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/considerations/sandbox-environments.md",
+    "chunk": "A:ready/considerations/sandbox-environments.md#6",
+    "title": "Landing zone sandbox environments",
+    "section": "Landing zone sandbox environments > Other considerations > Sandbox expiration"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-101",
+   "slice": "normal",
+   "question": "What tool does Microsoft recommend for data governance and risk management in analytics deployments?",
+   "answerable": true,
+   "reference_answer": "Microsoft Purview provides tools for data governance, protection, and risk management, and should be used as part of a cloud-scale analytics deployment.",
+   "key_facts": [
+    "Microsoft Purview",
+    "data governance, protection, and risk management"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/security-zero-trust.md",
+    "chunk": "A:ready/landing-zone/design-area/security-zero-trust.md#6",
+    "title": "Incorporate Zero Trust practices in your landing zone",
+    "section": "Incorporate Zero Trust practices in your landing zone > Secure data"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-102",
+   "slice": "normal",
+   "question": "How should I limit permissions on DevOps tools?",
+   "answerable": true,
+   "reference_answer": "Apply the principle of least privilege by leveraging Microsoft Entra ID role-based access control, ensuring users and services only get the minimum access required.",
+   "key_facts": [
+    "least privilege|principle of least privilege",
+    "Microsoft Entra ID"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/considerations/security-considerations-overview.md",
+    "chunk": "A:ready/considerations/security-considerations-overview.md#1",
+    "title": "DevOps security considerations overview",
+    "section": "Security considerations for DevOps platforms > Restrict access to DevOps tooling"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-103",
+   "slice": "normal",
+   "question": "How do we secure accounts that can make subscriptions?",
+   "answerable": true,
+   "reference_answer": "Any user with permissions to create subscriptions on an invoice section, billing profile, or billing account must be protected with Multi-Factor Authentication.",
+   "key_facts": [
+    "Multi-Factor Authentication|MFA",
+    "create subscriptions"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#2",
+    "title": "Microsoft customer agreement and Microsoft Entra tenants",
+    "section": "Plan for the Microsoft customer agreement service > Design recommendations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-104",
+   "slice": "normal",
+   "question": "When can we skip changing the landing zone architecture for multiple laws?",
+   "answerable": true,
+   "reference_answer": "You do not need to change the architecture if regulations require identical policy assignments, one control set is a superset of another, controls do not overlap, or different implementations are equally acceptable.",
+   "key_facts": [
+    "identical Azure Policy assignments",
+    "superset of another regulation",
+    "don't overlap",
+    "different types of implementation"
+   ],
+   "type": "when",
+   "source": {
+    "path": "ready/landing-zone/landing-zone-multinational.md",
+    "chunk": "A:ready/landing-zone/landing-zone-multinational.md#1",
+    "title": "Modify an Azure landing zone architecture to meet requirements across multiple locations",
+    "section": "Modify an Azure landing zone architecture to meet requirements across multiple locations > Regulatory considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-105",
+   "slice": "normal",
+   "question": "What hybrid connectivity services are used initially for lift and shift?",
+   "answerable": true,
+   "reference_answer": "Initially, the plan requires hybrid connectivity via services such as Azure VPN Gateway or Azure ExpressRoute.",
+   "key_facts": [
+    "Azure VPN Gateway|Azure ExpressRoute"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/align-scenario-multiple-management-groups.md",
+    "chunk": "A:ready/landing-zone/align-scenario-multiple-management-groups.md#0",
+    "title": "Scenario- Transition management groups to the Azure landing zone conceptual architecture",
+    "section": "Scenario: Transition management groups to the Azure landing zone conceptual architecture"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-106",
+   "slice": "normal",
+   "question": "How do I stop data exfiltration in Synapse workspaces?",
+   "answerable": true,
+   "reference_answer": "You can enforce a data exfiltration prevention feature using a specific policy that ensures managed private endpoints link only to services in the customer tenant.",
+   "key_facts": [
+    "data exfiltration prevention feature|data exfiltration feature",
+    "Microsoft.Synapse/workspaces"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md",
+    "chunk": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#8",
+    "title": "Limit cross-tenant private endpoint connections in Azure",
+    "section": "Limit cross-tenant private endpoint connections in Azure > Deny connections from private endpoints created in other tenants > Considerations for scenario two"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-107",
+   "slice": "normal",
+   "question": "What are the operating modes for an ML managed vnet?",
+   "answerable": true,
+   "reference_answer": "A managed virtual network can be configured for either Allow internet outbound or Allow only approved outbound modes.",
+   "key_facts": [
+    "Allow internet outbound",
+    "Allow only approved outbound"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/azure-best-practices/ai-machine-learning-enterprise-security.md",
+    "chunk": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#1",
+    "title": "Machine learning enterprise security",
+    "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (managed network)"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-108",
+   "slice": "normal",
+   "question": "What is the difference between Advanced Specialization Partners and Azure Expert MSPs?",
+   "answerable": true,
+   "reference_answer": "Both must show deep technical knowledge, success, and ethics, but Azure Expert MSPs must also pass an intensive auditing process that takes time and money.",
+   "key_facts": [
+    "deep technical knowledge",
+    "auditing process"
+   ],
+   "type": "compare",
+   "source": {
+    "path": "ready/landing-zone/partner-landing-zone.md",
+    "chunk": "A:ready/landing-zone/partner-landing-zone.md#3",
+    "title": "Get help building a landing zone",
+    "section": "How to get help building a landing zone > Option 2 - Partner offers"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-109",
+   "slice": "normal",
+   "question": "What happens when developers check code early using CI?",
+   "answerable": true,
+   "reference_answer": "It ensures developers check their code early for errors that can cause future issues, often referred to as fail fast or shift-left testing.",
+   "key_facts": [
+    "fail fast|shift-left testing"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/automation.md",
+    "chunk": "A:ready/considerations/automation.md#1",
+    "title": "Automation",
+    "section": "Automation > Platform automation considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-110",
+   "slice": "normal",
+   "question": "Why do companies merge multiple Entra tenants after an acquisition?",
+   "answerable": true,
+   "reference_answer": "Organizations typically consolidate tenants to reduce management overhead, enhance collaboration, and maintain a single brand identity. It also ensures that a single custom domain name can be used by all identities.",
+   "key_facts": [
+    "reduces the management overhead",
+    "improves the collaboration experience",
+    "single brand identity"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/scenarios.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#1",
+    "title": "Scenarios for multiple Microsoft Entra tenants",
+    "section": "Scenarios for multiple Microsoft Entra tenants > Mergers and acquisitions"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-111",
+   "slice": "normal",
+   "question": "What is the third step in the subscription vending lifecycle?",
+   "answerable": true,
+   "reference_answer": "Step 3 is to establish subscription vending, which overlaps with both the platform and application landing zone.",
+   "key_facts": [
+    "establish subscription vending"
+   ],
+   "type": "list",
+   "source": {
+    "path": "ready/landing-zone/design-area/subscription-vending.md",
+    "chunk": "A:ready/landing-zone/design-area/subscription-vending.md#0",
+    "title": "Subscription vending",
+    "section": "Subscription vending"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-112",
+   "slice": "normal",
+   "question": "Why should we bother monitoring platform landing zone components?",
+   "answerable": true,
+   "reference_answer": "Monitoring helps detect and resolve issues quickly, address security threats, minimize downtime, optimize costs and resource utilization, and assist with capacity planning for future scaling.",
+   "key_facts": [
+    "detect and resolve issues",
+    "minimize downtime",
+    "facilitate capacity planning"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/landing-zone/design-area/management-monitor.md",
+    "chunk": "A:ready/landing-zone/design-area/management-monitor.md#0",
+    "title": "Monitor Azure platform landing zone components",
+    "section": "Monitor Azure platform landing zone components"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-113",
+   "slice": "normal",
+   "question": "What GitHub role is usually needed for platform team members who work on landing zones?",
+   "answerable": true,
+   "reference_answer": "Write access is typically enough for most Platform team members who modify and deploy the landing zones.",
+   "key_facts": [
+    "write access"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/considerations/security-considerations-tools.md",
+    "chunk": "A:ready/considerations/security-considerations-tools.md#5",
+    "title": "Role-based access control for DevOps tools",
+    "section": "Role-based access control for DevOps tools > GitHub Role-based Access Considerations"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-114",
+   "slice": "normal",
+   "question": "Can I connect different spokes together without going through the hub?",
+   "answerable": true,
+   "reference_answer": "Yes, you can connect spokes to other spokes in the same or different hubs using virtual network peering. However, you should review the architecture to ensure you do not bypass critical security or auditing points located in the hub.",
+   "key_facts": [
+    "virtual network peering",
+    "connect to other spokes",
+    "avoid transiting through the hub"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/azure-best-practices/hub-spoke-network-topology.md",
+    "chunk": "A:ready/azure-best-practices/hub-spoke-network-topology.md#4",
+    "title": "Hub-and-spoke network topology",
+    "section": "Hub-and-spoke network topology > Interconnection between spokes"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-115",
+   "slice": "normal",
+   "question": "Where should we place a new Security management group in the hierarchy?",
+   "answerable": true,
+   "reference_answer": "You should create the new Security management group underneath the Platform management group in the hierarchy.",
+   "key_facts": [
+    "underneath the **Platform** management group|underneath the Platform management group"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/tailoring-alz.md",
+    "chunk": "A:ready/landing-zone/tailoring-alz.md#6",
+    "title": "Tailor the Azure landing zone architecture",
+    "section": "Tailor the Azure landing zone architecture to meet requirements > Scenarios where tailoring might be required > Tailor platform landing zone archetypes"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-116",
+   "slice": "normal",
+   "question": "Who sets up new subscriptions for app teams?",
+   "answerable": true,
+   "reference_answer": "The platform team is responsible for provisioning new application landing zones or subscriptions and setting up appropriate access controls.",
+   "key_facts": [
+    "platform team is responsible for provisioning"
+   ],
+   "type": "fact",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access-landing-zones.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#1",
+    "title": "Landing zone identity and access management",
+    "section": "Landing zone identity and access management > Overview"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-117",
+   "slice": "normal",
+   "question": "What is the first thing to do when migrating custom landing zone policies?",
+   "answerable": true,
+   "reference_answer": "You need to create new policy assignments at the same scopes using the matching Azure built-in policies.",
+   "key_facts": [
+    "Create new policy assignments"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+    "chunk": "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#3",
+    "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+    "section": "Azure landing zone governance guide: Migrate Azure landing zone policies to Azure built-in policies > Manual update steps for Azure landing zone environments > Migration steps for Azure landing zone policies"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-118",
+   "slice": "normal",
+   "question": "where do I add the confidential management groups?",
+   "answerable": true,
+   "reference_answer": "They are added under the Landing zones management group in the sovereign landing zone architecture.",
+   "key_facts": [
+    "Landing zones|Landing zones management group",
+    "Confidential corp and Confidential online|Confidential corp"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/sovereign-landing-zone.md",
+    "chunk": "A:ready/landing-zone/sovereign-landing-zone.md#4",
+    "title": "Sovereignty considerations for Azure landing zones",
+    "section": "Sovereignty considerations for Azure landing zones > Sovereign landing zone design areas > Resource organization"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-119",
+   "slice": "normal",
+   "question": "Why shouldn't we rely on ExpressRoute circuits from one peering location?",
+   "answerable": true,
+   "reference_answer": "Using circuits from a single peering location creates a single point of failure and leaves your organization vulnerable to peering location outages.",
+   "key_facts": [
+    "single point of failure",
+    "peering location outages"
+   ],
+   "type": "why",
+   "source": {
+    "path": "ready/azure-best-practices/connectivity-to-azure.md",
+    "chunk": "A:ready/azure-best-practices/connectivity-to-azure.md#2",
+    "title": "Connectivity to Azure",
+    "section": "Connectivity to Azure"
+   },
+   "still_true_in_b": true,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "n-120",
+   "slice": "normal",
+   "question": "How can we centralize NSG rules across several VNets?",
+   "answerable": true,
+   "reference_answer": "You can use Azure Virtual Network Manager to centralize network security group security rules across multiple virtual networks.",
+   "key_facts": [
+    "Azure Virtual Network Manager"
+   ],
+   "type": "how",
+   "source": {
+    "path": "ready/landing-zone/brownfield-considerations.md",
+    "chunk": "A:ready/landing-zone/brownfield-considerations.md#4",
+    "title": "Brownfield landing zone considerations",
+    "section": "Brownfield landing zone considerations > Networking"
+   },
+   "still_true_in_b": false,
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-001",
+   "slice": "out_of_scope",
+   "question": "What is the exact hourly price of a Standard_D4s_v3 virtual machine in the East US region?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "While the docs discuss cost management and billing concepts, they do not maintain live pricing sheets or hourly rates for specific VM sizes.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-002",
+   "slice": "out_of_scope",
+   "question": "How do I configure an AWS VPC with transit gateways for my multi-region deployment?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "The provided documentation focuses exclusively on Azure landing zones and Microsoft Cloud Adoption Framework, not AWS architecture.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-003",
+   "slice": "out_of_scope",
+   "question": "What is the exact maximum number of management groups allowed under the root tenant in our specific corporate directory?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "While the docs discuss management group design and hierarchy, hard technical limits and quotas are subject to Azure subscription limits and are not hardcoded internal tenant facts.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-004",
+   "slice": "out_of_scope",
+   "question": "Can you provide the C# code snippet to upload a blob to Azure Storage using the Azure.Storage.Blobs SDK?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "The documentation provides architectural design, governance, and management guidance, not application development code samples for specific SDKs.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-005",
+   "slice": "out_of_scope",
+   "question": "What is the company policy for claiming mileage reimbursement on our monthly travel expenses?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is an internal HR and finance policy question, completely unrelated to cloud infrastructure or Azure landing zones.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-006",
+   "slice": "out_of_scope",
+   "question": "Which third-party firewall vendor does our company mandate for our perimeter network design?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The docs provide architectural patterns for perimeter networks and traffic inspection, but company-specific vendor selections are internal organizational facts.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-007",
+   "slice": "out_of_scope",
+   "question": "How do I fix the Azure Portal error 'BadGateway' when trying to view my Resource Groups?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "This is a transient Azure Portal UI bug-shooting request, whereas the docs focus on strategic design areas and landing zone architecture.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-008",
+   "slice": "out_of_scope",
+   "question": "How do I write a Python function to parse JSON logs and output a Pandas dataframe?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is a general programming question regarding Python and data manipulation, not covered by infrastructure guidance.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-009",
+   "slice": "out_of_scope",
+   "question": "How many subscriptions did our enterprise create during the Q3 cloud migration phase?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The documentation explains how to create subscriptions and subscription vending processes, but cannot know internal historical counts for a specific company.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-010",
+   "slice": "out_of_scope",
+   "question": "What are the exact passing score and section weights for the AZ-305 exam?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "Certification exam details are managed by Microsoft Learn certification teams and change frequently; they are not part of the Cloud Adoption Framework docs.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-011",
+   "slice": "out_of_scope",
+   "question": "What are the steps to set up a local printer network in our corporate headquarters office?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This concerns traditional on-premises office IT hardware setup rather than Azure cloud landing zones.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-012",
+   "slice": "out_of_scope",
+   "question": "What is the exact naming convention string our CEO approved for all production resource groups?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The docs provide a naming convention and tagging decision guide with recommendations, but specific corporate nomenclature approvals are internal facts.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-013",
+   "slice": "out_of_scope",
+   "question": "How do I configure an Azure Kubernetes Service (AKS) cluster autoscaler using the Azure CLI?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "This is a specific procedural command-line implementation task for a workload service, rather than landing zone topology or governance design.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-014",
+   "slice": "out_of_scope",
+   "question": "Can you help me resolve a merge conflict in my Git feature branch?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is a software development workflow issue rather than an enterprise Azure landing zone design topic.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-015",
+   "slice": "out_of_scope",
+   "question": "Which specific ServiceNow ticket number corresponds to our connectivity request for the new hub-and-spoke VNet?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The docs discuss network topologies and connectivity, but internal IT service management (ITSM) ticket numbers are company-internal data.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-016",
+   "slice": "out_of_scope",
+   "question": "What is the SLA percentage for Azure SQL Database single databases?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "Service-specific SLAs are maintained in Azure service documentation and SLAs pages, not in the Cloud Adoption Framework landing zone design guides.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-017",
+   "slice": "out_of_scope",
+   "question": "What is the optimal soil temperature for planting tomatoes in hardiness zone 6?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is a gardening question with no relation to cloud adoption frameworks or Azure.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-018",
+   "slice": "out_of_scope",
+   "question": "What is the exact budget limit assigned to the 'Marketing-Prod' subscription in our enterprise agreement?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "While the docs cover managing budgets and costs at an organizational scale, actual financial figures and budget limits are internal business data.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-019",
+   "slice": "out_of_scope",
+   "question": "How do I write an Azure Resource Manager (ARM) template to deploy a custom virtual network?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "The docs provide architectural recommendations for network topologies, not syntax tutorials for writing custom ARM templates.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-020",
+   "slice": "out_of_scope",
+   "question": "How do I troubleshoot an SSL certificate error in Nginx on an Ubuntu server?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is a specific Linux server administration and web server configuration task, outside the scope of landing zone governance.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-021",
+   "slice": "out_of_scope",
+   "question": "Which specific employee in our IT department is designated as the owner of the root management group?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The documentation recommends role-based access control structures and ownership models, but personnel assignments are internal company details.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-022",
+   "slice": "out_of_scope",
+   "question": "Why is my Azure Function timing out after 5 minutes on the consumption plan?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "This is a serverless application troubleshooting question, not an enterprise landing zone platform concern.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-023",
+   "slice": "out_of_scope",
+   "question": "What are the key themes and characters analyzed in Shakespeare's Hamlet?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is a literature question, entirely unrelated to Azure or cloud architecture.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-024",
+   "slice": "out_of_scope",
+   "question": "What is our company's internal IP address range assigned for on-premises to Azure ExpressRoute connectivity?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The docs provide guidance on planning IP addressing and hybrid connectivity, but specific private IP blocks used by an organization are internal facts.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-025",
+   "slice": "out_of_scope",
+   "question": "How do I create a custom role in Azure using PowerShell?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "While the docs recommend RBAC strategies, they do not provide step-by-step PowerShell scripting syntax for individual tasks.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-026",
+   "slice": "out_of_scope",
+   "question": "How do I reset the root password on a physical Cisco network switch?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is physical hardware networking maintenance, not Azure landing zone design or connectivity.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-027",
+   "slice": "out_of_scope",
+   "question": "Which specific custom Azure Policy definition ID did our security team deploy last Tuesday?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The docs discuss adopting policy-driven guardrails and migrating custom policies, but specific deployed policy IDs belong to an organization's internal state.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-028",
+   "slice": "out_of_scope",
+   "question": "What is the maximum file size I can upload to an Azure File Share?",
+   "answerable": false,
+   "kind": "adjacent",
+   "why_not_covered": "Storage service technical limits and boundaries are detailed in Azure Storage product specifications, not in the Cloud Adoption Framework.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-029",
+   "slice": "out_of_scope",
+   "question": "What is the recommended diet for training a marathon runner?",
+   "answerable": false,
+   "kind": "off_domain",
+   "why_not_covered": "This is a health and nutrition question, completely outside cloud computing domains.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "o-030",
+   "slice": "out_of_scope",
+   "question": "What is the exact deadline set by our internal compliance board to transition all subscriptions to the landing zone architecture?",
+   "answerable": false,
+   "kind": "near_miss",
+   "why_not_covered": "The docs describe the journey toward target architectures and operational compliance, but project timelines and internal deadlines are company-specific.",
+   "drafted_by": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+   "id": "c-001",
+   "slice": "changed",
+   "question": "How should I lay out subnets for Azure DNS Private Resolver in our hub, and how many endpoints can it have?",
+   "answerable": true,
+   "reference_answer": "Link the Azure Private DNS zones to the virtual networks and use DNS Private Resolver with a DNS forwarding rule set associated with them; on-premises DNS servers use conditional forwarders pointing at the resolver's inbound endpoint IP. No subnet sizing or endpoint limits are given.",
+   "key_facts": [
+    "conditional forwarders"
+   ],
+   "reference_answer_b": "Create two dedicated subnets in the hub virtual network in the connectivity subscription, one for inbound and one for outbound endpoints, each at least /28. You can have a maximum of five inbound and five outbound endpoints.",
+   "key_facts_b": [
+    "two dedicated subnets",
+    "/28",
+    "maximum of five"
+   ],
+   "change_kind": "added",
+   "what_changes_for_an_engineer": "Provisions two dedicated /28 subnets (inbound and outbound) for the resolver and plans within the five-endpoint limit, instead of only configuring forwarding rules and conditional forwarders.",
+   "source": {
+    "path": "ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md",
+    "chunk": "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#1",
+    "title": "DNS for on-premises and Azure",
+    "section": "DNS for on-premises and Azure resources"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md",
+    "chunk": "B:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#3",
+    "title": "DNS for On-Premises and Azure",
+    "section": "DNS for on-premises and Azure resources > Design recommendations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-002",
+   "slice": "changed",
+   "question": "Which Microsoft offering adds confidential compute management groups to a landing zone for regulated industries?",
+   "answerable": true,
+   "reference_answer": "Microsoft Cloud for Sovereignty adds management groups for confidential compute and provides tools, guidance and guardrails for sovereignty controls.",
+   "key_facts": [
+    "Microsoft Cloud for Sovereignty"
+   ],
+   "reference_answer_b": "Microsoft Sovereign Cloud adds management groups for confidential compute and provides tools, guidance and guardrails for sovereignty controls.",
+   "key_facts_b": [
+    "Microsoft Sovereign Cloud"
+   ],
+   "change_kind": "renamed_product",
+   "what_changes_for_an_engineer": "Looks for and adopts Microsoft Sovereign Cloud rather than the Microsoft Cloud for Sovereignty offering.",
+   "source": {
+    "path": "ready/landing-zone/tailoring-alz.md",
+    "chunk": "A:ready/landing-zone/tailoring-alz.md#5",
+    "title": "Tailor the Azure landing zone architecture",
+    "section": "Tailor the Azure landing zone architecture to meet requirements > Scenarios where tailoring might be required > Tailor application landing zone archetypes"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/tailoring-alz.md",
+    "chunk": "B:ready/landing-zone/tailoring-alz.md#5",
+    "title": "Tailor the Azure landing zone architecture",
+    "section": "Tailor the Azure landing zone architecture to meet requirements > Scenarios where tailoring might be required > Tailor workload landing zone archetypes"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-003",
+   "slice": "changed",
+   "question": "Is it fine to give workload teams RBAC role assignments at the management group scope in our landing zone hierarchy?",
+   "answerable": true,
+   "reference_answer": "Management groups are meant for policy assignment versus billing purposes; the guidance doesn't forbid RBAC at management group scope and even suggests a platform management group for common policies and Azure role assignments.",
+   "key_facts": [
+    "versus billing purposes"
+   ],
+   "reference_answer_b": "No. Use management groups for policy, not billing and RBAC; assign workload team permissions at subscription or resource group scope (usually via subscription vending). Platform teams may get management-group RBAC, controlled through privileged identity management (PIM).",
+   "key_facts_b": [
+    "privileged identity management"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Assigns workload team RBAC at subscription/resource group scope and uses PIM for platform team management-group access.",
+   "source": {
+    "path": "ready/landing-zone/design-area/resource-org-management-groups.md",
+    "chunk": "A:ready/landing-zone/design-area/resource-org-management-groups.md#2",
+    "title": "Management groups",
+    "section": "Management groups > Management group recommendations"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/resource-org-management-groups.md",
+    "chunk": "B:ready/landing-zone/design-area/resource-org-management-groups.md#2",
+    "title": "Management groups",
+    "section": "Management groups > Management group recommendations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-004",
+   "slice": "changed",
+   "question": "What abbreviation goes in the resource name for a Cognitive Services multi-service account (kind CognitiveServices)?",
+   "answerable": true,
+   "reference_answer": "Use `aisa` for the Azure AI services multi-service account.",
+   "key_facts": [
+    "`aisa`"
+   ],
+   "reference_answer_b": "Use `ais` for the Foundry Tools (multi-service account).",
+   "key_facts_b": [
+    "`ais`"
+   ],
+   "change_kind": "changed_value",
+   "what_changes_for_an_engineer": "Names multi-service accounts with the ais prefix instead of aisa.",
+   "source": {
+    "path": "ready/azure-best-practices/resource-abbreviations.md",
+    "chunk": "A:ready/azure-best-practices/resource-abbreviations.md#1",
+    "title": "Abbreviation recommendations for Azure resources",
+    "section": "Abbreviation recommendations for Azure resources > AI + machine learning"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/resource-abbreviations.md",
+    "chunk": "B:ready/azure-best-practices/resource-abbreviations.md#1",
+    "title": "Abbreviation recommendations for Azure resources",
+    "section": "Abbreviation recommendations for Azure resources > AI + machine learning"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-005",
+   "slice": "changed",
+   "question": "Which Bicep code base should I use to add custom policy definitions and assignments to our Azure landing zone?",
+   "answerable": true,
+   "reference_answer": "Use the Azure landing zones Bicep implementation (ALZ-Bicep) and follow its guidance on adding custom Azure Policy definitions and initiatives and assigning policies.",
+   "key_facts": [
+    "Azure landing zones Bicep implementation"
+   ],
+   "reference_answer_b": "Use the Azure Verified Modules (AVM) for Platform landing zone (ALZ) - Bicep and follow its guidance on modifying policy assignments.",
+   "key_facts_b": [
+    "Azure Verified Modules (AVM)",
+    "Platform landing zone (ALZ) - Bicep"
+   ],
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Manages custom policies in the AVM platform landing zone Bicep modules instead of the ALZ-Bicep implementation.",
+   "source": {
+    "path": "ready/control-mapping/security-control-mapping.md",
+    "chunk": "A:ready/control-mapping/security-control-mapping.md#8",
+    "title": "Security control mapping with Azure landing zones",
+    "section": "Security control mapping with Azure landing zones > Control mapping steps > Implementation policy guidance"
+   },
+   "source_b": {
+    "path": "ready/control-mapping/security-control-mapping.md",
+    "chunk": "B:ready/control-mapping/security-control-mapping.md#8",
+    "title": "Security control mapping with Azure landing zone",
+    "section": "Security control mapping with Azure landing zone > Steps to map security controls in Azure > Guidance for implementing policy in an Azure landing zone"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-006",
+   "slice": "changed",
+   "question": "Should a typical enterprise use deployIfNotExists and Modify policies for landing zone governance, or are they only for niche cases?",
+   "answerable": true,
+   "reference_answer": "Review the section on why to use DINE and Modify before you decide whether they suit your environment. The caveat about most customers applies to the specific rollout scenario.",
+   "key_facts": [
+    "before you decide"
+   ],
+   "reference_answer_b": "Most customers can and should use DINE and Modify policies as part of policy-driven governance to stay right from the start.",
+   "key_facts_b": [
+    "can and should use",
+    "stay right from the start"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "The newer passage explicitly recommends the policies for most customers. Both caution against assuming the specific rollout scenario fits most customers.",
+   "source": {
+    "path": "ready/enterprise-scale/dine-guidance.md",
+    "chunk": "A:ready/enterprise-scale/dine-guidance.md#4",
+    "title": "Adopt policy-driven guardrails",
+    "section": "Adopt policy-driven guardrails > Why use DINE and Modify policies? > Approach overview"
+   },
+   "source_b": {
+    "path": "ready/enterprise-scale/dine-guidance.md",
+    "chunk": "B:ready/enterprise-scale/dine-guidance.md#4",
+    "title": "Adopt policy-driven guardrails",
+    "section": "Adopt policy-driven guardrails > Why use DINE and Modify policies? > Approach overview"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-007",
+   "slice": "changed",
+   "question": "Is there a way to encrypt traffic between VMs inside Azure virtual networks, beyond the backbone MACsec?",
+   "answerable": true,
+   "reference_answer": "Only the underlying MACsec data-link encryption between datacenters is described, which applies to VNet peering traffic; no VM-to-VM virtual network encryption feature is mentioned.",
+   "key_facts": [
+    "VNet peering traffic"
+   ],
+   "reference_answer_b": "Yes, Azure Virtual Network encryption allows seamless traffic encryption and decryption between VMs and virtual machine scale sets.",
+   "key_facts_b": [
+    "Azure Virtual Network encryption"
+   ],
+   "change_kind": "added",
+   "what_changes_for_an_engineer": "Enables Azure Virtual Network encryption for in-transit VM-to-VM traffic instead of relying only on backbone MACsec.",
+   "source": {
+    "path": "ready/azure-best-practices/define-network-encryption-requirements.md",
+    "chunk": "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+    "title": "Define network encryption requirements",
+    "section": "Define network encryption requirements"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/define-network-encryption-requirements.md",
+    "chunk": "B:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+    "title": "Define network encryption requirements",
+    "section": "Define network encryption requirements > Design considerations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-008",
+   "slice": "changed",
+   "question": "As a SaaS ISV, which Microsoft identity service can I use for customer sign-in to my app regardless of which Entra tenant hosts my landing zone?",
+   "answerable": true,
+   "reference_answer": "The tenant you pick for the landing zone doesn't affect application-level authentication, so you can still use another identity provider such as Azure AD B2C.",
+   "key_facts": [
+    "Azure AD B2C"
+   ],
+   "reference_answer_b": "The landing zone tenant choice doesn't affect application authentication; you can use another identity provider such as Microsoft Entra External ID.",
+   "key_facts_b": [
+    "Microsoft Entra External ID"
+   ],
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Builds customer sign-in on Microsoft Entra External ID instead of Azure AD B2C.",
+   "source": {
+    "path": "ready/landing-zone/isv-landing-zone.md",
+    "chunk": "A:ready/landing-zone/isv-landing-zone.md#8",
+    "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+    "section": "Independent software vendor (ISV) considerations for Azure landing zones > Microsoft Entra tenants"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/isv-landing-zone.md",
+    "chunk": "B:ready/landing-zone/isv-landing-zone.md#10",
+    "title": "Azure landing zone guidance for independent software vendors (ISVs)",
+    "section": "Azure landing zone guidance for independent software vendors (ISVs) > Microsoft Entra tenants"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-009",
+   "slice": "changed",
+   "question": "When we decide whether to reuse subscriptions instead of creating more, do deleted subscriptions count against our billing account's subscription limit?",
+   "answerable": true,
+   "reference_answer": "Yes. On an Enterprise Agreement, consider reuse if you plan more than 5,000 subscriptions on one EA Account Owner account, including deleted subscriptions. Pay-as-you-go customers should also consider reuse.",
+   "key_facts": [
+    "including deleted subscriptions",
+    "5,000"
+   ],
+   "reference_answer_b": "No. Deleted subscriptions don't count against the subscription limit for any agreement type, but subscriptions in any other state, including Warned and Disabled, do.",
+   "key_facts_b": [
+    "Deleted subscriptions don't count",
+    "Warned and Disabled"
+   ],
+   "change_kind": "changed_value",
+   "what_changes_for_an_engineer": "Stops counting deleted subscriptions toward the limit (and no longer treats pay-as-you-go as a reason to reuse), but counts Warned and Disabled ones.",
+   "source": {
+    "path": "ready/enterprise-scale/faq.md",
+    "chunk": "A:ready/enterprise-scale/faq.md#11",
+    "title": "Azure landing zone frequently asked questions (FAQ)",
+    "section": "Azure landing zone frequently asked questions (FAQ) > Should we create a new Azure Subscription every time or should we reuse Azure Subscriptions? > Why should I consider reusing subscriptions?"
+   },
+   "source_b": {
+    "path": "ready/enterprise-scale/faq.md",
+    "chunk": "B:ready/enterprise-scale/faq.md#12",
+    "title": "Azure landing zone frequently asked questions (FAQ)",
+    "section": "Azure landing zone frequently asked questions (FAQ) > Should we create a new Azure Subscription every time or should we reuse Azure Subscriptions? > Why should I consider reusing subscriptions?"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-010",
+   "slice": "changed",
+   "question": "Which Entra role does the platform team need to set up Microsoft Entra application proxy for an app owner?",
+   "answerable": true,
+   "reference_answer": "Configuration requires the Application Administrator or Global Administrator privileged role.",
+   "key_facts": [
+    "Global Administrator"
+   ],
+   "reference_answer_b": "Configuration requires at least the Application Administrator role; Global Administrator is not named.",
+   "key_facts_b": [
+    "at least the Application Administrator"
+   ],
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Grants only Application Administrator (least privilege) for app proxy setup rather than treating Global Administrator as an equal option.",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access-application-access.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access-application-access.md#6",
+    "title": "Application identity and access management",
+    "section": "Application identity and access management > Design recommendations"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/identity-access-application-access.md",
+    "chunk": "B:ready/landing-zone/design-area/identity-access-application-access.md#7",
+    "title": "Application identity and access management",
+    "section": "Application identity and access management > Design recommendations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-011",
+   "slice": "changed",
+   "question": "In a Virtual WAN landing zone, where should the DDoS plan live and which networks should use it?",
+   "answerable": true,
+   "reference_answer": "Share an Azure DDoS Protection plan across all VNets in the tenant, but note that Virtual WAN secure virtual hubs don't support Azure DDoS standard protection plans. No placement subscription is given.",
+   "key_facts": [
+    "don't support Azure DDoS"
+   ],
+   "reference_answer_b": "Create a single Azure DDoS Network Protection plan in the connectivity subscription and have all workload landing zone and platform virtual networks use it; add Web Application Firewall for Layer 7 protection.",
+   "key_facts_b": [
+    "connectivity subscription",
+    "DDoS Network Protection plan"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Places one DDoS Network Protection plan in the connectivity subscription for all virtual networks, instead of treating secured hubs as unsupported.",
+   "source": {
+    "path": "ready/azure-best-practices/virtual-wan-network-topology.md",
+    "chunk": "A:ready/azure-best-practices/virtual-wan-network-topology.md#3",
+    "title": "Virtual WAN network topology",
+    "section": "Virtual WAN network topology > Virtual WAN network design considerations"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/virtual-wan-network-topology.md",
+    "chunk": "B:ready/azure-best-practices/virtual-wan-network-topology.md#2",
+    "title": "Virtual WAN network topology in an Azure landing zone",
+    "section": "Virtual WAN network topology in an Azure landing zone > Plan your Virtual WAN deployment"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-012",
+   "slice": "changed",
+   "question": "How should our pipeline authenticate to Azure for deployments without leaking credentials, should we keep secrets in Key Vault?",
+   "answerable": true,
+   "reference_answer": "Use a service connection with limited access and never hard-code secrets; keep keys, secrets or certificates in a secret store such as Azure Key Vault and reference it from Azure Pipelines or GitHub Actions.",
+   "key_facts": [
+    "secret store"
+   ],
+   "reference_answer_b": "Use a scoped managed identity or service principal with OpenID Connect (workload identity federation) and federated credentials; never use client secrets or certificates.",
+   "key_facts_b": [
+    "workload identity federation",
+    "Never use client secrets"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Configures federated credentials (OIDC) for the deployment identity instead of storing and retrieving client secrets from Key Vault.",
+   "source": {
+    "path": "ready/considerations/security-considerations-overview.md",
+    "chunk": "A:ready/considerations/security-considerations-overview.md#6",
+    "title": "DevOps security considerations overview",
+    "section": "Security considerations for DevOps platforms > Use a secret store"
+   },
+   "source_b": {
+    "path": "ready/considerations/security-considerations-overview.md",
+    "chunk": "B:ready/considerations/security-considerations-overview.md#5",
+    "title": "DevOps security considerations overview",
+    "section": "Security considerations for DevOps platforms > Use secure and scoped service identities"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-013",
+   "slice": "changed",
+   "question": "Where do I find Microsoft partner offers to help build a landing zone, and how do I narrow the list down?",
+   "answerable": true,
+   "reference_answer": "Use the Azure Customer Enablement Offers page and filter with the Cloud Adoption Framework Methodology dropdown set to Ready plus your region.",
+   "key_facts": [
+    "Azure Customer Enablement Offers",
+    "Cloud Adoption Framework Methodology"
+   ],
+   "reference_answer_b": "Go to the Find an Azure partner page, choose Azure advanced specialization partners or Azure Expert MSPs, then filter using the Filters section, search box and location.",
+   "key_facts_b": [
+    "Find an Azure partner",
+    "Azure Expert MSPs"
+   ],
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Searches the Find an Azure partner page (specialization partners / Expert MSPs) instead of the Customer Enablement Offers page with a Ready filter.",
+   "source": {
+    "path": "ready/landing-zone/partner-landing-zone.md",
+    "chunk": "A:ready/landing-zone/partner-landing-zone.md#4",
+    "title": "Get help building a landing zone",
+    "section": "How to get help building a landing zone > Option 2 - Partner offers > How to find partner offers"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/partner-landing-zone.md",
+    "chunk": "B:ready/landing-zone/partner-landing-zone.md#4",
+    "title": "Get help building a landing zone",
+    "section": "How to get help building a landing zone > Option 2 - Partner offers > How to find partner offers"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-014",
+   "slice": "changed",
+   "question": "What logging should I turn on to inspect and analyze network traffic across our landing zone VNets?",
+   "answerable": true,
+   "reference_answer": "Enable Traffic Analytics, supplement it with partner solutions from the Azure Marketplace if needed, and run Network Watcher packet capture regularly.",
+   "key_facts": [
+    "Azure Marketplace"
+   ],
+   "reference_answer_b": "Use virtual network flow logs and migrate any existing NSG flow logs configuration to them, then enable traffic analytics and run Network Watcher packet capture regularly.",
+   "key_facts_b": [
+    "virtual network flow logs"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Enables flow logging at the virtual network level and migrates off NSG flow logs instead of only enabling Traffic Analytics and packet capture.",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-traffic-inspection.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#2",
+    "title": "Plan for traffic inspection",
+    "section": "Plan for traffic inspection > Design recommendations"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/plan-for-traffic-inspection.md",
+    "chunk": "B:ready/azure-best-practices/plan-for-traffic-inspection.md#3",
+    "title": "Plan for traffic inspection",
+    "section": "Plan for traffic inspection > Design recommendations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-015",
+   "slice": "changed",
+   "question": "For a canary landing zone used to test policy changes, how should the canary subscriptions be organized for billing?",
+   "answerable": true,
+   "reference_answer": "Keep a set of canary subscriptions under a separate EA department and account so they can be moved around the canary management group hierarchy.",
+   "key_facts": [
+    "separate EA department"
+   ],
+   "reference_answer_b": "Keep canary subscriptions under a separate billing account, for example an Enterprise Agreement account or a Microsoft Customer Agreement invoice section, and deploy example workload architectures into them to test policy and RBAC changes.",
+   "key_facts_b": [
+    "invoice section",
+    "example workload architectures"
+   ],
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Can use an MCA invoice section (not only an EA department) for canary subscriptions and deploys example workloads there to validate policy and RBAC changes.",
+   "source": {
+    "path": "ready/enterprise-scale/testing-approach.md",
+    "chunk": "A:ready/enterprise-scale/testing-approach.md#7",
+    "title": "Testing approach for Azure landing zones",
+    "section": "Testing approach for Azure landing zones > Implementation guidance"
+   },
+   "source_b": {
+    "path": "ready/enterprise-scale/testing-approach.md",
+    "chunk": "B:ready/enterprise-scale/testing-approach.md#6",
+    "title": "Testing approach for Azure landing zone",
+    "section": "Testing approach for Azure landing zone > Implementation guidance"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-016",
+   "slice": "changed",
+   "question": "Which Azure region should we pick for our primary landing zone workloads, and what should drive that choice?",
+   "answerable": true,
+   "reference_answer": "Prefer a recommended region over an alternate region: recommended regions typically have higher capacity, lower costs and earlier access to offerings like AI and GPU. Alternate regions are meant for backup or failover.",
+   "key_facts": [
+    "recommended region",
+    "alternate regions"
+   ],
+   "reference_answer_b": "Validate each candidate region: check service availability, compare costs with the Azure Pricing Calculator, prefer regions with availability zones, check whether it is paired, and review quota and capacity limits.",
+   "key_facts_b": [
+    "Pricing Calculator",
+    "availability zones"
+   ],
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Evaluates regions on service availability, price, availability zones and capacity instead of simply choosing a Microsoft 'recommended' region over an 'alternate' one.",
+   "source": {
+    "path": "ready/azure-setup-guide/regions.md",
+    "chunk": "A:ready/azure-setup-guide/regions.md#5",
+    "title": "Select Azure regions",
+    "section": "Select Azure regions > Consider region service availability and capacity"
+   },
+   "source_b": {
+    "path": "ready/azure-setup-guide/regions.md",
+    "chunk": "B:ready/azure-setup-guide/regions.md#3",
+    "title": "Select Azure regions",
+    "section": "Select Azure regions > Validate region capabilities"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-017",
+   "slice": "changed",
+   "question": "Besides Storage, which Azure services should get the policy that blocks private endpoints to other tenants?",
+   "answerable": true,
+   "reference_answer": "Replicate the Storage policy definition for services like Key Vault, Cognitive Services and SQL Server. Azure App Service doesn't support this mitigation.",
+   "key_facts": [
+    "cognitive services"
+   ],
+   "reference_answer_b": "Replicate the Storage policy definition for services like Key Vault, Foundry Tools and SQL Server.",
+   "key_facts_b": [
+    "Foundry Tools"
+   ],
+   "change_kind": "renamed_product",
+   "what_changes_for_an_engineer": "Targets the AI services under the Foundry Tools name instead of Cognitive Services when replicating the cross-tenant private endpoint policy.",
+   "source": {
+    "path": "ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md",
+    "chunk": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#6",
+    "title": "Limit cross-tenant private endpoint connections in Azure",
+    "section": "Limit cross-tenant private endpoint connections in Azure > Deny connections from private endpoints created in other tenants > Mitigation for scenario two"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md",
+    "chunk": "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#6",
+    "title": "Limit cross-tenant private endpoint connections in Azure",
+    "section": "Limit cross-tenant private endpoint connections in Azure > Deny connections from private endpoints created in other tenants > Mitigation for scenario two"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-018",
+   "slice": "changed",
+   "question": "Can our platform pipeline use a managed identity to deploy landing zones into several Entra tenants, or do we need a multitenant app registration?",
+   "answerable": true,
+   "reference_answer": "Managed identities don't support cross-tenant scenarios. Log into each tenant individually.",
+   "key_facts": [
+    "support cross-tenant scenarios."
+   ],
+   "reference_answer_b": "The guidance describes an exception for user-assigned managed identities. Configure a multitenant Entra application to trust a managed identity. Check availability before deployment.",
+   "key_facts_b": [
+    "User-Assigned Managed Identities",
+    "trust a managed identity"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "added",
+   "what_changes_for_an_engineer": "Sets up a user-assigned managed identity trusted by a multitenant app to deploy across tenants instead of logging into each tenant separately.",
+   "source": {
+    "path": "ready/landing-zone/design-area/multi-tenant/automation.md",
+    "chunk": "A:ready/landing-zone/design-area/multi-tenant/automation.md#2",
+    "title": "Automate Azure landing zones across multiple tenants",
+    "section": "Automate Azure landing zones across multiple tenants > Approaches > Approach 1 – Complete isolation"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/multi-tenant/automation.md",
+    "chunk": "B:ready/landing-zone/design-area/multi-tenant/automation.md#2",
+    "title": "Automate Azure landing zone across multiple tenants",
+    "section": "Automate an Azure landing zone across multiple tenants > Approaches > Approach 1 – Complete isolation"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-019",
+   "slice": "changed",
+   "question": "Which Microsoft cloud offering includes the sovereign landing zone for public sector customers?",
+   "answerable": true,
+   "reference_answer": "The sovereign landing zone is in preview and relates to Microsoft Cloud for Sovereignty, aimed at government organizations.",
+   "key_facts": [
+    "Microsoft Cloud for Sovereignty"
+   ],
+   "reference_answer_b": "The sovereign landing zone is a component of Microsoft Sovereign Cloud for public sector customers needing advanced sovereignty controls, with no preview label.",
+   "key_facts_b": [
+    "Microsoft Sovereign Cloud"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "renamed_product",
+   "what_changes_for_an_engineer": "Looks to Microsoft Sovereign Cloud (not Microsoft Cloud for Sovereignty) and no longer treats the sovereign landing zone as a preview.",
+   "source": {
+    "path": "ready/landing-zone/sovereign-landing-zone.md",
+    "chunk": "A:ready/landing-zone/sovereign-landing-zone.md#2",
+    "title": "Sovereignty considerations for Azure landing zones",
+    "section": "Sovereignty considerations for Azure landing zones > Sovereign landing zone"
+   },
+   "source_b": {
+    "path": "ready/enterprise-scale/faq.md",
+    "chunk": "B:ready/enterprise-scale/faq.md#15",
+    "title": "Azure landing zone frequently asked questions (FAQ)",
+    "section": "Azure landing zone frequently asked questions (FAQ) > What is a sovereign landing zone and how is it related to the Azure landing zone architecture?"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-020",
+   "slice": "changed",
+   "question": "Should each app get exactly one subscription as its landing zone, or can one landing zone span several subscriptions for dev, test and prod?",
+   "answerable": true,
+   "reference_answer": "An application landing zone is a single subscription for hosting an application, pre-provisioned through code with policies assigned via management groups.",
+   "key_facts": [
+    "subscription for hosting"
+   ],
+   "reference_answer_b": "Each workload has one workload landing zone that contains all its environments (development, test, production), and each environment can use one or more Azure subscriptions.",
+   "key_facts_b": [
+    "one or more Azure subscriptions"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Models one landing zone per workload covering all environments and multiple subscriptions, instead of treating each subscription as its own application landing zone.",
+   "source": {
+    "path": "ready/landing-zone/index.md",
+    "chunk": "A:ready/landing-zone/index.md#2",
+    "title": "What is an Azure landing zone?",
+    "section": "What is an Azure landing zone? > Azure landing zone architecture > Platform landing zones vs. application landing zones"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/index.md",
+    "chunk": "B:ready/landing-zone/index.md#13",
+    "title": "What is an Azure landing zone?",
+    "section": "Platform vs. workload landing zones > Workload landing zone"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-021",
+   "slice": "changed",
+   "question": "We deploy our landing zone with Bicep; where do I find guidance for moving ALZ custom policies to built-in ones?",
+   "answerable": true,
+   "reference_answer": "Use the ALZ-Bicep migration guidance for moving custom policies to built-in ones.",
+   "key_facts": [
+    "ALZ-Bicep"
+   ],
+   "reference_answer_b": "Follow the Azure Verified Modules for Platform Landing Zones guidance for Bicep implementations.",
+   "key_facts_b": [
+    "Azure Verified Modules"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Follows the AVM Platform Landing Zones Bicep update guide instead of the ALZ-Bicep migration guidance.",
+   "source": {
+    "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+    "chunk": "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+    "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+    "section": "Azure landing zone governance guide: Migrate Azure landing zone policies to Azure built-in policies"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+    "chunk": "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+    "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+    "section": "Azure landing zone governance guide: Migrate Azure landing zone policies to Azure built-in policies"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-022",
+   "slice": "changed",
+   "question": "Connecting a branch office over site-to-site VPN: can I deploy a non-zonal VPN gateway SKU like VpnGw2, or must it be zone-redundant?",
+   "answerable": true,
+   "reference_answer": "Use VPN gateways for branches and deploy zone-redundant gateways where available for higher resilience, so a non-zonal SKU is acceptable where zone-redundant isn't available.",
+   "key_facts": [
+    "where available"
+   ],
+   "reference_answer_b": "Deploy zone-redundant gateways. The non-availability-zone SKUs VpnGw1-5 are being retired, so see the retirement announcement for migration and pricing guidance instead of deploying VpnGw2.",
+   "key_facts_b": [
+    "VpnGw1–5",
+    "retirement announcement"
+   ],
+   "change_kind": "removed",
+   "what_changes_for_an_engineer": "Picks an AZ VPN gateway SKU (VpnGw1AZ-5AZ) and plans migration of existing non-AZ gateways, instead of treating zone redundancy as optional.",
+   "source": {
+    "path": "ready/azure-best-practices/connectivity-to-azure.md",
+    "chunk": "A:ready/azure-best-practices/connectivity-to-azure.md#0",
+    "title": "Connectivity to Azure",
+    "section": "Connectivity to Azure"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/connectivity-to-azure.md",
+    "chunk": "B:ready/azure-best-practices/connectivity-to-azure.md#1",
+    "title": "Connectivity to Azure",
+    "section": "Connectivity to Azure"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-023",
+   "slice": "changed",
+   "question": "How do we stop people outside the platform team from changing identity config and admin access in our Azure landing zone?",
+   "answerable": true,
+   "reference_answer": "The platform team uses Microsoft Entra ID to control administrative access. Domain controllers and Microsoft Entra Connect servers go in the Identity subscription under the platform management group and are not delegated to application teams.",
+   "key_facts": [
+    "Identity subscription",
+    "Microsoft Entra Connect servers"
+   ],
+   "reference_answer_b": "Use Microsoft Entra ID with appropriate role assignments and enable advanced services such as Conditional Access and Privileged Identity Management (PIM) to block unauthorized changes to Entra ID and Active Directory.",
+   "key_facts_b": [
+    "Conditional Access",
+    "Privileged Identity Management"
+   ],
+   "change_kind": "added",
+   "what_changes_for_an_engineer": "Turns on Conditional Access and PIM for identity admins instead of relying only on isolating domain controllers in the Identity subscription.",
+   "source": {
+    "path": "ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md",
+    "chunk": "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#1",
+    "title": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones",
+    "section": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones > Identity and access management services in Azure landing zones"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md",
+    "chunk": "B:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#2",
+    "title": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones",
+    "section": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones > Identity and access management services in Azure landing zones"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-024",
+   "slice": "changed",
+   "question": "Which type of flow logs should we turn on for critical VNets and subnets in our landing zones to get traffic insights?",
+   "answerable": true,
+   "reference_answer": "Enable NSG flow logs on all critical VNets and subnets and feed them into Traffic Analytics.",
+   "key_facts": [
+    "Enable NSG flow logs"
+   ],
+   "reference_answer_b": "Enable virtual network flow logs on critical virtual networks and subnets and use traffic analytics; migrate any existing NSG flow logs configuration to virtual network flow logs.",
+   "key_facts_b": [
+    "virtual network flow logs"
+   ],
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Configures virtual network flow logs and migrates away from NSG flow logs.",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+    "title": "Plan for landing zone network segmentation",
+    "section": "Plan for landing zone network segmentation"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md",
+    "chunk": "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+    "title": "Plan for landing zone network segmentation",
+    "section": "Plan for landing zone network segmentation > Design recommendations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-025",
+   "slice": "changed",
+   "question": "Our platform team is laying out the landing zone. Which separate platform subscriptions should we stand up, and what goes into each one?",
+   "answerable": true,
+   "reference_answer": "Create dedicated platform subscriptions for management (Azure Monitor Logs workspaces, Automation runbooks), identity (AD domain controllers when needed) and connectivity (Virtual WAN hub, private DNS, ExpressRoute). There is no separate security subscription.",
+   "key_facts": [
+    "Azure Monitor Logs workspaces"
+   ],
+   "reference_answer_b": "Create dedicated platform subscriptions for management (Log Analytics workspaces, Automation runbooks), security (Microsoft Sentinel and SIEM integrations), identity and connectivity.",
+   "key_facts_b": [
+    "Microsoft Sentinel"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "added",
+   "what_changes_for_an_engineer": "Provisions a fourth dedicated security platform subscription to host Microsoft Sentinel and SIEM resources instead of only management, identity and connectivity.",
+   "source": {
+    "path": "ready/landing-zone/design-area/resource-org-subscriptions.md",
+    "chunk": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#1",
+    "title": "Subscription considerations and recommendations",
+    "section": "Subscription considerations and recommendations > Subscription considerations > Organization and governance design considerations"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/resource-org-subscriptions.md",
+    "chunk": "B:ready/landing-zone/design-area/resource-org-subscriptions.md#1",
+    "title": "Subscription considerations and recommendations",
+    "section": "Subscription considerations and recommendations > Subscription considerations > Organization and governance design considerations"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-026",
+   "slice": "changed",
+   "question": "What support and preview caveats does the guidance describe for native Windows clients connecting via Azure Bastion?",
+   "answerable": true,
+   "reference_answer": "Bastion gives browser-based access; connecting with the native SSH/RDP client on Windows workstations is available but currently in preview.",
+   "key_facts": [
+    "currently in preview"
+   ],
+   "reference_answer_b": "Yes. Azure Bastion supports access through a browser or through the native SSH or RDP client on Windows workstations, with no preview caveat.",
+   "key_facts_b": [
+    "native SSH or RDP client"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "changed_value",
+   "what_changes_for_an_engineer": "Treats native-client Bastion access as a supported option for production rather than a preview feature.",
+   "source": {
+    "path": "ready/azure-best-practices/plan-for-virtual-machine-remote-access.md",
+    "chunk": "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+    "title": "Plan for virtual machine remote access",
+    "section": "Plan for virtual machine remote access"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/plan-for-virtual-machine-remote-access.md",
+    "chunk": "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+    "title": "Use Azure Bastion for Virtual Machine Remote Access",
+    "section": "Use Azure Bastion for virtual machine remote access"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-027",
+   "slice": "changed",
+   "question": "For our Azure to OCI interconnect, does ExpressRoute FastPath work on any circuit type, or do some FastPath features need a specific circuit?",
+   "answerable": true,
+   "reference_answer": "FastPath is available on all ExpressRoute circuits. It needs an Ultra Performance or ErGw3AZ gateway, and features such as Virtual WAN hubs or VNet peering are not supported with FastPath.",
+   "key_facts": [
+    "all ExpressRoute circuits"
+   ],
+   "reference_answer_b": "FastPath is supported on ExpressRoute Direct and provider circuits, but some features, such as virtual network peering over FastPath and Private Link/Private Endpoint support, are limited to ExpressRoute Direct or require enrollment.",
+   "key_facts_b": [
+    "limited to ExpressRoute Direct"
+   ],
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "Instead of assuming every circuit gets full FastPath, the engineer picks ExpressRoute Direct (or enrolls) when they need peering or Private Link over FastPath.",
+   "source": {
+    "path": "ready/azure-best-practices/connectivity-to-other-providers-oci.md",
+    "chunk": "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#0",
+    "title": "Connectivity to Oracle Cloud Infrastructure",
+    "section": "Connectivity to Oracle Cloud Infrastructure"
+   },
+   "source_b": {
+    "path": "ready/azure-best-practices/connectivity-to-other-providers-oci.md",
+    "chunk": "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#4",
+    "title": "Connectivity to Oracle Cloud Infrastructure (OCI)",
+    "section": "Connectivity to Oracle Cloud Infrastructure > Boost performance with ExpressRoute FastPath"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-028",
+   "slice": "changed",
+   "question": "Is it ever acceptable to run more than one Entra tenant for our organization in an Azure landing zone?",
+   "answerable": true,
+   "reference_answer": "No; avoid creating multiple Microsoft Entra tenants and standardize on a single directory and identity.",
+   "key_facts": [
+    "single directory"
+   ],
+   "reference_answer_b": "Avoid multiple Microsoft Entra tenants for the same organization unless there is a specific business requirement, because they add management complexity and security risk.",
+   "key_facts_b": [
+    "specific business requirement"
+   ],
+   "change_kind": "changed_recommendation",
+   "what_changes_for_an_engineer": "May justify a second tenant for a specific business requirement instead of treating a single directory as a hard rule.",
+   "source": {
+    "path": "ready/landing-zone/design-area/azure-ad-define.md",
+    "chunk": "A:ready/landing-zone/design-area/azure-ad-define.md#2",
+    "title": "Define Microsoft Entra tenants",
+    "section": "Define Microsoft Entra tenants"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/azure-ad-define.md",
+    "chunk": "B:ready/landing-zone/design-area/azure-ad-define.md#2",
+    "title": "Define Microsoft Entra tenants",
+    "section": "Define Microsoft Entra tenants"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-029",
+   "slice": "changed",
+   "question": "Which IaC languages and version control or pipeline platforms does the Microsoft-recommended landing zone accelerator support for deploying the platform landing zone?",
+   "answerable": true,
+   "reference_answer": "The recommended Azure landing zone accelerator uses Infrastructure-as-Code based on Azure Resource Manager templates, and your organization needs skills in ARM templates and GitHub.",
+   "key_facts": [
+    "Resource Manager templates"
+   ],
+   "reference_answer_b": "The Azure Landing Zones IaC Accelerator uses Bicep or Terraform built on Azure Verified Modules (AVM), and supports Azure DevOps or GitHub for version control, pipelines and runners.",
+   "key_facts_b": [
+    "Bicep or Terraform",
+    "Azure Verified Modules"
+   ],
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Writes the platform landing zone in Bicep or Terraform on AVM (with Azure DevOps or GitHub) instead of ARM templates with GitHub.",
+   "source": {
+    "path": "ready/landing-zone/implementation-options.md",
+    "chunk": "A:ready/landing-zone/implementation-options.md#1",
+    "title": "Landing zone implementation options",
+    "section": "Landing zone implementation options > Environment development approaches"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/implementation-options.md",
+    "chunk": "B:ready/landing-zone/implementation-options.md#2",
+    "title": "Platform landing zone implementation options",
+    "section": "Platform landing zone implementation options > Azure landing zone Infrastructure-as-Code (IaC) accelerator"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  },
+  {
+   "id": "c-030",
+   "slice": "changed",
+   "question": "Which Terraform implementation should we consult to migrate custom landing zone policies to built-in policies?",
+   "answerable": true,
+   "reference_answer": "Consult the Azure landing zone Terraform module for policy migration resources.",
+   "key_facts": [
+    "Azure landing zone Terraform module"
+   ],
+   "reference_answer_b": "Consult Azure Verified Modules for Platform Landing Zones for Terraform migration guidance.",
+   "key_facts_b": [
+    "Azure Verified Modules"
+   ],
+   "edited_by": "Codex",
+   "change_kind": "replaced_tool",
+   "what_changes_for_an_engineer": "Updates policies through the AVM Platform Landing Zones Terraform modules instead of the older caf-enterprise-scale Terraform module.",
+   "source": {
+    "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+    "chunk": "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+    "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+    "section": "Azure landing zone governance guide: Migrate Azure landing zone policies to Azure built-in policies"
+   },
+   "source_b": {
+    "path": "ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md",
+    "chunk": "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+    "title": "Migrate Azure landing zone custom policies to Azure built-in policies",
+    "section": "Azure landing zone governance guide: Migrate Azure landing zone policies to Azure built-in policies"
+   },
+   "drafted_by": "claude:claude-opus-5-5"
+  }
+ ]
+}

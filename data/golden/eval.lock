@@ -1,0 +1,10 @@
+{
+  "data/golden/candidates.json": "dae09489f9821f81e731ea66a8b9dc0cf2e84edbc94466a68375c35f6580c514",
+  "data/golden/locked.json": "bd3393bbe8f5d7afc54a89d9d09b2c88360819b0322707b5812c13ee15f43e89",
+  "data/golden/human-check.json": "6bfd6d03cd83f78575f62c834aed06f6069dcda1ccf0410f4e9673b31e740d83",
+  "data/golden/scoring-v1.json": "9d8452b3a1be70ef81cc4d41156d51dbdaa249a1169322528b9e60298eae6b1b",
+  "docs/adlc/gate.md": "71932a230eca14efc1753f143d07dc41c850b861f440f1de244a13780dd5acc2",
+  "config/evals.yaml": "3e50e2f736767aa5dfebeee502a28d8665f24cc52e4eb65a609a7017d382ed75",
+  "src/llm_evals/scoring.py": "46bc9252eb9d9147b5c9c62a035fad37fc3d64d0a75f728df028fb7b818d998e",
+  "src/llm_evals/metrics.py": "f9f5facd98814655feac47914db6182072e278c4b7b65aabbae169c40f133d26"
+}

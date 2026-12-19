@@ -1,0 +1,240 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "date": "2026-12-18",
+   "checked_by": "owner",
+   "page": "Golden set check (claude.ai artifact, verdicts in its database)",
+   "slices": [
+    "normal",
+    "out_of_scope"
+   ],
+   "verdicts": [
+    {
+     "id": "n-076",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-045",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-111",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-077",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-091",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-068",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-066",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-041",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-070",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-021",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-088",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-080",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-114",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-023",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-027",
+     "verdict": "correct"
+    },
+    {
+     "id": "n-048",
+     "verdict": "correct"
+    },
+    {
+     "id": "o-011",
+     "verdict": "correct"
+    },
+    {
+     "id": "o-017",
+     "verdict": "correct"
+    },
+    {
+     "id": "o-006",
+     "verdict": "correct"
+    },
+    {
+     "id": "o-026",
+     "verdict": "correct"
+    },
+    {
+     "id": "o-013",
+     "verdict": "correct",
+     "note": "its bening tho -- i see why somebody would ask it in the chat. its correct/ okay tho to refuse"
+    },
+    {
+     "id": "o-009",
+     "verdict": "correct"
+    },
+    {
+     "id": "o-008",
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "date": "2026-12-19",
+   "checked_by": "owner",
+   "page": "reports/review/changed-check.html (verdicts pasted in chat)",
+   "slices": [
+    "changed"
+   ],
+   "verdicts": [
+    {
+     "id": "c-004",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-009",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-010",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-005",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-022",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-013",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-027",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-023",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-015",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-007",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-018",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-030",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-017",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-012",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-014",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-029",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-020",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-003",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-002",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-008",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-016",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-011",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-019",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-006",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-024",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-001",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-025",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-026",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-028",
+     "verdict": "correct"
+    },
+    {
+     "id": "c-021",
+     "verdict": "correct"
+    }
+   ]
+  }
+ ]
+}

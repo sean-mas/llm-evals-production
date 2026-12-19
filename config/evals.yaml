@@ -3,5 +3,15 @@ judge:
   model: groq:qwen/qwen3.8-27b    # other maker than the generator (self-preference bias); checked against human labels at M3
   temperature: 0
 runs:
-  full: golden          # all ~150 golden questions: launch check and release gates only
+  full: golden          # all 180 golden questions: launch check and release gates only
   quick: 30             # fixed stratified subset: fault library, drills, weekly checks
+golden:
+  drafter: gemini:gemini-3.7-flash       # third maker: neither the generator (gpt-oss) nor the judge (Qwen) writes the exam
+  drafter_backup: gemini:gemini-3.5-flash-lite   # only after the primary fails; every item records drafted_by
+  changed_drafter: claude:claude-opus-5-5   # owner 2026-12-19: Gemini 3.7 Flash free tier is ~20 requests/day; Claude neither answers nor judges here
+  seed: 20261218
+  sizes: {normal: 120, changed: 30, out_of_scope: 30}   # owner's pick 2026-12-18
+  passages_normal: 200  # first draft used 162 and kept 105 of 120 needed: about 30% fail the checks
+  pairs_changed: 120    # all pairs (113); v1 kept 20 of 37 drafts, and the spot check found rewording-only ones
+  human_check: {normal: 16, changed: 30, out_of_scope: 7}   # round 1: 16 + 7 sampled; round 2: every changed question (owner, 2026-12-18)
+  accept_if_rejected_at_most: 3   # of the 30 checked; more means fix the drafting prompt and re-draft (pre-registered)

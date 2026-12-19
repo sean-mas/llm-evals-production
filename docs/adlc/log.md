@@ -54,3 +54,38 @@ Append-only. One entry per run, decision or surprise: date, milestone, what was 
 - **Second run:** 0.82 vs 0.91; 16/16 answered, 4/4 refused, decision accuracy 1.00 on both. Only 2 of 16 questions differ, both wording: "the hub subscription" instead of "connectivity" (same meaning, my rule can't see it), and one missing "isolated". On 16 questions that gap is about 2 answers, too small to call; the judge rung at M3 re-checks it.
 - **Lesson (fault-library material):** "same model" is not "same system". Host defaults such as reasoning length change behaviour; pin every setting you rely on, and report results split by `served_by`.
 - **Box moved:** model (backup host checked), grader (rule misses paraphrases, expected at this rung).
+
+## 2026-12-18 · M2 · drafting the golden set (in progress)
+
+- **Owner decisions:** Gemini 3.7 Flash drafts (third maker: neither generator nor judge), Flash-Lite as named backup; 180 questions = 120 normal + 30 changed + 30 out of scope.
+- **Done:** passage picker spread over 119 of 122 pages; old/new pairing from the snapshot diff (113 pairs); automatic checks (key facts verbatim in the passage, at most 6 words, question does not copy the passage, near-duplicate removal, version hints); power check (`power.py`, tested against simulation); draft of the pre-registered gate (`docs/adlc/gate.md`); review page for the owner's checks, saving verdicts to the artifact database.
+- **Surprise 1, power is better than I said:** I told the owner 180 questions detect a drop of about 0.18. The paired comparison on 150 answerable questions detects about 0.09 (at 5% churn). But each 30-question slice detects only about 0.24, so slices never prove a change is safe.
+- **Surprise 2, the drafter was mostly down:** Gemini 3.7 Flash returned 503 or hung; after its free daily quota ran out it returned 429. Of the normal-slice batches most came from Flash-Lite. Every item records `drafted_by`; the owner's check shows whether it mattered. A cached re-run (`llm.lookup`) means no call is ever paid twice.
+- **Surprise 3, "changed" questions are hard to draft:** v1 kept 20 of 37, and a spot check found rewording-only pairs and questions saying "in the updated guidance". v2 prompt + stricter checks (each version's key facts absent from the other passage, no version words) kept 16, of which about half look good. Then Flash-Lite's daily quota ran out too.
+- **Selected so far:** 120 normal, 30 out of scope, 16 changed.
+- **Next:** owner checks 16 normal + 7 out-of-scope candidates; decide how to fill the changed slice.
+
+## 2026-12-18 · M2 · owner's check, round 1
+
+- **Result:** 23 of 23 correct (16 normal, 7 out of scope), 0 fixes, 0 rejects. Pre-registered rule (reject at most 10%) passes. With 0 errors in 23, the 95% upper bound on the error rate of these slices is about 12% (rule of three), so "no errors found" does not mean "no errors".
+- **Owner's note on o-013** ("How do I configure an AKS cluster autoscaler using the Azure CLI?"): a benign question someone would really ask; refusing is right, but it should not feel like a wall. Product idea for later: a refusal that points somewhere useful (e.g. the AKS docs) instead of only "NOT IN THE DOCS". Refusal *quality* is a different metric from refusal *correctness*; noted for M3.
+- **Drafter quality:** most checked normal items came from the backup Flash-Lite; none was wrong. The backup was good enough for this slice.
+- **Owner decision (Q1a):** the changed slice is re-drafted tomorrow by Gemini 3.7 Flash once its quota resets (`GOLDEN_PRIMARY_ONLY=1`), and the owner checks every changed question, not a sample of 7.
+
+## 2026-12-19 · M2 · recovery and scoring audit
+
+Recovered the four page-diff batches from the interrupted Claude session. Used cached local embeddings for duplicate detection. No generation or judge calls. The locked normal and refusal rows match the committed round-one candidates. The owner approved Claude drafting after the earlier Gemini decision. Codex edited facts and references, including mapping two migration questions to the actual policy migration passages. These edits require review like every other changed draft.
+
+[Audit](../../reports/golden-audit.json) shows 32 changed drafts, 2 removed and 30 selected. Both versions of the changed references receive full phrase credit. That checks consistency only. In the normal slice, 48 of 120 references miss a phrase and mean coverage is 0.7347. Separately 39 normal rows lack a matching page with all phrases in B. These flags may overlap. A moved page or a synonym can cause either issue.
+
+Next, use the [standalone review](../../reports/review/changed-check.html) and download verdicts. Check for overlapping traffic logging questions and cases where only the preview wording differs. Resolve the audit before approving the [gate](gate.md). No freeze or M3 run yet.
+
+## 2026-12-19 · M2 · owner review complete
+
+The pasted verdicts matched every changed card in order, with no duplicates. All 30 were marked correct. Together with round one, 53 sampled items were accepted, with no fixes or rejections. See [verdicts](../../data/golden/human-check.json) and [selection audit](../../reports/golden-audit.json). Both rounds are locked. Scoring validation and launch criteria remain open.
+
+## 2026-12-19 · M2 scoring v1
+
+Owner requested both fixes and the M3 start. Kept the planned thresholds and predictions unchanged. [Scoring report](../../reports/scoring-v1.json) records full self-credit on 150 A and 116 B references. The original missing-phrase list remains for comparison. Alternatives are editorial and specific to each question. Four requirements that repeated the premise or requested irrelevant details were removed with reasons. Self-credit tests consistency and cannot validate unseen answers.
+
+Of the 39 flagged B cases, 5 have verified evidence. The remaining 34 are excluded only for B and paired runs. These exclusions limit generalization to topics that disappeared. The unchanged normal subset relies on same-page phrase presence, which cannot detect a reversal of meaning. The full-set power estimate does not apply to smaller paired comparisons.

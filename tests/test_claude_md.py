@@ -16,3 +16,7 @@ def test_every_workflow_is_documented():
     assert workflows
     missing = [w for w in workflows if w not in CLAUDE_MD]
     assert not missing, f"Add these workflows to CLAUDE.md: {missing}"
+
+
+def test_agents_and_claude_share_instructions():
+    assert (ROOT / "AGENTS.md").read_text() == CLAUDE_MD

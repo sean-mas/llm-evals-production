@@ -68,6 +68,16 @@ def cache_key(name: str, messages: list[dict], params: dict) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+def lookup(name: str, messages: list[dict], temperature: float = 0.0, max_tokens: int = 600, extra=None):
+    """The cached reply for exactly this call, or None. Never calls the API."""
+    extra = {**MODEL_DEFAULTS.get(name, {}), **(extra or {})}
+    params = {"temperature": temperature, "max_tokens": max_tokens, **extra}
+    path = CACHE / (key := cache_key(name, messages, params))[:2] / f"{key}.json"
+    if path.exists():
+        return Reply(**{"served_by": name, **json.loads(path.read_text()), "cached": True})
+    return None
+
+
 def complete(
     name: str,
     messages: list[dict],
@@ -76,6 +86,7 @@ def complete(
     extra: dict | None = None,
     use_cache: bool = True,
     max_attempts: int = 6,
+    timeout: float | None = None,
 ) -> Reply:
     extra = {**MODEL_DEFAULTS.get(name, {}), **(extra or {})}
     params = {"temperature": temperature, "max_tokens": max_tokens, **extra}
@@ -87,6 +98,8 @@ def complete(
         raise RuntimeError(f"replay mode: no cached answer for {name} (key {key[:12]})")
     provider, model = split_name(name)
     client = _client(provider)
+    if timeout:
+        client = client.with_options(timeout=timeout)
     for attempt in range(max_attempts):
         start = time.perf_counter()
         try:

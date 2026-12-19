@@ -1,0 +1,230 @@
+{
+  "original": {
+    "n": 120,
+    "partial_or_zero": 48,
+    "mean_reference_coverage": 0.7347,
+    "missing_phrases": {
+      "n-002": [
+        "training vs inferencing"
+      ],
+      "n-003": [
+        "one size fits all",
+        "limit their internal customers' flexibility"
+      ],
+      "n-005": [
+        "improved security"
+      ],
+      "n-007": [
+        "Comply with data sovereignty requirements"
+      ],
+      "n-009": [
+        "commit to a single branch"
+      ],
+      "n-010": [
+        "single subscription for the application",
+        "Azure role-based access control (RBAC)"
+      ],
+      "n-019": [
+        "outside of standard Azure RBAC"
+      ],
+      "n-020": [
+        "don't necessarily have to migrate"
+      ],
+      "n-022": [
+        "create a connectivity management group"
+      ],
+      "n-024": [
+        "landing-zone virtual network"
+      ],
+      "n-028": [
+        "what a user can do"
+      ],
+      "n-029": [
+        "join/action",
+        "privateEndpoints/write"
+      ],
+      "n-033": [
+        "size of the organization",
+        "current technical footprint"
+      ],
+      "n-035": [
+        "corporate or primary Microsoft Entra tenant"
+      ],
+      "n-039": [
+        "Azure ExpressRoute",
+        "Azure Firewall",
+        "Azure Virtual Network",
+        "Azure Virtual WAN"
+      ],
+      "n-040": [
+        "streamline your role assignment process"
+      ],
+      "n-043": [
+        "Saving on costs and efficient management",
+        "Overcoming subscription limits"
+      ],
+      "n-044": [
+        "Azure landing zone foundation",
+        "Azure landing zone for small enterprises"
+      ],
+      "n-045": [
+        "common attack vectors"
+      ],
+      "n-046": [
+        "traffic isn't currently encrypted|isn't currently encrypted"
+      ],
+      "n-049": [
+        "sovereign landing zone (preview)"
+      ],
+      "n-050": [
+        "ExpressRoute as the primary connectivity channel",
+        "dual ExpressRoute circuits"
+      ],
+      "n-051": [
+        "stay compliant|compliant",
+        "scans your resources"
+      ],
+      "n-055": [
+        "programmatically create new subscriptions"
+      ],
+      "n-059": [
+        "Bootstrap your environment",
+        "Deploy Azure platform landing zone components",
+        "Deploy workload landing zone components"
+      ],
+      "n-061": [
+        "shouldn't share credentials",
+        "among various environments"
+      ],
+      "n-062": [
+        "increase the attack surface area",
+        "No centralized configuration or management"
+      ],
+      "n-067": [
+        "run in parallel"
+      ],
+      "n-068": [
+        "simplifies maintenance of access policies",
+        "consistent access management",
+        "reduces configuration errors"
+      ],
+      "n-069": [
+        "scope-based assignments"
+      ],
+      "n-071": [
+        "framework that guides your team",
+        "entire Azure landing zones lifecycle management"
+      ],
+      "n-074": [
+        "across more than two Azure regions"
+      ],
+      "n-075": [
+        "logical grouping of resources"
+      ],
+      "n-076": [
+        "PCI-DSS compliant|PCI DSS compliant"
+      ],
+      "n-081": [
+        "cannot be changed once created"
+      ],
+      "n-083": [
+        "exemptions and policy documentation"
+      ],
+      "n-086": [
+        "fully control",
+        "don't have direct access",
+        "aren't responsible for patching"
+      ],
+      "n-088": [
+        "don't support granular, object-level permissions"
+      ],
+      "n-091": [
+        "data sovereignty/residency requirements"
+      ],
+      "n-093": [
+        "kept separated because parts"
+      ],
+      "n-097": [
+        "scarceness of compute resources"
+      ],
+      "n-100": [
+        "Azure tag with an expiration date",
+        "Use automation to cancel or delete"
+      ],
+      "n-104": [
+        "identical Azure Policy assignments",
+        "superset of another regulation",
+        "don't overlap",
+        "different types of implementation"
+      ],
+      "n-106": [
+        "Microsoft.Synapse/workspaces"
+      ],
+      "n-110": [
+        "reduces the management overhead",
+        "improves the collaboration experience"
+      ],
+      "n-112": [
+        "facilitate capacity planning"
+      ],
+      "n-114": [
+        "connect to other spokes",
+        "avoid transiting through the hub"
+      ],
+      "n-118": [
+        "Confidential corp and Confidential online|Confidential corp"
+      ]
+    }
+  },
+  "b_excluded": [
+    "n-001",
+    "n-002",
+    "n-004",
+    "n-006",
+    "n-007",
+    "n-027",
+    "n-031",
+    "n-032",
+    "n-036",
+    "n-039",
+    "n-041",
+    "n-043",
+    "n-044",
+    "n-051",
+    "n-053",
+    "n-055",
+    "n-057",
+    "n-059",
+    "n-068",
+    "n-069",
+    "n-072",
+    "n-075",
+    "n-080",
+    "n-083",
+    "n-085",
+    "n-087",
+    "n-094",
+    "n-097",
+    "n-106",
+    "n-107",
+    "n-112",
+    "n-114",
+    "n-118",
+    "n-120"
+  ],
+  "b_verified": [
+    "n-049",
+    "n-052",
+    "n-056",
+    "n-071",
+    "n-098"
+  ],
+  "A": {
+    "answerable": 150,
+    "reference_misses": []
+  },
+  "B": {
+    "answerable": 116,
+    "reference_misses": []
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "alternatives": {
+    "n-002": {
+      "training vs inferencing": "training and inferencing"
+    },
+    "n-003": {
+      "one size fits all": "one-size-fits-all",
+      "limit their internal customers' flexibility": "limits internal customer flexibility"
+    },
+    "n-005": {
+      "improved security": "improves security"
+    },
+    "n-007": {
+      "Comply with data sovereignty requirements": "comply with data sovereignty rules"
+    },
+    "n-009": {
+      "commit to a single branch": "a single branch"
+    },
+    "n-010": {
+      "single subscription for the application": "single subscription for the workload",
+      "Azure role-based access control (RBAC)": "Azure RBAC"
+    },
+    "n-019": {
+      "outside of standard Azure RBAC": "separate from standard Azure RBAC"
+    },
+    "n-020": {
+      "don't necessarily have to migrate": "do not necessarily need to migrate"
+    },
+    "n-022": {
+      "create a connectivity management group": "create a dedicated connectivity management group"
+    },
+    "n-024": {
+      "landing-zone virtual network": "within the landing zone"
+    },
+    "n-028": {
+      "what a user can do": "actions a user can take"
+    },
+    "n-029": {
+      "join/action": "join action",
+      "privateEndpoints/write": "private endpoint write"
+    },
+    "n-033": {
+      "size of the organization": "size of the company",
+      "current technical footprint": "existing technical footprint"
+    },
+    "n-035": {
+      "corporate or primary Microsoft Entra tenant": "primary or corporate Microsoft Entra tenant"
+    },
+    "n-039": {
+      "Azure ExpressRoute": "ExpressRoute",
+      "Azure Firewall": "Firewall",
+      "Azure Virtual Network": "Virtual Network",
+      "Azure Virtual WAN": "Virtual WAN"
+    },
+    "n-040": {
+      "streamline your role assignment process": "role assignment process"
+    },
+    "n-043": {
+      "Saving on costs and efficient management": "cost savings and management efficiency",
+      "Overcoming subscription limits": "overcomes Azure subscription resource limits"
+    },
+    "n-044": {
+      "Azure landing zone foundation": "foundation",
+      "Azure landing zone for small enterprises": "for small enterprises"
+    },
+    "n-045": {
+      "common attack vectors": "frequent attack vectors"
+    },
+    "n-046": {
+      "traffic isn't currently encrypted|isn't currently encrypted": "is not currently encrypted"
+    },
+    "n-049": {
+      "sovereign landing zone (preview)": null
+    },
+    "n-050": {
+      "ExpressRoute as the primary connectivity channel": "ExpressRoute should serve as the primary",
+      "dual ExpressRoute circuits": "dual circuits"
+    },
+    "n-051": {
+      "stay compliant|compliant": "maintain compliance",
+      "scans your resources": "scans resources"
+    },
+    "n-055": {
+      "programmatically create new subscriptions": "created programmatically"
+    },
+    "n-059": {
+      "Bootstrap your environment": "bootstrapping your environment",
+      "Deploy Azure platform landing zone components": "deploying Azure platform landing zone components",
+      "Deploy workload landing zone components": "deploying workload landing zone components"
+    },
+    "n-061": {
+      "shouldn't share credentials": "should not share credentials",
+      "among various environments": "among different environments"
+    },
+    "n-062": {
+      "increase the attack surface area": "increases the attack surface area",
+      "No centralized configuration or management": "lacks centralized configuration or management"
+    },
+    "n-067": {
+      "run in parallel": "in parallel"
+    },
+    "n-068": {
+      "simplifies maintenance of access policies": "simplifies access policy maintenance",
+      "consistent access management": "consistent team access management",
+      "reduces configuration errors": "minimizes configuration mistakes"
+    },
+    "n-069": {
+      "scope-based assignments": "identical role definition"
+    },
+    "n-071": {
+      "framework that guides your team": "framework directing the team",
+      "entire Azure landing zones lifecycle management": "entire Azure landing zones lifecycle|entire Azure landing zone lifecycle"
+    },
+    "n-074": {
+      "across more than two Azure regions": "across more than two regions"
+    },
+    "n-075": {
+      "logical grouping of resources": "logical grouping"
+    },
+    "n-076": {
+      "PCI-DSS compliant|PCI DSS compliant": "PCI-DSS compliance"
+    },
+    "n-081": {
+      "cannot be changed once created": "cannot be changed once it has been created"
+    },
+    "n-083": {
+      "exemptions and policy documentation": "exemptions, documentation"
+    },
+    "n-086": {
+      "fully control": "fully controlled",
+      "don't have direct access": "lack direct access",
+      "aren't responsible for patching": "not responsible for patching"
+    },
+    "n-088": {
+      "don't support granular, object-level permissions": "do not support granular, object-level permissions"
+    },
+    "n-091": {
+      "data sovereignty/residency requirements": "local data residency rules"
+    },
+    "n-093": {
+      "kept separated because parts": null
+    },
+    "n-097": {
+      "scarceness of compute resources": "compute resource scarceness"
+    },
+    "n-100": {
+      "Azure tag with an expiration date": "expiration date using an Azure tag",
+      "Use automation to cancel or delete": "automation to delete or cancel"
+    },
+    "n-104": {
+      "identical Azure Policy assignments": "identical policy assignments",
+      "superset of another regulation": "superset of another",
+      "don't overlap": "do not overlap",
+      "different types of implementation": "different implementations are equally acceptable"
+    },
+    "n-106": {
+      "Microsoft.Synapse/workspaces": null
+    },
+    "n-110": {
+      "reduces the management overhead": "reduce management overhead",
+      "improves the collaboration experience": "enhance collaboration"
+    },
+    "n-112": {
+      "facilitate capacity planning": "assist with capacity planning"
+    },
+    "n-114": {
+      "connect to other spokes": "connect spokes to other spokes",
+      "avoid transiting through the hub": "do not bypass critical security"
+    },
+    "n-118": {
+      "Confidential corp and Confidential online|Confidential corp": null
+    }
+  },
+  "omission_reasons": {
+    "n-049": "The purpose is advanced sovereignty controls. Preview status is not requested.",
+    "n-093": "The causal fact is a potential future sale. The fragment only repeats the premise.",
+    "n-106": "The question already states Synapse. The API resource identifier is not requested.",
+    "n-118": "The question asks where to place the groups, not what they are called."
+  },
+  "snapshot_b": {
+    "n-001": {
+      "exclude": "Team ownership phrasing missing"
+    },
+    "n-002": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-004": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-006": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-007": {
+      "exclude": "Regional recommendations changed"
+    },
+    "n-027": {
+      "exclude": "Accelerator recommendation changed"
+    },
+    "n-031": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-032": {
+      "exclude": "Partner search workflow changed"
+    },
+    "n-036": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-039": {
+      "exclude": "Service names alone do not verify alert defaults"
+    },
+    "n-041": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-043": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-044": {
+      "exclude": "Implementation options changed"
+    },
+    "n-049": {
+      "evidence": "B:ready/enterprise-scale/faq.md#15"
+    },
+    "n-051": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-052": {
+      "evidence": "B:ready/landing-zone/design-area/security.md#2"
+    },
+    "n-053": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-055": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-056": {
+      "evidence": "B:ready/landing-zone/design-area/security-zero-trust.md#1"
+    },
+    "n-057": {
+      "exclude": "Connection limit not confirmed"
+    },
+    "n-059": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-068": {
+      "exclude": "Benefits described differently"
+    },
+    "n-069": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-071": {
+      "evidence": "B:ready/considerations/devops-principles-and-practices.md#0"
+    },
+    "n-072": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-075": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-080": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-083": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-085": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-087": {
+      "exclude": "Download instructions absent"
+    },
+    "n-094": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-097": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-098": {
+      "evidence": "B:ready/landing-zone/design-area/azure-billing-microsoft-entra-tenant.md#2"
+    },
+    "n-106": {
+      "exclude": "Synapse policy absent"
+    },
+    "n-107": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-112": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-114": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-118": {
+      "exclude": "Source page removed, no verified equivalent"
+    },
+    "n-120": {
+      "exclude": "Network Manager references do not establish identical NSG semantics"
+    }
+  }
+}

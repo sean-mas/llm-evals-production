@@ -16,6 +16,13 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | Chunk, embed and load the configured snapshots into Qdrant (cached) | `uv run evals index` |
 | Ask one question (trace goes to Langfuse; `--model groq:...` to override, `--json` for the full record) | `uv run evals ask "..."` |
 | Model bake-off on `data/dev/bakeoff.json` (e.g. `groq:openai/gpt-oss-120b gemini:...`), writes `reports/bakeoff.md` | `uv run evals bakeoff MODEL...` |
+| Initial drafting only, disabled when owner locks exist | `uv run evals golden-draft` |
+| Replace the changed-slice drafts with drafts written outside the tool (JSON lists with a `pair` index) | `uv run evals golden-import-changed FILE...` |
+| Add changed-slice drafts written from page-level diffs (JSON lists with a page `path`) | `uv run evals golden-import-changed-pages FILE...` |
+| Check, dedupe and select drafts into `data/golden/candidates.json` (preserves both review rounds) | `uv run evals golden-build` |
+| Verify frozen evaluation and report corrected coverage | `uv run evals scoring-check` |
+| Audit reference answers and snapshot B coverage offline | `uv run evals golden-audit` |
+| Standalone review with local saving and JSON export, preserves round 1 page | `uv run evals golden-review-page --slices changed` |
 | HTTP API on localhost:8000 (`POST /ask`, `GET /health`) | `uv run evals serve` |
 | Start the stack (Langfuse, Qdrant) | `docker compose up -d` |
 | Stop the stack | `docker compose down` (add `-v` to wipe traces) |
@@ -61,6 +68,6 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 
 ## Status
 
-- 2026-12-18: M0 and M1 merged. Generator gpt-oss-120b on Groq (backup: same model on Cloudflare), judge Qwen 3.8 27B (`config/evals.yaml`).
-- Next: M2 golden set (owner checks 30 drafted questions).
-- Backup host checked: decisions match Groq, 2 of 16 answers differ in wording (log 2026-12-18).
+- M0 and M1 merged. Groq gpt-oss-120b answers, Qwen judges. Cloudflare is the backup host.
+- M2 in progress. Both review rounds saved in `data/golden/human-check.json`. Candidate rows locked.
+- M2 scoring v1 locked. M3 authorized. Keep raw labels unchanged. See `docs/adlc/gate.md`.
