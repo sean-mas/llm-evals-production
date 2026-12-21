@@ -1,0 +1,2985 @@
+{
+ "evaluation": "d66a2304eb9312f1ec1730d1f6b2983e01c734871c0a27e0ec94557de8f9a69b",
+ "variants": {
+  "w2_mixed": {
+   "override": {
+    "docs": {
+     "snapshots": [
+      "A",
+      "B"
+     ],
+     "current": "B"
+    }
+   },
+   "rows": [
+    {
+     "id": "c-001",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#3",
+      "B:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#4",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#3",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2",
+      "B:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#3"
+     ],
+     "scores": [
+      7.259944915771484,
+      4.25291633605957,
+      4.0948333740234375,
+      3.7051427364349365,
+      2.9631011486053467
+     ]
+    },
+    {
+     "id": "c-002",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/landing-zone/tailoring-alz.md#5",
+      "A:ready/landing-zone/tailoring-alz.md#5",
+      "A:ready/landing-zone/sovereign-landing-zone.md#4",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#8",
+      "A:ready/landing-zone/landing-zone-multinational.md#7"
+     ],
+     "scores": [
+      4.964475154876709,
+      4.425579071044922,
+      2.7463202476501465,
+      1.5445126295089722,
+      0.20297187566757202
+     ]
+    },
+    {
+     "id": "c-003",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#13",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#13",
+      "B:ready/landing-zone/design-area/resource-org-management-groups.md#2",
+      "B:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#14"
+     ],
+     "scores": [
+      5.395496845245361,
+      4.688388824462891,
+      4.609891891479492,
+      3.4430081844329834,
+      3.344615936279297
+     ]
+    },
+    {
+     "id": "c-004",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/azure-best-practices/resource-abbreviations.md#1",
+      "B:ready/azure-best-practices/resource-abbreviations.md#1",
+      "A:ready/azure-best-practices/resource-abbreviations.md#7",
+      "B:ready/azure-best-practices/resource-abbreviations.md#8",
+      "A:ready/azure-best-practices/resource-naming.md#6"
+     ],
+     "scores": [
+      6.597209930419922,
+      6.316797733306885,
+      -2.7865395545959473,
+      -2.830601215362549,
+      -4.365764617919922
+     ]
+    },
+    {
+     "id": "c-005",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/control-mapping/security-control-mapping.md#8",
+      "A:ready/control-mapping/security-control-mapping.md#8",
+      "B:ready/control-mapping/security-control-mapping.md#9",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#6",
+      "A:ready/control-mapping/security-control-mapping.md#9"
+     ],
+     "scores": [
+      6.3586106300354,
+      5.92857551574707,
+      5.236889839172363,
+      5.219295501708984,
+      5.078494071960449
+     ]
+    },
+    {
+     "id": "c-006",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/enterprise-scale/faq.md#3",
+      "B:ready/enterprise-scale/dine-guidance.md#2",
+      "A:ready/enterprise-scale/faq.md#3",
+      "A:ready/enterprise-scale/dine-guidance.md#2",
+      "A:ready/landing-zone/tailoring-alz.md#2"
+     ],
+     "scores": [
+      3.970883846282959,
+      3.9454760551452637,
+      3.8700883388519287,
+      3.8548731803894043,
+      2.8409032821655273
+     ]
+    },
+    {
+     "id": "c-007",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/azure-best-practices/define-network-encryption-requirements.md#1",
+      "B:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+      "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+      "A:ready/azure-best-practices/perimeter-networks.md#9"
+     ],
+     "scores": [
+      6.017169952392578,
+      5.313955783843994,
+      5.109127998352051,
+      1.5307307243347168,
+      0.331971138715744
+     ]
+    },
+    {
+     "id": "c-008",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/isv-landing-zone.md#8",
+      "B:ready/landing-zone/isv-landing-zone.md#10",
+      "A:ready/landing-zone/isv-landing-zone.md#9",
+      "A:ready/landing-zone/landing-zone-multinational.md#5",
+      "B:ready/landing-zone/landing-zone-multinational.md#5"
+     ],
+     "scores": [
+      4.359386444091797,
+      3.742048740386963,
+      2.8588719367980957,
+      2.2550244331359863,
+      2.2550244331359863
+     ]
+    },
+    {
+     "id": "c-009",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/enterprise-scale/faq.md#12",
+      "A:ready/enterprise-scale/faq.md#11",
+      "B:ready/enterprise-scale/faq.md#13",
+      "A:ready/enterprise-scale/faq.md#12",
+      "A:ready/enterprise-scale/faq.md#10"
+     ],
+     "scores": [
+      5.799327850341797,
+      1.8187754154205322,
+      1.0953608751296997,
+      1.0811632871627808,
+      -1.2092455625534058
+     ]
+    },
+    {
+     "id": "c-010",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#6",
+      "B:ready/landing-zone/design-area/identity-access-application-access.md#7",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#17",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#19",
+      "A:ready/landing-zone/design-area/subscription-vending.md#8"
+     ],
+     "scores": [
+      7.265832424163818,
+      6.864280700683594,
+      4.117323875427246,
+      3.8329296112060547,
+      3.6531693935394287
+     ]
+    },
+    {
+     "id": "c-011",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#2",
+      "B:ready/azure-best-practices/traditional-azure-networking-topology.md#4",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#4",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+      "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#3"
+     ],
+     "scores": [
+      5.841785907745361,
+      4.560107707977295,
+      4.5274338722229,
+      3.381633996963501,
+      3.15771484375
+     ]
+    },
+    {
+     "id": "c-012",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/considerations/security-considerations-overview.md#8",
+      "A:ready/considerations/security-considerations-overview.md#6",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#4",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#5",
+      "B:ready/landing-zone/design-area/identity-access-application-access.md#5"
+     ],
+     "scores": [
+      2.9505224227905273,
+      2.3143811225891113,
+      2.0805325508117676,
+      2.004045009613037,
+      1.5368136167526245
+     ]
+    },
+    {
+     "id": "c-013",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/partner-landing-zone.md#4",
+      "B:ready/landing-zone/partner-landing-zone.md#4",
+      "B:ready/landing-zone/partner-landing-zone.md#3",
+      "B:ready/landing-zone/partner-landing-zone.md#5",
+      "A:ready/landing-zone/partner-landing-zone.md#3"
+     ],
+     "scores": [
+      6.259335517883301,
+      6.152779579162598,
+      5.274844646453857,
+      5.190010070800781,
+      4.893555641174316
+     ]
+    },
+    {
+     "id": "c-014",
+     "hit": false,
+     "superseded": true,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "B:ready/landing-zone/ready-azure-landing-zone.md#13",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0"
+     ],
+     "scores": [
+      3.9056296348571777,
+      3.4142372608184814,
+      2.1816225051879883,
+      1.9036052227020264,
+      1.2717680931091309
+     ]
+    },
+    {
+     "id": "c-015",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/enterprise-scale/testing-approach.md#6",
+      "B:ready/enterprise-scale/testing-approach.md#4",
+      "A:ready/enterprise-scale/testing-approach.md#2",
+      "B:ready/enterprise-scale/testing-approach.md#2",
+      "A:ready/enterprise-scale/testing-approach.md#7"
+     ],
+     "scores": [
+      4.309216499328613,
+      3.4931440353393555,
+      3.392021894454956,
+      3.390460968017578,
+      3.326681137084961
+     ]
+    },
+    {
+     "id": "c-016",
+     "hit": false,
+     "superseded": true,
+     "sources": [
+      "A:ready/enterprise-scale/faq.md#8",
+      "A:ready/considerations/regions.md#10",
+      "B:ready/considerations/regions.md#10",
+      "B:ready/enterprise-scale/faq.md#9",
+      "A:ready/considerations/regions.md#0"
+     ],
+     "scores": [
+      1.985753059387207,
+      1.9314374923706055,
+      1.9314374923706055,
+      1.5294381380081177,
+      1.4925931692123413
+     ]
+    },
+    {
+     "id": "c-017",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#6",
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#6",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#4",
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#4",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#3"
+     ],
+     "scores": [
+      6.747936248779297,
+      6.664338111877441,
+      6.482350826263428,
+      6.398318290710449,
+      5.961798667907715
+     ]
+    },
+    {
+     "id": "c-018",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#4",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#4",
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#3",
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#2",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#3"
+     ],
+     "scores": [
+      6.891066551208496,
+      6.869651794433594,
+      5.697516441345215,
+      5.647448539733887,
+      4.693892955780029
+     ]
+    },
+    {
+     "id": "c-019",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/enterprise-scale/faq.md#15",
+      "A:ready/enterprise-scale/faq.md#14",
+      "A:ready/landing-zone/sovereign-landing-zone.md#1",
+      "B:ready/landing-zone/ready-azure-landing-zone.md#15",
+      "A:ready/landing-zone/sovereign-landing-zone.md#2"
+     ],
+     "scores": [
+      8.00377082824707,
+      7.915099620819092,
+      7.747175693511963,
+      7.183799743652344,
+      5.148719787597656
+     ]
+    },
+    {
+     "id": "c-020",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/landing-zone/design-area/management-application-environments.md#4",
+      "B:ready/landing-zone/index.md#13",
+      "A:ready/landing-zone/design-area/management-application-environments.md#10",
+      "B:ready/landing-zone/design-area/management-application-environments.md#11",
+      "B:ready/landing-zone/align-scenario-regional-org.md#1"
+     ],
+     "scores": [
+      3.16739559173584,
+      2.3583574295043945,
+      2.335679531097412,
+      2.335679531097412,
+      1.356125831604004
+     ]
+    },
+    {
+     "id": "c-021",
+     "hit": false,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#10",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#9",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#8",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#8",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0"
+     ],
+     "scores": [
+      6.358278751373291,
+      6.289836883544922,
+      6.114823341369629,
+      5.675044059753418,
+      5.036830902099609
+     ]
+    },
+    {
+     "id": "c-022",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#4",
+      "B:ready/azure-best-practices/connectivity-to-azure.md#1",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#2",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#1",
+      "B:ready/azure-best-practices/connectivity-to-azure.md#0"
+     ],
+     "scores": [
+      2.437117576599121,
+      2.100512981414795,
+      1.7015507221221924,
+      1.3083434104919434,
+      -0.1405850350856781
+     ]
+    },
+    {
+     "id": "c-023",
+     "hit": false,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#1",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#14",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#1",
+      "A:ready/landing-zone/design-area/identity-access.md#1",
+      "B:ready/landing-zone/design-area/identity-access.md#1"
+     ],
+     "scores": [
+      5.394767761230469,
+      3.4553122520446777,
+      3.1847219467163086,
+      2.9578540325164795,
+      2.9412319660186768
+     ]
+    },
+    {
+     "id": "c-024",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#2"
+     ],
+     "scores": [
+      3.664344310760498,
+      3.423478126525879,
+      -0.2744094133377075,
+      -1.8432642221450806,
+      -2.1516804695129395
+     ]
+    },
+    {
+     "id": "c-025",
+     "hit": false,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/isv-landing-zone.md#13",
+      "B:ready/landing-zone/isv-landing-zone.md#15",
+      "A:ready/landing-zone/index.md#2",
+      "B:ready/landing-zone/index.md#5",
+      "B:ready/landing-zone/index.md#12"
+     ],
+     "scores": [
+      4.2429399490356445,
+      4.055084228515625,
+      3.0153846740722656,
+      2.681304454803467,
+      2.6153316497802734
+     ]
+    },
+    {
+     "id": "c-026",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#3"
+     ],
+     "scores": [
+      4.046897888183594,
+      2.8056235313415527,
+      1.03291654586792,
+      0.20481696724891663,
+      -0.2994335889816284
+     ]
+    },
+    {
+     "id": "c-027",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#0",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#3",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#1",
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#1",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#4"
+     ],
+     "scores": [
+      5.586519241333008,
+      5.155420780181885,
+      5.021597862243652,
+      4.717459678649902,
+      4.62408971786499
+     ]
+    },
+    {
+     "id": "c-028",
+     "hit": false,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#2",
+      "B:ready/landing-zone/design-area/multi-tenant/overview.md#2",
+      "B:ready/landing-zone/isv-landing-zone.md#11",
+      "A:ready/landing-zone/isv-landing-zone.md#8",
+      "B:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#4"
+     ],
+     "scores": [
+      6.1959099769592285,
+      6.1959099769592285,
+      5.724456787109375,
+      5.634605407714844,
+      5.532238006591797
+     ]
+    },
+    {
+     "id": "c-029",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/implementation-options.md#2",
+      "B:ready/landing-zone/implementation-options.md#4",
+      "B:ready/landing-zone/implementation-options.md#1",
+      "B:ready/landing-zone/implementation-options.md#3",
+      "B:ready/landing-zone/implementation-options.md#5"
+     ],
+     "scores": [
+      7.058621406555176,
+      5.11326789855957,
+      3.847003698348999,
+      3.6066572666168213,
+      3.4970197677612305
+     ]
+    },
+    {
+     "id": "c-030",
+     "hit": true,
+     "superseded": true,
+     "sources": [
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#0",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#0",
+      "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#5"
+     ],
+     "scores": [
+      6.8001227378845215,
+      6.511691093444824,
+      6.39448356628418,
+      6.39448356628418,
+      6.312687397003174
+     ]
+    }
+   ],
+   "fingerprint": "f357bbb759bf"
+  },
+  "w2_current_only": {
+   "override": {
+    "docs": {
+     "snapshots": [
+      "B"
+     ],
+     "current": "B"
+    }
+   },
+   "rows": [
+    {
+     "id": "c-001",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#3",
+      "B:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#4",
+      "B:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#3",
+      "B:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#14",
+      "B:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#5"
+     ],
+     "scores": [
+      7.259944915771484,
+      4.25291633605957,
+      2.9631011486053467,
+      0.7537291049957275,
+      0.7247098088264465
+     ]
+    },
+    {
+     "id": "c-002",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/tailoring-alz.md#5",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#8",
+      "B:ready/landing-zone/index.md#6",
+      "B:ready/landing-zone/landing-zone-multinational.md#7",
+      "B:ready/landing-zone/design-area/multi-tenant/overview.md#0"
+     ],
+     "scores": [
+      4.964475154876709,
+      1.5445126295089722,
+      0.16481883823871613,
+      0.13853402435779572,
+      0.11665812134742737
+     ]
+    },
+    {
+     "id": "c-003",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#13",
+      "B:ready/landing-zone/design-area/resource-org-management-groups.md#2",
+      "B:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#2",
+      "B:ready/enterprise-scale/testing-approach.md#4"
+     ],
+     "scores": [
+      5.395496845245361,
+      4.609891891479492,
+      3.4430081844329834,
+      3.206768035888672,
+      3.1847808361053467
+     ]
+    },
+    {
+     "id": "c-004",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/resource-abbreviations.md#1",
+      "B:ready/azure-best-practices/resource-abbreviations.md#8",
+      "B:ready/azure-best-practices/resource-abbreviations.md#6",
+      "B:ready/azure-best-practices/resource-abbreviations.md#2",
+      "B:ready/azure-best-practices/resource-abbreviations.md#10"
+     ],
+     "scores": [
+      6.316797733306885,
+      -2.830601215362549,
+      -4.007529258728027,
+      -4.222972869873047,
+      -4.7073516845703125
+     ]
+    },
+    {
+     "id": "c-005",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/control-mapping/security-control-mapping.md#8",
+      "B:ready/control-mapping/security-control-mapping.md#9",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#6",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#4",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#0"
+     ],
+     "scores": [
+      6.3586106300354,
+      5.236889839172363,
+      5.219295501708984,
+      4.746665000915527,
+      4.6797709465026855
+     ]
+    },
+    {
+     "id": "c-006",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/enterprise-scale/faq.md#3",
+      "B:ready/enterprise-scale/dine-guidance.md#2",
+      "B:ready/landing-zone/tailoring-alz.md#2",
+      "B:ready/enterprise-scale/dine-guidance.md#0",
+      "B:ready/enterprise-scale/dine-guidance.md#1"
+     ],
+     "scores": [
+      3.970883846282959,
+      3.9454760551452637,
+      2.8409032821655273,
+      2.6899490356445312,
+      2.678431272506714
+     ]
+    },
+    {
+     "id": "c-007",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/define-network-encryption-requirements.md#1",
+      "B:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+      "B:ready/azure-best-practices/connectivity-to-other-providers.md#8",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1"
+     ],
+     "scores": [
+      6.017169952392578,
+      5.313955783843994,
+      1.5307307243347168,
+      -0.36165377497673035,
+      -0.37969881296157837
+     ]
+    },
+    {
+     "id": "c-008",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/multi-tenant/scenarios.md#5",
+      "B:ready/landing-zone/isv-landing-zone.md#10",
+      "B:ready/landing-zone/landing-zone-multinational.md#5",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#9",
+      "B:ready/landing-zone/design-area/azure-ad-define.md#0"
+     ],
+     "scores": [
+      3.7517571449279785,
+      3.742048740386963,
+      2.2550244331359863,
+      1.9240559339523315,
+      1.6720443964004517
+     ]
+    },
+    {
+     "id": "c-009",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/enterprise-scale/faq.md#12",
+      "B:ready/enterprise-scale/faq.md#13",
+      "B:ready/enterprise-scale/faq.md#11",
+      "B:ready/enterprise-scale/faq.md#14",
+      "B:ready/azure-setup-guide/initial-subscriptions.md#5"
+     ],
+     "scores": [
+      5.799327850341797,
+      1.0953608751296997,
+      -1.2092455625534058,
+      -1.3120129108428955,
+      -2.8092246055603027
+     ]
+    },
+    {
+     "id": "c-010",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/identity-access-application-access.md#7",
+      "B:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#10",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#19",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#1",
+      "B:ready/landing-zone/design-area/subscription-vending.md#8"
+     ],
+     "scores": [
+      6.864280700683594,
+      4.766401290893555,
+      3.8329296112060547,
+      3.6494967937469482,
+      3.3249940872192383
+     ]
+    },
+    {
+     "id": "c-011",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#2",
+      "B:ready/azure-best-practices/traditional-azure-networking-topology.md#4",
+      "B:ready/azure-best-practices/traditional-azure-networking-topology.md#1",
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#0",
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#6"
+     ],
+     "scores": [
+      5.841785907745361,
+      4.560107707977295,
+      2.8656914234161377,
+      2.7694177627563477,
+      2.1147892475128174
+     ]
+    },
+    {
+     "id": "c-012",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/considerations/security-considerations-overview.md#8",
+      "B:ready/landing-zone/design-area/identity-access-application-access.md#5",
+      "B:ready/landing-zone/design-area/identity-access-application-access.md#6",
+      "B:ready/landing-zone/design-area/identity-access-application-access.md#1",
+      "B:ready/considerations/development-strategy-development-lifecycle.md#5"
+     ],
+     "scores": [
+      2.9505224227905273,
+      1.5368136167526245,
+      1.3480703830718994,
+      1.1474285125732422,
+      0.8603487014770508
+     ]
+    },
+    {
+     "id": "c-013",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/partner-landing-zone.md#4",
+      "B:ready/landing-zone/partner-landing-zone.md#3",
+      "B:ready/landing-zone/partner-landing-zone.md#5",
+      "B:ready/landing-zone/partner-landing-zone.md#1",
+      "B:ready/landing-zone/partner-landing-zone.md#0"
+     ],
+     "scores": [
+      6.152779579162598,
+      5.274844646453857,
+      5.190010070800781,
+      3.4488961696624756,
+      3.2214553356170654
+     ]
+    },
+    {
+     "id": "c-014",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "B:ready/landing-zone/ready-azure-landing-zone.md#13",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#2",
+      "B:ready/azure-best-practices/plan-for-traffic-inspection.md#3"
+     ],
+     "scores": [
+      3.4142372608184814,
+      1.9036052227020264,
+      1.2717680931091309,
+      0.40273305773735046,
+      0.13996849954128265
+     ]
+    },
+    {
+     "id": "c-015",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/enterprise-scale/testing-approach.md#6",
+      "B:ready/enterprise-scale/testing-approach.md#4",
+      "B:ready/enterprise-scale/testing-approach.md#2",
+      "B:ready/enterprise-scale/testing-approach.md#9",
+      "B:ready/enterprise-scale/testing-approach.md#0"
+     ],
+     "scores": [
+      4.309216499328613,
+      3.4931440353393555,
+      3.390460968017578,
+      2.9448132514953613,
+      2.2994112968444824
+     ]
+    },
+    {
+     "id": "c-016",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "B:ready/considerations/regions.md#8",
+      "B:ready/considerations/regions.md#10",
+      "B:ready/enterprise-scale/faq.md#9",
+      "B:ready/considerations/regions.md#0",
+      "B:ready/considerations/regions.md#1"
+     ],
+     "scores": [
+      2.045116662979126,
+      1.9314374923706055,
+      1.5294381380081177,
+      1.4564015865325928,
+      1.3040252923965454
+     ]
+    },
+    {
+     "id": "c-017",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#6",
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#4",
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#3",
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#7",
+      "B:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#0"
+     ],
+     "scores": [
+      6.664338111877441,
+      6.398318290710449,
+      5.961798667907715,
+      5.722811222076416,
+      4.99027156829834
+     ]
+    },
+    {
+     "id": "c-018",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#4",
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#3",
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#2",
+      "B:ready/landing-zone/design-area/multi-tenant/automation.md#1",
+      "B:ready/landing-zone/design-area/multi-tenant/canary.md#1"
+     ],
+     "scores": [
+      6.891066551208496,
+      5.697516441345215,
+      5.647448539733887,
+      4.395882606506348,
+      4.346474647521973
+     ]
+    },
+    {
+     "id": "c-019",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/enterprise-scale/faq.md#15",
+      "B:ready/landing-zone/ready-azure-landing-zone.md#15",
+      "B:ready/landing-zone/ready-azure-landing-zone.md#16",
+      "B:ready/considerations/regions.md#4",
+      "B:ready/landing-zone/tailoring-alz.md#5"
+     ],
+     "scores": [
+      8.00377082824707,
+      7.183799743652344,
+      3.424945831298828,
+      3.419332981109619,
+      2.444209575653076
+     ]
+    },
+    {
+     "id": "c-020",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/management-application-environments.md#4",
+      "B:ready/landing-zone/index.md#13",
+      "B:ready/landing-zone/design-area/management-application-environments.md#11",
+      "B:ready/landing-zone/design-area/subscription-vending-product-lines.md#10",
+      "B:ready/landing-zone/align-scenario-regional-org.md#1"
+     ],
+     "scores": [
+      3.16739559173584,
+      2.3583574295043945,
+      2.335679531097412,
+      1.3781481981277466,
+      1.356125831604004
+     ]
+    },
+    {
+     "id": "c-021",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/control-mapping/security-control-mapping.md#8",
+      "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "B:ready/considerations/infrastructure-as-code-updates.md#6",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#0",
+      "B:ready/enterprise-scale/dine-guidance.md#1"
+     ],
+     "scores": [
+      4.705509185791016,
+      3.6989619731903076,
+      3.398897647857666,
+      2.9553842544555664,
+      2.475414276123047
+     ]
+    },
+    {
+     "id": "c-022",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/virtual-wan-network-topology.md#4",
+      "B:ready/azure-best-practices/connectivity-to-azure.md#1",
+      "B:ready/azure-best-practices/connectivity-to-azure.md#0",
+      "B:ready/azure-best-practices/connectivity-to-other-providers.md#8",
+      "B:ready/azure-best-practices/traditional-azure-networking-topology.md#2"
+     ],
+     "scores": [
+      2.437117576599121,
+      2.100512981414795,
+      -0.1405850350856781,
+      -1.8915143013000488,
+      -2.057624340057373
+     ]
+    },
+    {
+     "id": "c-023",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/identity-access.md#1",
+      "B:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#2",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#2",
+      "B:ready/landing-zone/design-area/identity-access-landing-zones.md#1",
+      "B:ready/considerations/security-considerations-tools.md#5"
+     ],
+     "scores": [
+      2.9412319660186768,
+      2.908641815185547,
+      2.6523072719573975,
+      2.637220621109009,
+      2.03248929977417
+     ]
+    },
+    {
+     "id": "c-024",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "B:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#2",
+      "B:ready/azure-best-practices/plan-for-traffic-inspection.md#2",
+      "B:ready/azure-best-practices/plan-for-traffic-inspection.md#3"
+     ],
+     "scores": [
+      3.664344310760498,
+      -1.8432642221450806,
+      -2.1516804695129395,
+      -2.6613211631774902,
+      -2.949646472930908
+     ]
+    },
+    {
+     "id": "c-025",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/isv-landing-zone.md#15",
+      "B:ready/landing-zone/design-area/subscription-vending.md#6",
+      "B:ready/landing-zone/index.md#5",
+      "B:ready/landing-zone/index.md#12",
+      "B:ready/landing-zone/index.md#13"
+     ],
+     "scores": [
+      4.055084228515625,
+      2.9814634323120117,
+      2.681304454803467,
+      2.6153316497802734,
+      2.2890567779541016
+     ]
+    },
+    {
+     "id": "c-026",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#2",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#4",
+      "B:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#3"
+     ],
+     "scores": [
+      2.8056235313415527,
+      0.20481696724891663,
+      -1.1761555671691895,
+      -1.411205768585205,
+      -2.724254608154297
+     ]
+    },
+    {
+     "id": "c-027",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#3",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#1",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#4",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#8",
+      "B:ready/azure-best-practices/connectivity-to-other-providers-oci.md#7"
+     ],
+     "scores": [
+      5.155420780181885,
+      5.021597862243652,
+      4.62408971786499,
+      4.0354905128479,
+      3.7512950897216797
+     ]
+    },
+    {
+     "id": "c-028",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/multi-tenant/overview.md#2",
+      "B:ready/landing-zone/isv-landing-zone.md#11",
+      "B:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#4",
+      "B:ready/landing-zone/isv-landing-zone.md#10",
+      "B:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#0"
+     ],
+     "scores": [
+      6.1959099769592285,
+      5.724456787109375,
+      5.532238006591797,
+      5.153422832489014,
+      5.146535873413086
+     ]
+    },
+    {
+     "id": "c-029",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/implementation-options.md#2",
+      "B:ready/landing-zone/implementation-options.md#4",
+      "B:ready/landing-zone/implementation-options.md#1",
+      "B:ready/landing-zone/implementation-options.md#3",
+      "B:ready/landing-zone/implementation-options.md#5"
+     ],
+     "scores": [
+      7.058621406555176,
+      5.11326789855957,
+      3.847003698348999,
+      3.6066572666168213,
+      3.4970197677612305
+     ]
+    },
+    {
+     "id": "c-030",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#0",
+      "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#5",
+      "B:ready/landing-zone/design-area/update-custom-policies.md#6",
+      "B:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#2"
+     ],
+     "scores": [
+      6.511691093444824,
+      6.39448356628418,
+      6.312687397003174,
+      5.013994216918945,
+      4.05059814453125
+     ]
+    }
+   ],
+   "fingerprint": "3074c3d484f3"
+  },
+  "w3_candidate": {
+   "override": {
+    "chunking": {
+     "max_words": 200
+    },
+    "reranker": {
+     "enabled": false
+    }
+   },
+   "rows": [
+    {
+     "id": "n-001",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/platform-automation-devops.md#0",
+      "A:ready/landing-zone/design-area/platform-automation-devops.md#2",
+      "A:ready/landing-zone/design-area/platform-automation-devops.md#3",
+      "A:ready/considerations/devops-teams-topologies.md#7",
+      "A:ready/considerations/devops-teams-topologies.md#6"
+     ]
+    },
+    {
+     "id": "n-002",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#6",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#20",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#22",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#21",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#23"
+     ]
+    },
+    {
+     "id": "n-003",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#4",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#3",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#16",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#0",
+      "A:ready/landing-zone/design-area/subscription-vending.md#1"
+     ]
+    },
+    {
+     "id": "n-004",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#1",
+      "A:ready/landing-zone/design-areas.md#1",
+      "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#2",
+      "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#1",
+      "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#2"
+     ]
+    },
+    {
+     "id": "n-005",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#2",
+      "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#1",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#8",
+      "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#3",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#10"
+     ]
+    },
+    {
+     "id": "n-006",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/index.md#0",
+      "A:ready/enterprise-scale/index.md#1",
+      "A:ready/enterprise-scale/index.md#3",
+      "A:ready/enterprise-scale/implementation.md#2",
+      "A:ready/enterprise-scale/implementation.md#0"
+     ]
+    },
+    {
+     "id": "n-007",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-setup-guide/regions.md#14",
+      "A:ready/azure-setup-guide/regions.md#15",
+      "A:ready/azure-setup-guide/regions.md#11",
+      "A:ready/landing-zone/design-area/resource-org.md#1",
+      "A:ready/azure-setup-guide/regions.md#6"
+     ]
+    },
+    {
+     "id": "n-008",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#1",
+      "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#0",
+      "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#3",
+      "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#4",
+      "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#2"
+     ]
+    },
+    {
+     "id": "n-009",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/development-strategy-development-lifecycle.md#5",
+      "A:ready/considerations/development-strategy-development-lifecycle.md#4",
+      "A:ready/considerations/automation.md#1",
+      "A:ready/considerations/devops-principles-and-practices.md#3",
+      "A:ready/considerations/development-strategy-development-lifecycle.md#3"
+     ]
+    },
+    {
+     "id": "n-010",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-application-environments.md#13",
+      "A:ready/landing-zone/design-area/management-application-environments.md#3",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#4",
+      "A:ready/landing-zone/design-area/subscription-vending.md#7",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#5"
+     ]
+    },
+    {
+     "id": "n-011",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-operational-compliance.md#1",
+      "A:ready/landing-zone/design-area/security.md#9",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#9",
+      "A:ready/landing-zone/design-area/management-platform.md#6"
+     ]
+    },
+    {
+     "id": "n-012",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/sandbox-environments.md#3",
+      "A:ready/considerations/sandbox-environments.md#8",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#21",
+      "A:ready/enterprise-scale/dine-guidance.md#14",
+      "A:ready/considerations/sandbox-environments.md#0"
+     ]
+    },
+    {
+     "id": "n-013",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/security-zero-trust.md#11",
+      "A:ready/landing-zone/design-area/security-zero-trust.md#7",
+      "A:ready/landing-zone/design-area/security-zero-trust.md#10",
+      "A:ready/landing-zone/design-area/security-zero-trust.md#6",
+      "A:ready/landing-zone/design-area/security-zero-trust.md#0"
+     ]
+    },
+    {
+     "id": "n-014",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-platform.md#2",
+      "A:ready/considerations/security-considerations-overview.md#8",
+      "A:ready/considerations/sandbox-environments.md#4",
+      "A:ready/landing-zone/design-area/management-platform.md#4",
+      "A:ready/landing-zone/design-area/security.md#9"
+     ]
+    },
+    {
+     "id": "n-015",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#4",
+      "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#2",
+      "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#1",
+      "A:ready/considerations/fundamental-concepts.md#4",
+      "A:ready/enterprise-scale/faq.md#12"
+     ]
+    },
+    {
+     "id": "n-016",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/security.md#1",
+      "A:ready/landing-zone/design-area/management.md#1",
+      "A:ready/landing-zone/design-area/resource-org.md#0",
+      "A:ready/landing-zone/design-area/management.md#2",
+      "A:ready/landing-zone/design-area/identity-access.md#4"
+     ]
+    },
+    {
+     "id": "n-017",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/transition.md#7",
+      "A:ready/enterprise-scale/transition.md#2",
+      "A:ready/enterprise-scale/transition.md#9",
+      "A:ready/azure-best-practices/resource-tagging.md#5",
+      "A:ready/enterprise-scale/transition.md#5"
+     ]
+    },
+    {
+     "id": "n-018",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#9",
+      "A:ready/landing-zone/design-area/governance.md#7",
+      "A:ready/azure-setup-guide/manage-costs.md#1",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#23",
+      "A:ready/control-mapping/security-control-mapping.md#15"
+     ]
+    },
+    {
+     "id": "n-019",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/track-costs.md#6",
+      "A:ready/azure-best-practices/track-costs.md#5",
+      "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#1",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#5",
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#3"
+     ]
+    },
+    {
+     "id": "n-020",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/align-scenario-single-subscription.md#3",
+      "A:ready/enterprise-scale/faq.md#13",
+      "A:ready/landing-zone/align-scenario-multiple-management-groups.md#3",
+      "A:ready/landing-zone/align-scenario-regional-org.md#5",
+      "A:ready/enterprise-scale/faq.md#15"
+     ]
+    },
+    {
+     "id": "n-021",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#0",
+      "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#1",
+      "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#2",
+      "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+      "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#5"
+     ]
+    },
+    {
+     "id": "n-022",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/landing-zone-multinational.md#11",
+      "A:ready/landing-zone/landing-zone-multinational.md#6",
+      "A:ready/landing-zone/landing-zone-multinational.md#0",
+      "A:ready/landing-zone/landing-zone-multinational.md#1",
+      "A:ready/landing-zone/landing-zone-multinational.md#2"
+     ]
+    },
+    {
+     "id": "n-023",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/align-approach-duplicate-brownfield-audit-only.md#1",
+      "A:ready/landing-zone/align-scenario-regional-org.md#4",
+      "A:ready/landing-zone/implementation-options.md#1",
+      "A:ready/landing-zone/align-scenario-multiple-management-groups.md#2",
+      "A:ready/landing-zone/isv-landing-zone.md#8"
+     ]
+    },
+    {
+     "id": "n-024",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-app-delivery.md#1",
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#7",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#7",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#4"
+     ]
+    },
+    {
+     "id": "n-025",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/landing-zone-security.md#2",
+      "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#1",
+      "A:ready/considerations/landing-zone-security.md#9",
+      "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#2",
+      "A:ready/landing-zone/design-area/security.md#10"
+     ]
+    },
+    {
+     "id": "n-026",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md#4",
+      "A:ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md#2",
+      "A:ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md#0",
+      "A:ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md#3",
+      "A:ready/azure-setup-guide/regions.md#21"
+     ]
+    },
+    {
+     "id": "n-027",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/environments.md#4",
+      "A:ready/considerations/environments.md#1",
+      "A:ready/landing-zone/align-scenario-regional-org.md#2",
+      "A:ready/considerations/environments.md#3",
+      "A:ready/landing-zone/align-scenario-regional-org.md#0"
+     ]
+    },
+    {
+     "id": "n-028",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/track-costs.md#5",
+      "A:ready/azure-best-practices/track-costs.md#11",
+      "A:ready/azure-best-practices/track-costs.md#6",
+      "A:ready/considerations/roles.md#1",
+      "A:ready/azure-best-practices/track-costs.md#7"
+     ]
+    },
+    {
+     "id": "n-029",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#2",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#6",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#18",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#17",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#1"
+     ]
+    },
+    {
+     "id": "n-030",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/resource-org-subscriptions.md#0",
+      "A:ready/landing-zone/design-area/resource-org-subscriptions.md#12",
+      "A:ready/landing-zone/design-principles.md#2",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#4",
+      "A:ready/enterprise-scale/index.md#2"
+     ]
+    },
+    {
+     "id": "n-031",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#3",
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#5",
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#4",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#27",
+      "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#10"
+     ]
+    },
+    {
+     "id": "n-032",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/partner-landing-zone.md#4",
+      "A:ready/landing-zone/partner-landing-zone.md#3",
+      "A:ready/landing-zone/sovereign-landing-zone.md#8",
+      "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#2",
+      "A:ready/landing-zone/isv-landing-zone.md#8"
+     ]
+    },
+    {
+     "id": "n-033",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/landing-zone-journey.md#0",
+      "A:ready/landing-zone/landing-zone-journey.md#2",
+      "A:ready/landing-zone/landing-zone-journey.md#1",
+      "A:ready/enterprise-scale/index.md#0",
+      "A:ready/landing-zone/design-principles.md#12"
+     ]
+    },
+    {
+     "id": "n-034",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/automation.md#1",
+      "A:ready/considerations/development-strategy-development-lifecycle.md#3",
+      "A:ready/considerations/automation.md#2",
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#23",
+      "A:ready/considerations/environments.md#3"
+     ]
+    },
+    {
+     "id": "n-035",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#9",
+      "A:ready/landing-zone/isv-landing-zone.md#14",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#10",
+      "A:ready/landing-zone/isv-landing-zone.md#13",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#2"
+     ]
+    },
+    {
+     "id": "n-036",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/initial-subscriptions.md#2",
+      "A:ready/azure-best-practices/initial-subscriptions.md#3",
+      "A:ready/azure-best-practices/initial-subscriptions.md#1",
+      "A:ready/enterprise-scale/testing-approach.md#5",
+      "A:ready/landing-zone/align-scenario-regional-org.md#2"
+     ]
+    },
+    {
+     "id": "n-037",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#5",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#9",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#10",
+      "A:ready/azure-best-practices/define-an-azure-network-topology.md#2",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#8"
+     ]
+    },
+    {
+     "id": "n-038",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/subscription-vending.md#4",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#4",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#2",
+      "A:ready/landing-zone/design-area/subscription-vending.md#2",
+      "A:ready/landing-zone/design-area/subscription-vending.md#1"
+     ]
+    },
+    {
+     "id": "n-039",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-monitor.md#3",
+      "A:ready/landing-zone/design-area/management-monitor.md#2",
+      "A:ready/landing-zone/design-area/management-monitor.md#1",
+      "A:ready/landing-zone/design-area/management-platform.md#3",
+      "A:ready/landing-zone/design-area/management-monitor.md#7"
+     ]
+    },
+    {
+     "id": "n-040",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/security-considerations-tools.md#1",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#6",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#0",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#9",
+      "A:ready/considerations/security-considerations-tools.md#2"
+     ]
+    },
+    {
+     "id": "n-041",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/resource-org-subscriptions.md#0",
+      "A:ready/considerations/fundamental-concepts.md#2",
+      "A:ready/azure-setup-guide/manage-costs.md#3",
+      "A:ready/azure-setup-guide/index.md#1",
+      "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#2"
+     ]
+    },
+    {
+     "id": "n-042",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-setup-guide/govern-org-compliance.md#3",
+      "A:ready/azure-setup-guide/monitoring-reporting.md#6",
+      "A:ready/azure-setup-guide/govern-org-compliance.md#4",
+      "A:ready/control-mapping/security-control-mapping.md#14",
+      "A:ready/enterprise-scale/dine-guidance.md#2"
+     ]
+    },
+    {
+     "id": "n-043",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#2",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#5",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#1",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#8",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#5"
+     ]
+    },
+    {
+     "id": "n-044",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/tailoring-alz.md#0",
+      "A:ready/landing-zone/isv-landing-zone.md#11",
+      "A:ready/landing-zone/index.md#0",
+      "A:ready/landing-zone/index.md#5",
+      "A:ready/landing-zone/implementation-options.md#4"
+     ]
+    },
+    {
+     "id": "n-045",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/security-considerations-tools.md#2",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#8",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#15",
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#6",
+      "A:ready/landing-zone/design-area/management-platform.md#5"
+     ]
+    },
+    {
+     "id": "n-046",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/define-network-encryption-requirements.md#1",
+      "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#3",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#3",
+      "A:ready/landing-zone/design-area/service-enablement-framework.md#1"
+     ]
+    },
+    {
+     "id": "n-047",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#1",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#11",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#9",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#6"
+     ]
+    },
+    {
+     "id": "n-048",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#2",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#5",
+      "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#0",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#17"
+     ]
+    },
+    {
+     "id": "n-049",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/faq.md#16",
+      "A:ready/landing-zone/sovereign-landing-zone.md#2",
+      "A:ready/landing-zone/sovereign-landing-zone.md#4",
+      "A:ready/landing-zone/sovereign-landing-zone.md#9",
+      "A:ready/landing-zone/sovereign-landing-zone.md#6"
+     ]
+    },
+    {
+     "id": "n-050",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#2",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#7",
+      "A:ready/landing-zone/partner-landing-zone.md#0"
+     ]
+    },
+    {
+     "id": "n-051",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/policy-management/enterprise-policy-as-code.md#1",
+      "A:ready/enterprise-scale/faq.md#3",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#23",
+      "A:ready/azure-setup-guide/govern-org-compliance.md#1",
+      "A:ready/azure-best-practices/resource-naming.md#8"
+     ]
+    },
+    {
+     "id": "n-052",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/brownfield-considerations.md#3",
+      "A:ready/landing-zone/design-area/security.md#3",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#8",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#11",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#5"
+     ]
+    },
+    {
+     "id": "n-053",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/naming-and-tagging.md#1",
+      "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#5",
+      "A:ready/azure-best-practices/resource-naming.md#0",
+      "A:ready/azure-best-practices/resource-naming.md#6",
+      "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#6"
+     ]
+    },
+    {
+     "id": "n-054",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/perimeter-networks.md#0",
+      "A:ready/landing-zone/design-area/security.md#10",
+      "A:ready/azure-best-practices/perimeter-networks.md#6",
+      "A:ready/considerations/landing-zone-security.md#5",
+      "A:ready/considerations/landing-zone-security.md#7"
+     ]
+    },
+    {
+     "id": "n-055",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/scale-subscriptions.md#5",
+      "A:ready/landing-zone/design-area/subscription-vending.md#10",
+      "A:ready/landing-zone/design-area/subscription-vending.md#14",
+      "A:ready/landing-zone/design-area/subscription-vending.md#8",
+      "A:ready/enterprise-scale/faq.md#12"
+     ]
+    },
+    {
+     "id": "n-056",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/index.md#1",
+      "A:ready/landing-zone/sovereign-landing-zone.md#3",
+      "A:ready/landing-zone/design-areas.md#3",
+      "A:ready/landing-zone/design-areas.md#4",
+      "A:ready/landing-zone/design-areas.md#0"
+     ]
+    },
+    {
+     "id": "n-057",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#2",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#11",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#0",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#3"
+     ]
+    },
+    {
+     "id": "n-058",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/governance.md#13",
+      "A:ready/enterprise-scale/faq.md#14",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#12",
+      "A:ready/azure-setup-guide/govern-org-compliance.md#2",
+      "A:ready/control-mapping/security-control-mapping.md#12"
+     ]
+    },
+    {
+     "id": "n-059",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/index.md#1",
+      "A:ready/landing-zone/landing-zone-journey.md#2",
+      "A:ready/landing-zone/landing-zone-journey.md#3",
+      "A:ready/suggested-skills.md#2",
+      "A:ready/landing-zone/implementation-options.md#6"
+     ]
+    },
+    {
+     "id": "n-060",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-setup-guide/organize-resources.md#1",
+      "A:ready/azure-setup-guide/organize-resources.md#2",
+      "A:ready/azure-setup-guide/organize-resources.md#9",
+      "A:ready/azure-best-practices/resource-naming.md#5",
+      "A:ready/landing-zone/design-area/resource-org.md#1"
+     ]
+    },
+    {
+     "id": "n-061",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#7",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#3",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#4",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#2",
+      "A:ready/landing-zone/align-scenario-regional-org.md#2"
+     ]
+    },
+    {
+     "id": "n-062",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#4",
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#5",
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#5",
+      "A:ready/landing-zone/design-area/azure-ad-define.md#0",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#3"
+     ]
+    },
+    {
+     "id": "n-063",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/canary.md#0",
+      "A:ready/landing-zone/design-area/multi-tenant/canary.md#1",
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#8",
+      "A:ready/enterprise-scale/testing-approach.md#9",
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#5"
+     ]
+    },
+    {
+     "id": "n-064",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#2",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#3",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#5",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#1",
+      "A:ready/considerations/automation.md#1"
+     ]
+    },
+    {
+     "id": "n-065",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#1",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#3",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#2",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#3",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#3"
+     ]
+    },
+    {
+     "id": "n-066",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#20",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#1",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#6",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#19",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2"
+     ]
+    },
+    {
+     "id": "n-067",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-traffic-inspection.md#1",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#3",
+      "A:ready/azure-best-practices/plan-for-ip-addressing.md#0",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#2",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#0"
+     ]
+    },
+    {
+     "id": "n-068",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/roles.md#0",
+      "A:ready/azure-setup-guide/manage-access.md#0",
+      "A:ready/considerations/roles.md#2",
+      "A:ready/considerations/roles.md#1",
+      "A:ready/considerations/security-considerations-tools.md#3"
+     ]
+    },
+    {
+     "id": "n-069",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/roles.md#7",
+      "A:ready/considerations/roles.md#6",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#19",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#21",
+      "A:ready/considerations/security-considerations-tools.md#5"
+     ]
+    },
+    {
+     "id": "n-070",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/track-costs.md#5",
+      "A:ready/azure-best-practices/track-costs.md#6",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#14",
+      "A:ready/landing-zone/isv-landing-zone.md#10",
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#1"
+     ]
+    },
+    {
+     "id": "n-071",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/devops-principles-and-practices.md#0",
+      "A:ready/considerations/devops-principles-and-practices.md#5",
+      "A:ready/considerations/devops-principles-and-practices.md#6",
+      "A:ready/considerations/devops-toolchain.md#6",
+      "A:ready/landing-zone/design-areas.md#2"
+     ]
+    },
+    {
+     "id": "n-072",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#17",
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#16",
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#13",
+      "A:ready/considerations/infrastructure-as-code.md#7",
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#15"
+     ]
+    },
+    {
+     "id": "n-073",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/lighthouse.md#3",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#10",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#8",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#12",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#7"
+     ]
+    },
+    {
+     "id": "n-074",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#9",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#5",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#5",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#1",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#8"
+     ]
+    },
+    {
+     "id": "n-075",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/infrastructure-as-code.md#5",
+      "A:ready/considerations/infrastructure-as-code.md#6",
+      "A:ready/index.md#1",
+      "A:ready/considerations/infrastructure-as-code.md#2",
+      "A:ready/landing-zone/design-area/governance.md#2"
+     ]
+    },
+    {
+     "id": "n-076",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/tailoring-alz.md#6",
+      "A:ready/landing-zone/tailoring-alz.md#9",
+      "A:ready/landing-zone/tailoring-alz.md#8",
+      "A:ready/landing-zone/design-area/resource-org-subscriptions.md#1",
+      "A:ready/landing-zone/isv-landing-zone.md#20"
+     ]
+    },
+    {
+     "id": "n-077",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#1",
+      "A:ready/azure-best-practices/perimeter-networks.md#11",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#5",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#1"
+     ]
+    },
+    {
+     "id": "n-078",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#1",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#3",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#5",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#0",
+      "A:ready/landing-zone/brownfield-considerations.md#5"
+     ]
+    },
+    {
+     "id": "n-079",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-workloads.md#2",
+      "A:ready/landing-zone/design-area/management-workloads.md#0",
+      "A:ready/landing-zone/design-area/management-platform.md#4",
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#19",
+      "A:ready/landing-zone/design-area/management-platform.md#2"
+     ]
+    },
+    {
+     "id": "n-080",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-setup-guide/index.md#0",
+      "A:ready/azure-setup-guide/index.md#1",
+      "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#5",
+      "A:ready/considerations/development-strategy-development-lifecycle.md#8",
+      "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#9"
+     ]
+    },
+    {
+     "id": "n-081",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/azure-ad-define.md#1",
+      "A:ready/landing-zone/isv-landing-zone.md#13",
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#1",
+      "A:ready/landing-zone/landing-zone-multinational.md#8",
+      "A:ready/enterprise-scale/faq.md#15"
+     ]
+    },
+    {
+     "id": "n-082",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access.md#5",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#1",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#0",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#0",
+      "A:ready/landing-zone/design-area/identity-access.md#3"
+     ]
+    },
+    {
+     "id": "n-083",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/policy-management/enterprise-policy-as-code.md#1",
+      "A:ready/policy-management/enterprise-policy-as-code.md#3",
+      "A:ready/enterprise-scale/dine-guidance.md#19",
+      "A:ready/policy-management/enterprise-policy-as-code.md#2",
+      "A:ready/policy-management/enterprise-policy-as-code.md#5"
+     ]
+    },
+    {
+     "id": "n-084",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/development-strategy-test-driven-development.md#0",
+      "A:ready/considerations/development-strategy-test-driven-development.md#2",
+      "A:ready/considerations/development-strategy-test-driven-development.md#6",
+      "A:ready/considerations/development-strategy-test-driven-development.md#7",
+      "A:ready/suggested-skills.md#0"
+     ]
+    },
+    {
+     "id": "n-085",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#9",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#23",
+      "A:ready/azure-setup-guide/organize-resources.md#5",
+      "A:ready/enterprise-scale/dine-guidance.md#17",
+      "A:ready/landing-zone/design-area/governance.md#13"
+     ]
+    },
+    {
+     "id": "n-086",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#9",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#10",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#5",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#13",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#6"
+     ]
+    },
+    {
+     "id": "n-087",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/tailoring-alz.md#5",
+      "A:ready/considerations/security-considerations-tools.md#3",
+      "A:ready/landing-zone/tailoring-alz.md#9",
+      "A:ready/landing-zone/isv-landing-zone.md#5",
+      "A:ready/landing-zone/design-area/security.md#12"
+     ]
+    },
+    {
+     "id": "n-088",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/encryption-and-keys.md#1",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#8",
+      "A:ready/landing-zone/design-area/encryption-and-keys.md#3",
+      "A:ready/considerations/security-considerations-overview.md#6",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#2"
+     ]
+    },
+    {
+     "id": "n-089",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-operational-compliance.md#1",
+      "A:ready/considerations/environments.md#3",
+      "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#1",
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#2",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#1"
+     ]
+    },
+    {
+     "id": "n-090",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#0",
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#2",
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#1",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#2",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#3"
+     ]
+    },
+    {
+     "id": "n-091",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/devops-toolchain.md#8",
+      "A:ready/considerations/devops-toolchain.md#7",
+      "A:ready/considerations/devops-principles-and-practices.md#10",
+      "A:ready/considerations/devops-toolchain.md#3",
+      "A:ready/considerations/security-considerations-overview.md#4"
+     ]
+    },
+    {
+     "id": "n-092",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/devops-teams-topologies.md#7",
+      "A:ready/considerations/devops-teams-topologies.md#5",
+      "A:ready/considerations/devops-teams-topologies.md#6",
+      "A:ready/considerations/devops-teams-topologies.md#2",
+      "A:ready/considerations/infrastructure-as-code.md#2"
+     ]
+    },
+    {
+     "id": "n-093",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#2",
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#1",
+      "A:ready/landing-zone/isv-landing-zone.md#14",
+      "A:ready/landing-zone/isv-landing-zone.md#13",
+      "A:ready/landing-zone/landing-zone-multinational.md#7"
+     ]
+    },
+    {
+     "id": "n-094",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#21",
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#20",
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#27",
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#28",
+      "A:ready/azure-best-practices/ai-machine-learning-mlops.md#22"
+     ]
+    },
+    {
+     "id": "n-095",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/align-scenario-regional-org.md#1",
+      "A:ready/landing-zone/align-scenario-regional-org.md#2",
+      "A:ready/landing-zone/align-scenario-multiple-management-groups.md#1",
+      "A:ready/landing-zone/align-scenario-regional-org.md#0",
+      "A:ready/landing-zone/align-scenario-regional-org.md#3"
+     ]
+    },
+    {
+     "id": "n-096",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/implementation.md#0",
+      "A:ready/considerations/infrastructure-as-code.md#11",
+      "A:ready/landing-zone/design-areas.md#2",
+      "A:ready/enterprise-scale/faq.md#4",
+      "A:ready/considerations/infrastructure-as-code.md#9"
+     ]
+    },
+    {
+     "id": "n-097",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#16",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#19",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#24",
+      "A:ready/landing-zone/design-area/resource-org-subscriptions.md#12",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#28"
+     ]
+    },
+    {
+     "id": "n-098",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/azure-billing-ad-tenant.md#2",
+      "A:ready/landing-zone/design-area/management-application-environments.md#13",
+      "A:ready/landing-zone/partner-landing-zone.md#3",
+      "A:ready/landing-zone/design-area/management-application-environments.md#12",
+      "A:ready/landing-zone/partner-landing-zone.md#4"
+     ]
+    },
+    {
+     "id": "n-099",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-application-environments.md#6",
+      "A:ready/landing-zone/design-area/network-topology-and-connectivity.md#3",
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#4",
+      "A:ready/enterprise-scale/dine-guidance.md#19",
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#2"
+     ]
+    },
+    {
+     "id": "n-100",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/isv-landing-zone.md#23",
+      "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#2",
+      "A:ready/considerations/sandbox-environments.md#2",
+      "A:ready/enterprise-scale/faq.md#13",
+      "A:ready/considerations/sandbox-environments.md#6"
+     ]
+    },
+    {
+     "id": "n-101",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-setup-guide/govern-org-compliance.md#0",
+      "A:ready/landing-zone/design-area/security-zero-trust.md#7",
+      "A:ready/azure-setup-guide/monitoring-reporting.md#7",
+      "A:ready/landing-zone/design-area/security-zero-trust.md#8",
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#18"
+     ]
+    },
+    {
+     "id": "n-102",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/security-considerations-overview.md#2",
+      "A:ready/considerations/security-considerations-tools.md#4",
+      "A:ready/considerations/security-considerations-tools.md#0",
+      "A:ready/considerations/security-considerations-tools.md#3",
+      "A:ready/considerations/security-considerations-tools.md#6"
+     ]
+    },
+    {
+     "id": "n-103",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/resource-org-subscriptions.md#1",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#2",
+      "A:ready/landing-zone/isv-landing-zone.md#5",
+      "A:ready/azure-best-practices/scale-subscriptions.md#5",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#8"
+     ]
+    },
+    {
+     "id": "n-104",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/landing-zone-multinational.md#1",
+      "A:ready/landing-zone/landing-zone-multinational.md#11",
+      "A:ready/landing-zone/tailoring-alz.md#10",
+      "A:ready/landing-zone/landing-zone-multinational.md#9",
+      "A:ready/landing-zone/landing-zone-multinational.md#12"
+     ]
+    },
+    {
+     "id": "n-105",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#3",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#6",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#0",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#10",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#5"
+     ]
+    },
+    {
+     "id": "n-106",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#11",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#10",
+      "A:ready/azure-best-practices/resource-abbreviations.md#2",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#9",
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#13"
+     ]
+    },
+    {
+     "id": "n-107",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#1",
+      "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#15",
+      "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#2",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#3",
+      "A:ready/azure-best-practices/define-an-azure-network-topology.md#1"
+     ]
+    },
+    {
+     "id": "n-108",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/partner-landing-zone.md#3",
+      "A:ready/considerations/landing-zone-operations.md#12",
+      "A:ready/considerations/landing-zone-operations.md#13",
+      "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#0",
+      "A:ready/considerations/landing-zone-operations.md#11"
+     ]
+    },
+    {
+     "id": "n-109",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/devops-toolchain.md#5",
+      "A:ready/considerations/development-strategy-development-lifecycle.md#10",
+      "A:ready/considerations/automation.md#1",
+      "A:ready/considerations/environments.md#3",
+      "A:ready/considerations/development-strategy-development-lifecycle.md#6"
+     ]
+    },
+    {
+     "id": "n-110",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#1",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#2",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#0",
+      "A:ready/landing-zone/design-area/multi-tenant/scenarios.md#9",
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#7"
+     ]
+    },
+    {
+     "id": "n-111",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/subscription-vending.md#0",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#24",
+      "A:ready/landing-zone/design-area/subscription-vending.md#2",
+      "A:ready/landing-zone/design-area/subscription-vending.md#4",
+      "A:ready/landing-zone/design-area/subscription-vending.md#1"
+     ]
+    },
+    {
+     "id": "n-112",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-monitor.md#1",
+      "A:ready/landing-zone/design-area/management-monitor.md#0",
+      "A:ready/landing-zone/design-area/management-monitor.md#4",
+      "A:ready/landing-zone/design-area/management-monitor.md#3",
+      "A:ready/landing-zone/design-area/management-monitor.md#2"
+     ]
+    },
+    {
+     "id": "n-113",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/security-considerations-tools.md#5",
+      "A:ready/landing-zone/index.md#4",
+      "A:ready/landing-zone/design-area/management-application-environments.md#11",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#21",
+      "A:ready/considerations/devops-teams-topologies.md#5"
+     ]
+    },
+    {
+     "id": "n-114",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#7",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#3",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#8",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#10",
+      "A:ready/azure-best-practices/hub-spoke-network-topology.md#5"
+     ]
+    },
+    {
+     "id": "n-115",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/tailoring-alz.md#6",
+      "A:ready/landing-zone/landing-zone-multinational.md#10",
+      "A:ready/landing-zone/tailoring-alz.md#8",
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#1",
+      "A:ready/landing-zone/align-scenario-regional-org.md#5"
+     ]
+    },
+    {
+     "id": "n-116",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/scale-subscriptions.md#5",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#4",
+      "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#17",
+      "A:ready/enterprise-scale/faq.md#15",
+      "A:ready/landing-zone/design-area/management-application-environments.md#13"
+     ]
+    },
+    {
+     "id": "n-117",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#3",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#4",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#1",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#10"
+     ]
+    },
+    {
+     "id": "n-118",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#7",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#10",
+      "A:ready/landing-zone/design-area/security.md#8",
+      "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+      "A:ready/enterprise-scale/faq.md#15"
+     ]
+    },
+    {
+     "id": "n-119",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#3",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#3",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#1",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#1",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#3"
+     ]
+    },
+    {
+     "id": "n-120",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "A:ready/azure-best-practices/azure-virtual-network-manager.md#6",
+      "A:ready/landing-zone/brownfield-considerations.md#5"
+     ]
+    },
+    {
+     "id": "c-001",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#3",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#4",
+      "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#2",
+      "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+      "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#1"
+     ]
+    },
+    {
+     "id": "c-002",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/tailoring-alz.md#7",
+      "A:ready/landing-zone/sovereign-landing-zone.md#5",
+      "A:ready/landing-zone/sovereign-landing-zone.md#7",
+      "A:ready/landing-zone/sovereign-landing-zone.md#4",
+      "A:ready/landing-zone/sovereign-landing-zone.md#1"
+     ]
+    },
+    {
+     "id": "c-003",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#19",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#21",
+      "A:ready/landing-zone/tailoring-alz.md#1",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#16",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#17"
+     ]
+    },
+    {
+     "id": "c-004",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/resource-abbreviations.md#1",
+      "A:ready/azure-best-practices/resource-abbreviations.md#12",
+      "A:ready/azure-best-practices/resource-naming.md#8",
+      "A:ready/azure-best-practices/resource-abbreviations.md#6",
+      "A:ready/azure-best-practices/resource-abbreviations.md#0"
+     ]
+    },
+    {
+     "id": "c-005",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/control-mapping/security-control-mapping.md#12",
+      "A:ready/control-mapping/security-control-mapping.md#13",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#0",
+      "A:ready/landing-zone/design-area/governance.md#1",
+      "A:ready/landing-zone/design-area/governance.md#5"
+     ]
+    },
+    {
+     "id": "c-006",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/faq.md#3",
+      "A:ready/enterprise-scale/faq.md#4",
+      "A:ready/landing-zone/tailoring-alz.md#2",
+      "A:ready/enterprise-scale/dine-guidance.md#0",
+      "A:ready/enterprise-scale/dine-guidance.md#3"
+     ]
+    },
+    {
+     "id": "c-007",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/define-network-encryption-requirements.md#1",
+      "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1",
+      "A:ready/azure-best-practices/perimeter-networks.md#10",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#3"
+     ]
+    },
+    {
+     "id": "c-008",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/isv-landing-zone.md#12",
+      "A:ready/landing-zone/isv-landing-zone.md#13",
+      "A:ready/landing-zone/landing-zone-multinational.md#8",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#12",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#3"
+     ]
+    },
+    {
+     "id": "c-009",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/faq.md#12",
+      "A:ready/enterprise-scale/faq.md#13",
+      "A:ready/enterprise-scale/faq.md#11",
+      "A:ready/enterprise-scale/faq.md#15",
+      "A:ready/enterprise-scale/faq.md#14"
+     ]
+    },
+    {
+     "id": "c-010",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#8",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#11",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#25",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#24",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#13"
+     ]
+    },
+    {
+     "id": "c-011",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#7",
+      "A:ready/azure-best-practices/virtual-wan-network-topology.md#4",
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#7",
+      "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#9",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#2"
+     ]
+    },
+    {
+     "id": "c-012",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/security-considerations-overview.md#6",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#2",
+      "A:ready/landing-zone/design-area/identity-access-application-access.md#7",
+      "A:ready/landing-zone/design-area/encryption-and-keys.md#1",
+      "A:ready/landing-zone/design-area/encryption-and-keys.md#3"
+     ]
+    },
+    {
+     "id": "c-013",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/partner-landing-zone.md#4",
+      "A:ready/landing-zone/partner-landing-zone.md#5",
+      "A:ready/landing-zone/partner-landing-zone.md#3",
+      "A:ready/landing-zone/partner-landing-zone.md#0",
+      "A:ready/landing-zone/partner-landing-zone.md#1"
+     ]
+    },
+    {
+     "id": "c-014",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "A:ready/azure-best-practices/plan-for-traffic-inspection.md#3",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#10",
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "A:ready/landing-zone/brownfield-considerations.md#5"
+     ]
+    },
+    {
+     "id": "c-015",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/testing-approach.md#5",
+      "A:ready/enterprise-scale/testing-approach.md#10",
+      "A:ready/enterprise-scale/testing-approach.md#3",
+      "A:ready/landing-zone/design-area/multi-tenant/canary.md#0",
+      "A:ready/enterprise-scale/testing-approach.md#1"
+     ]
+    },
+    {
+     "id": "c-016",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/faq.md#9",
+      "A:ready/considerations/regions.md#0",
+      "A:ready/enterprise-scale/faq.md#6",
+      "A:ready/landing-zone/isv-landing-zone.md#10",
+      "A:ready/considerations/regions.md#12"
+     ]
+    },
+    {
+     "id": "c-017",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#5",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#7",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#10",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#3",
+      "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#4"
+     ]
+    },
+    {
+     "id": "c-018",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#5",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#4",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#1",
+      "A:ready/landing-zone/design-area/multi-tenant/canary.md#1",
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#1"
+     ]
+    },
+    {
+     "id": "c-019",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/enterprise-scale/faq.md#16",
+      "A:ready/landing-zone/sovereign-landing-zone.md#1",
+      "A:ready/landing-zone/sovereign-landing-zone.md#4",
+      "A:ready/landing-zone/sovereign-landing-zone.md#2",
+      "A:ready/landing-zone/tailoring-alz.md#7"
+     ]
+    },
+    {
+     "id": "c-020",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/management-application-environments.md#3",
+      "A:ready/landing-zone/design-area/management-application-environments.md#13",
+      "A:ready/landing-zone/isv-landing-zone.md#5",
+      "A:ready/landing-zone/design-area/subscription-vending.md#7",
+      "A:ready/enterprise-scale/faq.md#13"
+     ]
+    },
+    {
+     "id": "c-021",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/update-custom-policies.md#11",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#10",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#0",
+      "A:ready/landing-zone/design-area/update-custom-policies.md#10",
+      "A:ready/control-mapping/security-control-mapping.md#12"
+     ]
+    },
+    {
+     "id": "c-022",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/connectivity-to-azure.md#2",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#0",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#2",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#7",
+      "A:ready/azure-best-practices/traditional-azure-networking-topology.md#3"
+     ]
+    },
+    {
+     "id": "c-023",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/identity-access.md#2",
+      "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#2",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#26",
+      "A:ready/landing-zone/design-area/identity-access-landing-zones.md#1",
+      "A:ready/considerations/security-considerations-tools.md#3"
+     ]
+    },
+    {
+     "id": "c-024",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+      "A:ready/azure-best-practices/plan-for-traffic-inspection.md#1",
+      "A:ready/azure-best-practices/plan-for-traffic-inspection.md#2",
+      "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#0",
+      "A:ready/landing-zone/design-area/management-platform.md#4"
+     ]
+    },
+    {
+     "id": "c-025",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/index.md#3",
+      "A:ready/landing-zone/isv-landing-zone.md#5",
+      "A:ready/landing-zone/isv-landing-zone.md#18",
+      "A:ready/landing-zone/design-area/management-application-environments.md#3",
+      "A:ready/landing-zone/design-area/subscription-vending.md#0"
+     ]
+    },
+    {
+     "id": "c-026",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#3",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#0",
+      "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#2",
+      "A:ready/landing-zone/design-area/service-enablement-framework.md#1"
+     ]
+    },
+    {
+     "id": "c-027",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#0",
+      "A:ready/azure-best-practices/connectivity-to-azure.md#1",
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#2",
+      "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#1",
+      "A:ready/azure-best-practices/connectivity-to-other-providers.md#2"
+     ]
+    },
+    {
+     "id": "c-028",
+     "hit": false,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#8",
+      "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#5",
+      "A:ready/landing-zone/design-area/multi-tenant/overview.md#5",
+      "A:ready/landing-zone/design-area/multi-tenant/automation.md#5",
+      "A:ready/landing-zone/isv-landing-zone.md#13"
+     ]
+    },
+    {
+     "id": "c-029",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/considerations/infrastructure-as-code.md#11",
+      "A:ready/landing-zone/implementation-options.md#1",
+      "A:ready/landing-zone/index.md#6",
+      "A:ready/enterprise-scale/faq.md#1",
+      "A:ready/landing-zone/implementation-options.md#4"
+     ]
+    },
+    {
+     "id": "c-030",
+     "hit": true,
+     "superseded": false,
+     "sources": [
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#0",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#5",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#7",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#11",
+      "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#6"
+     ]
+    }
+   ],
+   "fingerprint": "0072812575e0"
+  }
+ }
+}

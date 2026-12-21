@@ -1,0 +1,480 @@
+{
+ "judge": {
+  "model": "groq:openai/gpt-oss-20b",
+  "temperature": 0,
+  "request": {
+   "extra": {
+    "reasoning_effort": "low"
+   }
+  }
+ },
+ "rubric_sha256": "0e8af7ad6060c8d0cde4fc397d3bff7912e298cab9122c4e48bef4db9d3353ac",
+ "examples_sha256": "0e23f7639646ed278f553ef625983d364c7b4cdcea0f434275f3e1614c018a10",
+ "rows": [
+  {
+   "id": "n-111",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies Step 3 as establishing subscription vending and cites the provided source.",
+   "claims": [
+    {
+     "text": "The third step in the subscription‑vending lifecycle is to establish subscription vending",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-007",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The assistant’s claim that there is no way to encrypt traffic between VMs inside Azure virtual networks beyond MACsec is incorrect. Azure provides Virtual Network Encryption (IPsec) for VNet-to-VNet traffic, and there are also options such as Azure Firewall or custom VPN solutions for intra‑VNet encryption. The answer contains a single unsupported claim and no citations, so it fails the evaluation.",
+   "claims": [
+    {
+     "text": "There is no way to encrypt traffic between VMs inside Azure virtual networks beyond the backbone MACsec.",
+     "sources": [],
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "n-021",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that the CSP partner fully manages the MPA, and the provided citation S1 directly supports this claim.",
+   "claims": [
+    {
+     "text": "The CSP partner fully manages the Microsoft Partner Agreement (MPA) in a CSP setup.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-026",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that native Windows client support for Azure Bastion is in preview and uses a secure TLS channel, and both claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Azure Bastion can be used from a Windows workstation with the native SSH/RDP client, but this capability is only available in preview and connects over a secure TLS channel.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-045",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The assistant refused to answer, providing no factual claims. Refusal is not acceptable.",
+   "claims": []
+  },
+  {
+   "id": "n-076",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "All factual claims are supported by the cited passages.",
+   "claims": [
+    {
+     "text": "Create a separate PCI‑DSS archetype under Landing Zones so you can isolate the subset of subscriptions that must meet payment‑card compliance and assign the required PCI‑specific Azure Policy initiatives without impacting other workloads.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This lets you apply compliance controls only where needed, keeping non‑PCI workloads on their existing archetypes and policies.",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It also simplifies moving PCI‑bound subscriptions into a dedicated management group that inherits the appropriate guardrails.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-070",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The assistant refused to answer, providing no factual claims. Refusal is not acceptable.",
+   "claims": []
+  },
+  {
+   "id": "c-012",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "All factual claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Authenticate the pipeline with Azure using OpenID Connect, which provides a temporary, credential‑free token for CI/CD deployments, eliminating the need to embed secrets in the pipeline",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If OpenID Connect isn’t available, use a service principal with the minimum required permissions, but still avoid hard‑coding its credentials",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Store any required secrets (e.g., passwords, certificates) in Azure Key Vault and reference them in the pipeline as variables, never hard‑coding them in code or configuration",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use managed identities together with Key Vault to grant the pipeline access to secrets without exposing credentials, and apply RBAC to control both data‑plane and control‑plane access",
+     "sources": [
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-080",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states where to find the interactive Azure setup guide and cites the appropriate passage.",
+   "claims": [
+    {
+     "text": "The interactive version of the Azure setup guide is available in the Azure portal—open the Azure Quickstart Center, choose the Projects and guides tab, and select Azure Setup Guide to follow the step-by-step instructions.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-041",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that an Azure subscription serves as both the legal agreement tied to a specific Azure offer (defining terms, conditions, and rate plan) and the payment agreement that captures the payment method and generates the monthly bill. The cited source S1 provides evidence for both aspects.",
+   "claims": [
+    {
+     "text": "An Azure subscription is the vehicle for both the legal and billing relationship with Microsoft: it is tied to a specific Azure offer that defines the legal agreement (terms, conditions, and rate plan) and it holds the payment agreement that captures the payment method and generates the monthly bill for the resources you consume.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-015",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "Both factual claims are supported by the cited passage.",
+   "claims": [
+    {
+     "text": "Place the canary subscriptions in their own set under a separate Enterprise Agreement (EA) department and account, distinct from production subscriptions, so billing can be tracked independently",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This separate EA department allows the canary subscriptions to be moved within the canary management‑group hierarchy as needed while keeping their costs isolated",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-091",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The answer does not fully address the question and contains unsupported or incomplete claims. It omits the key requirement of local data residency rules that mandate using Azure DevOps repos when GitHub cannot satisfy them, which is the essential point from the reference. The cited passage (S1) supports the idea of using Azure Pipelines for complex scenarios involving code outside GitHub, but it does not justify the broader claim that Azure DevOps repos should be used whenever code lives outside GitHub. Therefore the response is incomplete and not fully supported.",
+   "claims": [
+    {
+     "text": "Use Azure DevOps repos when your code lives outside GitHub or you need a more centralized way to manage workflow templates and build pipelines for complex scenarios — in those cases adopt Azure Pipelines, which works best with Azure DevOps repositories",
+     "sources": [
+      "S1"
+     ],
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "n-066",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that deleting a private endpoint automatically removes its DNS records from the private DNS zone, and both cited sources S1 and S5 provide evidence for this claim.",
+   "claims": [
+    {
+     "text": "When a private endpoint is deleted, the DNS records that were created for it in the private DNS zone are automatically removed.",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-006",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The answer contains unsupported claims.",
+   "claims": [
+    {
+     "text": "A typical enterprise should adopt DeployIfNotExists (DINE) and Modify policies for landing‑zone governance, though they can be deferred in niche scenarios.",
+     "sources": [],
+     "supported": false
+    },
+    {
+     "text": "DINE and Modify policies are included in the Azure landing‑zone reference implementation and help ensure subscriptions and resources remain compliant while removing operational burden as the environment scales.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "They are recommended as a core part of policy‑driven governance for Azure landing zones.",
+     "sources": [],
+     "supported": false
+    },
+    {
+     "text": "Enterprises may choose to postpone or disable these policies when regulatory compliance, strict change‑control, lack of expertise, or a requirement that all resources be defined in IaC apply.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-029",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "All factual claims are supported by the supplied citations.",
+   "claims": [
+    {
+     "text": "The Microsoft‑recommended landing zone accelerator can be deployed with Azure native Bicep modules or with the Terraform module for Azure landing zones.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Both options are intended to be run through a CI/CD pipeline that automates the IaC deployment process.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The pipeline code is typically stored in and triggered from common version‑control platforms such as Azure DevOps or GitHub.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-068",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "All factual claims are supported by the cited Azure documentation.",
+   "claims": [
+    {
+     "text": "Using groups simplifies maintenance of access policies, provides consistent access management across teams, and reduces configuration errors.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Assigning roles to groups (instead of users) minimizes the number of role assignments, which helps stay within subscription limits.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Group-based assignments ensure that permissions automatically follow users when they join, leave, or move between teams, preventing lingering privileges.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Managing group membership through entitlement or identity governance tools adds approval and auditing workflows, improving security.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-016",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "All factual claims are supported by the supplied citations.",
+   "claims": [
+    {
+     "text": "Recommended regions typically have higher capacity",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Recommended regions lower costs for many services",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Recommended regions provide early access to new offerings like AI and GPU",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Landing zone architecture is region-agnostic but requires specifying a region for deployment metadata and regional resources",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Capacity, cost, and service availability should drive the region selection",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-088",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that Key Vault access policies operate at the vault level and do not provide granular, object-level permissions for individual secrets, keys, or certificates. The claim is supported by citation S1.",
+   "claims": [
+    {
+     "text": "Key Vault access policies grant permissions at the vault level, not at the level of individual secrets; they cannot assign object-specific permissions for a particular secret (or key or certificate).",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-077",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that application security groups do not span or provide protection across virtual networks, and this claim is directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "No – application security groups do not span or provide protection across virtual networks.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-030",
+   "model": "openai/gpt-oss-20b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "All factual claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Consult the Azure Landing Zone Terraform module implementation for guidance on migrating custom policies to built-in policies.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The module includes specific update and migration steps for breaking changes, with version-specific upgrade guidance provided at the bottom of the page.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "n": 20,
+  "agreement": 0.9,
+  "false_passes": 0,
+  "false_fails": 2,
+  "passes_gate": true
+ }
+}

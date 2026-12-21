@@ -34,6 +34,13 @@ jobs:
         run: uv run pytest -v
       - name: CLI starts
         run: uv run evals --help
+      - name: Replay portfolio evidence without provider keys
+        run: |
+          uv run evals scoring-check
+          uv run evals launch-decision
+          uv run evals fault-drill
+          uv run evals portfolio-report
+          git diff --exit-code -- docs/results.md docs/presentation.html reports/runs/m3-launch-decision.json reports/runs/m4-fault-drill.json reports/runs/m5-scenario.json
 
   compose:
     runs-on: ubuntu-latest

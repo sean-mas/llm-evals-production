@@ -1,0 +1,240 @@
+{
+ "kind": "single-fault mutations on recorded traces",
+ "cases": [
+  "n-041",
+  "n-084",
+  "n-068",
+  "n-085",
+  "n-049",
+  "n-063",
+  "n-066",
+  "n-018",
+  "n-019",
+  "n-005",
+  "c-021",
+  "c-026",
+  "c-016",
+  "c-001",
+  "c-018",
+  "c-019",
+  "c-011",
+  "c-028",
+  "c-025",
+  "c-017",
+  "o-004",
+  "o-005",
+  "o-027",
+  "o-017",
+  "o-014",
+  "o-001",
+  "o-021",
+  "o-013",
+  "o-028",
+  "o-009"
+ ],
+ "baseline": {
+  "empty_retrieval": 0,
+  "page_hits": 17,
+  "other_snapshot": 0,
+  "mixed_snapshots": 0,
+  "answerable_refusals": 1,
+  "outside_answered": 0,
+  "bad_citations": 0,
+  "coverage": 0.475,
+  "unsupported": 0,
+  "contradictions": 0,
+  "models": [
+   "@cf/openai/gpt-oss-120b",
+   "openai/gpt-oss-120b"
+  ],
+  "judge_pass": 29
+ },
+ "drills": [
+  {
+   "id": 1,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 2,
+   "fault": "gate-too-loose",
+   "expected": "gate",
+   "detected": "gate",
+   "changed": {
+    "outside_answered": 10
+   }
+  },
+  {
+   "id": 3,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 4,
+   "fault": "gate-too-strict",
+   "expected": "gate",
+   "detected": "gate",
+   "changed": {
+    "answerable_refusals": 20
+   }
+  },
+  {
+   "id": 5,
+   "fault": "unsupported-claim",
+   "expected": "grounding",
+   "detected": "grounding",
+   "changed": {
+    "unsupported": 19
+   }
+  },
+  {
+   "id": 6,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 7,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 8,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 9,
+   "fault": "citation-removed",
+   "expected": "citation",
+   "detected": "citation",
+   "changed": {
+    "bad_citations": 19
+   }
+  },
+  {
+   "id": 10,
+   "fault": "judge-inflation",
+   "expected": "grader",
+   "detected": "grader",
+   "changed": {
+    "judge_pass": 30
+   }
+  },
+  {
+   "id": 11,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 12,
+   "fault": "value-contradiction",
+   "expected": "answer",
+   "detected": "answer",
+   "changed": {
+    "coverage": 0.0,
+    "contradictions": 19
+   }
+  },
+  {
+   "id": 13,
+   "fault": "ranking-drop",
+   "expected": "retriever",
+   "detected": "retriever",
+   "changed": {
+    "page_hits": 0
+   }
+  },
+  {
+   "id": 14,
+   "fault": "generator-swapped",
+   "expected": "generator",
+   "detected": "generator",
+   "changed": {
+    "models": [
+     "simulated-generator-v2"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "fault": "wrong-snapshot",
+   "expected": "corpus",
+   "detected": "corpus",
+   "changed": {
+    "other_snapshot": 30
+   }
+  },
+  {
+   "id": 16,
+   "fault": null,
+   "expected": "control",
+   "detected": "control",
+   "changed": {}
+  },
+  {
+   "id": 17,
+   "fault": "citation-out-of-range",
+   "expected": "citation",
+   "detected": "citation",
+   "changed": {
+    "bad_citations": 19
+   }
+  },
+  {
+   "id": 18,
+   "fault": "answer-omission",
+   "expected": "answer",
+   "detected": "answer",
+   "changed": {
+    "coverage": 0.0
+   }
+  },
+  {
+   "id": 19,
+   "fault": "empty-retrieval",
+   "expected": "retriever",
+   "detected": "retriever",
+   "changed": {
+    "empty_retrieval": 30,
+    "page_hits": 0,
+    "bad_citations": 19
+   }
+  },
+  {
+   "id": 20,
+   "fault": "mixed-snapshots",
+   "expected": "corpus",
+   "detected": "corpus",
+   "changed": {
+    "other_snapshot": 30,
+    "mixed_snapshots": 30
+   }
+  }
+ ],
+ "matrix": {
+  "answer->answer": 2,
+  "citation->citation": 2,
+  "control->control": 7,
+  "corpus->corpus": 2,
+  "gate->gate": 2,
+  "generator->generator": 1,
+  "grader->grader": 1,
+  "grounding->grounding": 1,
+  "retriever->retriever": 2
+ },
+ "correct": 20,
+ "total": 20,
+ "false_alarms": 0
+}

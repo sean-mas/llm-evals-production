@@ -1,0 +1,113 @@
+{
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "3f3ce9f41c178ac5997f2e48c8b8409a7180b85ca759527a0ff84f5e669264e3",
+  "exclusivity_prompt": "d0dd6aef5957a6925487a596a3e86346448810a3d30b55bf6cc9a927754d9434",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "confirmation_set": "7dceb0695197d1e5b9e873a2e9d507ef4f5ebc2b990bae5b24332141469ffe2e",
+  "implementation": "a3caa838aaca4149396ea604d5eee0b9318e4ae42196ac1138a98cecdc0695ce"
+ },
+ "fixture_sha256": "2bada87a6a76056d695ef264fc1bf817c3d7d3e4fa7264f7cc8e705c3aa3a832",
+ "rows": [
+  {
+   "id": "u01",
+   "codes": "C",
+   "reasons": [
+    "Answer allows app account, reference forbids it"
+   ]
+  },
+  {
+   "id": "u02",
+   "codes": "P",
+   "reasons": [
+    "Answer correctly identifies release owner as sole editor"
+   ]
+  },
+  {
+   "id": "u03",
+   "codes": "PP",
+   "reasons": [
+    "One and a half minutes equals 90 seconds",
+    "Half a minute equals 30 seconds"
+   ]
+  },
+  {
+   "id": "u04",
+   "codes": "M",
+   "reasons": [
+    "Answer omits generation one, mentions generation two"
+   ]
+  },
+  {
+   "id": "u05",
+   "codes": "P",
+   "reasons": [
+    "read-only implies writes are disabled"
+   ]
+  },
+  {
+   "id": "u06",
+   "codes": "PC",
+   "reasons": [
+    "quantity of 12 restores matches",
+    "weekly frequency contradicts monthly requirement"
+   ]
+  },
+  {
+   "id": "u07",
+   "codes": "CP",
+   "reasons": [
+    "skipping ticket contradicts requirement",
+    "sign-off afterward matches approval timing"
+   ]
+  },
+  {
+   "id": "u08",
+   "codes": "P",
+   "reasons": [
+    "minimum two hosts matches requirement"
+   ]
+  },
+  {
+   "id": "u09",
+   "codes": "M",
+   "reasons": [
+    "Answer discusses batching, not host count."
+   ]
+  },
+  {
+   "id": "u10",
+   "codes": "PC",
+   "reasons": [
+    "Answer states it shows proposed changes.",
+    "Answer says it applies changes automatically."
+   ]
+  },
+  {
+   "id": "u11",
+   "codes": "PM",
+   "reasons": [
+    "Answer correctly assigns tracking to analytics.",
+    "Answer omits audit event destination."
+   ]
+  },
+  {
+   "id": "u12",
+   "codes": "CP",
+   "reasons": [
+    "Answer names purge worker, not cleanup.",
+    "Answer confirms checker only flags, not deletes."
+   ]
+  }
+ ],
+ "summary": {
+  "facts": 18,
+  "correct": 17,
+  "false_credit": 0
+ }
+}

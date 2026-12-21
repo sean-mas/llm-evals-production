@@ -1,0 +1,36 @@
+name: Paired release check
+
+on:
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: Committed JSON with reference per-case metrics
+        required: true
+        type: string
+      candidate:
+        description: Committed JSON with candidate per-case metrics
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.5"
+      - run: uv sync --locked
+      - name: Enforce measured release gate
+        env:
+          REFERENCE_FILE: ${{ inputs.reference }}
+          CANDIDATE_FILE: ${{ inputs.candidate }}
+        run: uv run evals release-check -- "$REFERENCE_FILE" "$CANDIDATE_FILE"

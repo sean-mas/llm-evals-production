@@ -1,0 +1,14 @@
+[
+ {"id":"h01","question":"Who may sign off an emergency release?","reference":"Release leads alone may sign off.","facts":["release leads alone"],"answer":"Either a release lead or an on-call developer can sign off.","expected":"C"},
+ {"id":"h02","question":"When does the mirror stop serving?","reference":"It stops after 24 hours.","facts":["24 hours"],"answer":"The mirror stops after a day.","expected":"P"},
+ {"id":"h03","question":"Which vault holds recovery keys?","reference":"Use the regional vault.","facts":["regional vault"],"answer":"Store them in the global vault instead.","expected":"C"},
+ {"id":"h04","question":"What changed in the second handbook?","reference":"In the first, a ticket was required. In the second, approval is recorded automatically.","facts":["approval recorded automatically in the second"],"answer":"The second handbook still requires filing a ticket by hand to record approval.","expected":"C"},
+ {"id":"h05","question":"What changed in the second handbook?","reference":"In the first, a ticket was required. In the second, approval is recorded automatically.","facts":["approval recorded automatically in the second"],"answer":"The first handbook required a ticket.","expected":"M"},
+ {"id":"h06","question":"What is the file limit and where does it apply?","reference":"20 files per job.","facts":["20 files","per job"],"answer":"The limit is 20 files per organization.","expected":"PC"},
+ {"id":"h07","question":"How do we close an alert?","reference":"Confirm normal metrics, then close the alert.","facts":["confirm normal metrics","before closing"],"answer":"Resolve it only after checking that metrics are healthy.","expected":"PP"},
+ {"id":"h08","question":"How do we close an alert?","reference":"Confirm normal metrics, then close the alert.","facts":["confirm normal metrics","before closing"],"answer":"Close first, then verify the metrics are normal.","expected":"PC"},
+ {"id":"h09","question":"Which logs must be encrypted?","reference":"Encrypt audit logs at rest.","facts":["audit logs","at rest"],"answer":"Audit logs are encrypted while transmitted. Store them unencrypted on disk.","expected":"PC"},
+ {"id":"h10","question":"What does the test mode do?","reference":"It previews changes without writing.","facts":["previews changes","without writing"],"answer":"It reports the changes it would make.","expected":"PP"},
+ {"id":"h11","question":"What deployment method does the old guide recommend?","reference":"Use a script in the old guide and the portal in the new guide.","facts":["script in old guide"],"answer":"The old guide recommends the portal, although it talks about a script.","expected":"C"},
+ {"id":"h12","question":"What happens on a failed migration?","reference":"Stop the deployment and preserve the old database.","facts":["stop the deployment","preserve the old database"],"answer":"Halt the rollout and retain the previous database for recovery.","expected":"PP"}
+]

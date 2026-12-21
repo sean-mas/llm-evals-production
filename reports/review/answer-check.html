@@ -1,0 +1,853 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Azure · Answer review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1130px;background:#f1f4f7;color:#142940;font:16px/1.5 system-ui}
+header,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:24px}h2{font-size:clamp(20px,3vw,26px);line-height:1.25}
+article{padding:clamp(16px,3vw,32px);background:white;border-radius:16px;margin:16px 0;border:1px solid #dae1ea}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:18px}
+section{background:#eef6fc;padding:16px;border-radius:12px;overflow-wrap:anywhere}section+section{background:#f4f4f1}
+summary,button{cursor:pointer}summary,small{color:#175989;font-weight:650}section p{white-space:pre-wrap}
+button,textarea{padding:11px;border:1px solid #bac8d6;background:white;color:inherit;border-radius:8px;font:inherit}
+textarea{width:100%;margin:16px 0 8px}button:hover{border-color:#175989}button:disabled{opacity:.5}
+.actions button{flex:1;font-weight:bold}button[aria-pressed=true]{background:#12604e;color:white}
+button[data-v=fail][aria-pressed=true]{background:#95322c}progress{width:100%;accent-color:#12604e}
+#copy{background:#173553;color:white;margin-left:auto}output{font-size:14px}footer{margin-bottom:14px}
+</style>
+<header><h1>Azure landing zones · Answer review</h1><strong id="count"></strong></header>
+<progress aria-label="Completed" id="progress"></progress>
+<p>Would you send this answer to a colleague using the 2024 guidance? <b>Pass</b> if it answers the question correctly and its factual claims are supported by its citations. Equivalent phrasing is fine. <b>Fail</b> for a wrong or missing essential fact, unsupported claim, rejected answer or refusal. All questions here are answerable.</p>
+<article data-id="n-111" hidden>
+<small>ANSWER 01 OF 20 &nbsp; / &nbsp; n-111</small>
+<h2>What is the third step in the subscription vending lifecycle?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>The third step in the subscription‑vending lifecycle is **to establish subscription vending** — the point where the platform begins offering subscriptions to application teams [S1].</p>
+<details><summary>[S1] Cited passage</summary><p>Subscription vending provides a platform mechanism for programmatically issuing subscriptions to application teams that need to deploy workloads. The following diagram shows where subscription vending fits in the platform and workload lifecycles.
+
+Step 1 is to create the platform subscriptions. Step 2 is to create the platform. Step 3 is to establish subscription vending. Step 4 is to deploy workloads. Steps 1 and 2 align with the platform. Step 3, subscription vending, overlaps with both the platform and application landing zone. Step 4 is an application focused step.
+
+Subscription vending builds on the concept of subscription democratization and applies it to application landing zones. With subscription democratization, subscriptions, not resource groups, are the primary units of workload management and scale. For more information, see:
+
+- Platform landing zones vs. application landing zones
+- Democratized approach to subscriptions
+- How many subscriptions should I use in Azure (YouTube)?</p></details></section>
+<section><b>Reference · August 2024</b><p>Step 3 is to establish subscription vending, which overlaps with both the platform and application landing zone.</p>
+<details><summary>Reference passage</summary><p>Subscription vending provides a platform mechanism for programmatically issuing subscriptions to application teams that need to deploy workloads. The following diagram shows where subscription vending fits in the platform and workload lifecycles.
+
+Step 1 is to create the platform subscriptions. Step 2 is to create the platform. Step 3 is to establish subscription vending. Step 4 is to deploy workloads. Steps 1 and 2 align with the platform. Step 3, subscription vending, overlaps with both the platform and application landing zone. Step 4 is an application focused step.
+
+Subscription vending builds on the concept of subscription democratization and applies it to application landing zones. With subscription democratization, subscriptions, not resource groups, are the primary units of workload management and scale. For more information, see:
+
+- Platform landing zones vs. application landing zones
+- Democratized approach to subscriptions
+- How many subscriptions should I use in Azure (YouTube)?</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-111"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-007" hidden>
+<small>ANSWER 02 OF 20 &nbsp; / &nbsp; c-007</small>
+<h2>Is there a way to encrypt traffic between VMs inside Azure virtual networks, beyond the backbone MACsec?</h2>
+<div class="grid"><section><b>Assistant · abstained</b><p>NOT IN THE DOCS</p>
+<em>No cited passage</em></section>
+<section><b>Reference · August 2024</b><p>Only the underlying MACsec data-link encryption between datacenters is described, which applies to VNet peering traffic; no VM-to-VM virtual network encryption feature is mentioned.</p>
+<details><summary>Reference passage</summary><p>This section explores key recommendations to achieve network encryption between on-premises and Azure as well as across Azure regions.
+
+**Design considerations:**
+
+- Cost and available bandwidth are inversely proportional to the length of the encryption tunnel between endpoints.
+
+- When you&#x27;re using a VPN to connect to Azure, traffic is encrypted over the internet via IPsec tunnels.
+
+- When you&#x27;re using ExpressRoute with private peering, traffic isn&#x27;t currently encrypted.
+
+- Its is possible to configure a Site-to-Site VPN connection over ExpressRoute private peering.
+
+- You can apply media access control security (MACsec) encryption to ExpressRoute Direct to achieve network encryption.
+
+- When Azure traffic moves between datacenters (outside physical boundaries not controlled by Microsoft or on behalf of Microsoft), MACsec data-link layer encryption is used on the underlying network hardware. This is applicable to VNet peering traffic.
+
+**Design recommendations:**
+
+*Figure 1: Encryption flows.*
+
+- When you&#x27;re establishing VPN connections from on-premises to Azure by using VPN gateways, traffic is encrypted at a protocol level through IPsec tunnels. The preceding diagram shows this encryption in flow `A`.
+
+- When you&#x27;re using ExpressRoute Direct, configure MACsec in order to encrypt traffic at Layer 2 between your organization&#x27;s routers and MSEE. The diagram shows this encryption in flow `B`.
+
+- For Virtual WAN scenarios where MACsec isn&#x27;t an option (for example, not using ExpressRoute Direct), use a Virtual WAN VPN Gateway to establish IPsec tunnels over ExpressRoute private peering. The diagram shows this encryption in flow `C`.
+
+- For non-Virtual WAN scenarios, and where MACsec isn&#x27;t an option (for example, not using ExpressRoute Direct), the only options are:</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-007"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-021" hidden>
+<small>ANSWER 03 OF 20 &nbsp; / &nbsp; n-021</small>
+<h2>Who handles the MPA in a CSP setup?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>The CSP partner fully manages the Microsoft Partner Agreement (MPA) in a CSP setup. [S1]</p>
+<details><summary>[S1] Cited passage</summary><p>The Cloud Solution Provider (CSP) service gives Microsoft partners access to Microsoft cloud services within one platform. It supports partners to:
+
+- Own the customer lifecycle and end-to-end relationship.
+- Set pricing, terms, and directly bill customers.
+- Directly provision and manage subscriptions.
+- Attach services that add value.
+- Be the customer&#x27;s first point of contact for support.
+
+Azure in CSP is an Azure plan with various subscriptions that are hosted by the partner&#x27;s Microsoft Partner Agreement (MPA). The MPA is similar to the Microsoft customer agreement. Both are hosted on the modern commerce platform and use a simplified purchase agreement.
+
+&gt; Important:
+&gt; The partner CSP completely manages an MPA.</p></details></section>
+<section><b>Reference · August 2024</b><p>The partner CSP completely manages the Microsoft Partner Agreement.</p>
+<details><summary>Reference passage</summary><p>The Cloud Solution Provider (CSP) service gives Microsoft partners access to Microsoft cloud services within one platform. It supports partners to:
+
+- Own the customer lifecycle and end-to-end relationship.
+- Set pricing, terms, and directly bill customers.
+- Directly provision and manage subscriptions.
+- Attach services that add value.
+- Be the customer&#x27;s first point of contact for support.
+
+Azure in CSP is an Azure plan with various subscriptions that are hosted by the partner&#x27;s Microsoft Partner Agreement (MPA). The MPA is similar to the Microsoft customer agreement. Both are hosted on the modern commerce platform and use a simplified purchase agreement.
+
+&gt; Important:
+&gt; The partner CSP completely manages an MPA.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-021"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-026" hidden>
+<small>ANSWER 04 OF 20 &nbsp; / &nbsp; c-026</small>
+<h2>What support and preview caveats does the guidance describe for native Windows clients connecting via Azure Bastion?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>Azure Bastion can be used from a Windows workstation with the native SSH/RDP client, but this capability is only available in **preview** and connects over a secure TLS channel【S1】.​【S2】</p>
+<details><summary>[S1] Cited passage</summary><p>This article describes the recommended guidance for providing remote access to virtual machines (VMs) deployed within an Azure landing zones architecture.
+
+Azure offers different technologies for providing remote access to VMs:
+
+- Azure Bastion, a platform as a service (PaaS) solution, for accessing VMs through a browser or currently in preview through the native SSH/RDP client on Windows workstations
+- Just in time (JIT) access provided through Microsoft Defender for Cloud
+- Hybrid connectivity options, such as Azure ExpressRoute and VPNs
+- Public IP attached directly to the VM or through a NAT rule via an Azure public load balancer
+
+The choice of which remote access solution is most appropriate depends on factors like scale, topology, and security requirements.</p></details><details><summary>[S2] Cited passage</summary><p>- When available, you can use existing hybrid connectivity to Azure virtual networks via ExpressRoute or S2S/P2S VPN connections to provide remote access from on-premises to Windows and Linux Azure VMs.
+- NSGs can be used to secure SSH/RDP connections to Azure VMs.
+- JIT allows remote SSH/RDP access over the internet without having to deploy any other infrastructure.
+- There are some availability limitations with JIT access.
+  - JIT access can&#x27;t be used for VMs protected by Azure firewalls controlled by Azure Firewall Manager.
+- Azure Bastion provides an extra layer of control. It enables secure and seamless RDP/SSH connectivity to your VMs directly from the Azure portal or native client in preview over a secure TLS channel. Azure Bastion also negates the need for hybrid connectivity.
+- Consider the appropriate Azure Bastion SKU to use based on your requirements as described in About Azure Bastion configuration settings.
+- Review the Azure Bastion FAQ for answers to common questions you might have about the service.
+- Azure Bastion can be used in Azure Virtual WAN topology however there are some limitations:
+  - Azure Bastion cannot be deployed inside of a Virtual WAN virtual hub.
+  - Azure Bastion must use the `Standard` SKU and also the `IP based connection` feature must be enabled on the Azure Bastion resource, see the Azure Bastion IP based connection documentation
+  - Azure Bastion can be deployed in any spoke virtual network connected in a Virtual WAN, for accessing Virtual Machines, in its own or, other virtual networks that are connected to the same Virtual WAN, via its associated hubs, through Virtual WAN virtual network connections; providing routing is configured correctly.</p></details></section>
+<section><b>Reference · August 2024</b><p>Bastion gives browser-based access; connecting with the native SSH/RDP client on Windows workstations is available but currently in preview.</p>
+<details><summary>Reference passage</summary><p>This article describes the recommended guidance for providing remote access to virtual machines (VMs) deployed within an Azure landing zones architecture.
+
+Azure offers different technologies for providing remote access to VMs:
+
+- Azure Bastion, a platform as a service (PaaS) solution, for accessing VMs through a browser or currently in preview through the native SSH/RDP client on Windows workstations
+- Just in time (JIT) access provided through Microsoft Defender for Cloud
+- Hybrid connectivity options, such as Azure ExpressRoute and VPNs
+- Public IP attached directly to the VM or through a NAT rule via an Azure public load balancer
+
+The choice of which remote access solution is most appropriate depends on factors like scale, topology, and security requirements.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-026"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-045" hidden>
+<small>ANSWER 05 OF 20 &nbsp; / &nbsp; n-045</small>
+<h2>Why should we keep daily web and email tasks away from admin accounts?</h2>
+<div class="grid"><section><b>Assistant · abstained</b><p>NOT IN THE DOCS</p>
+<em>No cited passage</em></section>
+<section><b>Reference · August 2024</b><p>Web browsing and email are frequent attack vectors, so separating them from administrative access reduces the impact if an account is compromised.</p>
+<details><summary>Reference passage</summary><p>- Separate administrative access from nonadministrative, day-to-day access, such as web browsing and email access. Web and email are common attack vectors. When a user account is compromised, it&#x27;s less likely to result in a security breach if the account isn&#x27;t used for administrative access.
+  - Use separate, cloud-only accounts for privileged roles. Don&#x27;t use the same account for daily use that you do for privileged administration. Privileged Microsoft Entra ID and Azure RBAC roles are marked as *PRIVILEGED* in the Azure portal and in documentation.
+
+  - For nonprivileged job function roles that can manage Azure application resources, consider whether you require separate administrative accounts or use Microsoft Entra PIM to control administrative access. PIM ensures that the account has the required permissions only when needed and that the permissions are removed when the task is complete (also known as *just-in-time access*).</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-045"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-076" hidden>
+<small>ANSWER 06 OF 20 &nbsp; / &nbsp; n-076</small>
+<h2>Why would we make a separate archetype for PCI workloads under Landing Zones?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>Create a separate PCI‑DSS archetype under **Landing Zones** so you can isolate the subset of subscriptions that must meet payment‑card compliance and assign the required PCI‑specific Azure Policy initiatives (e.g., Microsoft Defender for Cloud PCI regulatory policy) without impacting other workloads [S1][S3]. This lets you apply compliance controls only where needed, keeping non‑PCI workloads on their existing archetypes and policies [S5]. It also simplifies moving PCI‑bound subscriptions into a dedicated management group that inherits the appropriate guardrails [S3].</p>
+<details><summary>[S1] Cited passage</summary><p>The **Landing Zones** management group contains the Azure subscriptions that host your SaaS solution&#x27;s actual subsystems and workloads.
+
+This management group contains one or more child management groups. Each of the child management groups under **Landing Zones** represents a workload or subsystem *archetype*, with consistent policy and access requirements that should apply to all subscriptions. Reasons for using multiple archetypes include:
+
+* **Compliance:** If a subsystem of your SaaS product needs to be PCI-DSS compliant, consider creating a **PCI DSS** archetype child management group under **Landing Zones**. All Azure subscriptions that contain resources within the scope of PCI-DSS compliance should be placed within that management group.
+* **Tiers:** Consider creating separate landing zone archetypes for your SaaS solution&#x27;s *dedicated* tier customers and *free* tier customers. Each of the child management groups contains different Azure Policy settings. For example, the policies in the free tier might restrict deployments to only enable specific virtual machine SKUs, and the policies in the dedicated tier might require resources to be deployed into specific regions.</p></details><details><summary>[S3] Cited passage</summary><p>Notice the area highlighted in blue underneath the **Landing Zones** management group. It&#x27;s the *most common and safest place* in the hierarchy to add more archetypes to meet new or more requirements that can&#x27;t be added as more policy assignments to an existing archetype by using the existing hierarchy.
+
+For example, you might have a new requirement to host a set of application workloads that need to meet payment card industry (PCI) compliance requirements. But this new requirement doesn&#x27;t need to apply to all workloads across your entire estate.
+
+There&#x27;s a simple and safe way to meet this new requirement. Create a new management group called **PCI** underneath the **Landing Zones** management group in the hierarchy. You can assign more policies like the Microsoft Defender for Cloud regulatory compliance policy initiative for PCI v3.2.1:2018 to the new **PCI** management group. This action forms a new archetype.
+
+Now you can place new or move existing Azure subscriptions into the new **PCI** management group to make it inherit the required policies and form the new archetype.
+
+Another example is Microsoft Cloud for Sovereignty, which adds management groups for confidential compute and is aligned for use in regulated industries. Microsoft Cloud for Sovereignty provides tools, guidance, and guardrails for public cloud adoption with appropriate sovereignty controls.
+
+&gt; Tip:
+&gt; You need to know what to consider and what happens when you move Azure subscriptions between management groups in relation to RBAC and Azure Policy. For more information, see Transition existing Azure environments to the Azure landing zone conceptual architecture.</p></details><details><summary>[S5] Cited passage</summary><p>The following diagram shows a tailored Azure landing zone hierarchy. It uses examples from the preceding diagram.
+
+Consider the following points when you think about tailoring your implementation of Azure landing zone archetypes in the hierarchy:
+
+- Tailoring the hierarchy isn&#x27;t mandatory. The default archetypes and hierarchy we provide are suitable for most scenarios.
+- Don&#x27;t re-create your organizational hierarchy, teams, or departments in archetypes.
+- Always try to build on the existing archetypes and hierarchy to meet new requirements.
+- Only create new archetypes when they&#x27;re truly needed.
+
+  For example, a new compliance requirement like PCI is required for only a subset of application workloads and doesn&#x27;t need to apply to all workloads.
+- Only create new archetypes in the highlighted areas shown in the preceding diagrams.
+- Avoid going beyond a hierarchy depth of four layers to avoid complexity and unnecessary exclusions. Expand archetypes horizontally instead of vertically in the hierarchy.
+- Don&#x27;t create archetypes for environments like development, test, and production.
+
+  For more information, see How do we handle dev/test/production workload landing zones in the Azure landing zones conceptual architecture?
+- If coming from a brownfield environment or are looking for an approach to host subscriptions in the Landing Zones Management Group with policies in an &quot;audit only&quot; enforcement mode, review Scenario: Transition an environment by duplicating a landing zone management group</p></details></section>
+<section><b>Reference · August 2024</b><p>You should use a separate PCI DSS archetype if a subsystem of your SaaS product needs to meet PCI-DSS compliance, ensuring all relevant subscriptions are grouped together.</p>
+<details><summary>Reference passage</summary><p>The **Landing Zones** management group contains the Azure subscriptions that host your SaaS solution&#x27;s actual subsystems and workloads.
+
+This management group contains one or more child management groups. Each of the child management groups under **Landing Zones** represents a workload or subsystem *archetype*, with consistent policy and access requirements that should apply to all subscriptions. Reasons for using multiple archetypes include:
+
+* **Compliance:** If a subsystem of your SaaS product needs to be PCI-DSS compliant, consider creating a **PCI DSS** archetype child management group under **Landing Zones**. All Azure subscriptions that contain resources within the scope of PCI-DSS compliance should be placed within that management group.
+* **Tiers:** Consider creating separate landing zone archetypes for your SaaS solution&#x27;s *dedicated* tier customers and *free* tier customers. Each of the child management groups contains different Azure Policy settings. For example, the policies in the free tier might restrict deployments to only enable specific virtual machine SKUs, and the policies in the dedicated tier might require resources to be deployed into specific regions.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-076"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-070" hidden>
+<small>ANSWER 07 OF 20 &nbsp; / &nbsp; n-070</small>
+<h2>What should we use as our primary units of management?</h2>
+<div class="grid"><section><b>Assistant · abstained</b><p>NOT IN THE DOCS</p>
+<em>No cited passage</em></section>
+<section><b>Reference · August 2024</b><p>You should use subscriptions as units of management to scale and speed up app migrations and development.</p>
+<details><summary>Reference passage</summary><p>Use subscriptions as units of management, and scale to accelerate application migrations and new application development. Align subscriptions with business needs and priorities to support business areas and portfolio owners. Provide subscriptions to business units to support the design, development, and testing of new workloads and the migration of existing workloads.
+
+To help the organization operate effectively at scale, support a subscription with a suitable Management Group hierarchy. This hierarchy allows efficient subscription management and organization.
+
+&gt; Tip:
+&gt; For more information about subscription democratization, see the recent YouTube video Azure Landing Zones - How many subscriptions should I use in Azure?</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-070"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-012" hidden>
+<small>ANSWER 08 OF 20 &nbsp; / &nbsp; c-012</small>
+<h2>How should our pipeline authenticate to Azure for deployments without leaking credentials, should we keep secrets in Key Vault?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>- Authenticate the pipeline with Azure using **OpenID Connect**, which provides a temporary, credential‑free token for CI/CD deployments, eliminating the need to embed secrets in the pipeline [S2].  
+- If OpenID Connect isn’t available, use a **service principal** with the minimum required permissions, but still avoid hard‑coding its credentials [S2].  
+- Store any required secrets (e.g., passwords, certificates) in **Azure Key Vault** and reference them in the pipeline as variables, never hard‑coding them in code or configuration [S1].  
+- Use **managed identities** together with Key Vault to grant the pipeline access to secrets without exposing credentials, and apply RBAC to control both data‑plane and control‑plane access [S3][S4].</p>
+<details><summary>[S1] Cited passage</summary><p>Never hard-code secrets in code or auxiliary documentation in your repositories. Adversaries scan repositories, searching for exposed confidential data to exploit. Set up a secret store such as Azure Key Vault, and reference the store in Azure Pipelines to securely retrieve keys, secrets, or certificates. For more information, see Secure the pipeline and CI/CD workflow. You can also use Key Vault secrets in GitHub Actions workflows.</p></details><details><summary>[S2] Cited passage</summary><p>Consider the following recommendations when designing the identity and access management of your applications.
+
+#### OpenID Connect
+
+If your application team uses continuous integration and continuous delivery (CI/CD) pipelines to deploy applications programmatically, configure OpenID Connect authentication to your Azure services. OpenID Connect uses a temporary, credential-free token to authenticate to Azure services. For more information, see Workload identity federation.
+
+If OpenID Connect isn&#x27;t supported, create a service principal and assign the necessary permissions to allow infrastructure or application code to be deployed. For more information, see the training module, Authenticate your Azure deployment pipeline by using service principals.
+
+#### Attribute-based access control
+
+To further restrict access and prevent unauthorized access to data, use attribute-based access control (ABAC) where supported, for example with Azure Blob Storage.
+
+#### Virtual machine access
+
+Where possible, use Microsoft Entra ID identities to control access to Azure virtual machines. Use Microsoft Entra ID instead of local authentication to provide access to virtual machines, taking advantage of Microsoft Entra Conditional Access, audit logging, and Microsoft Entra multifactor authentication (MFA). This configuration reduces the risk of attackers exploiting insecure local authentication services. For more information, see Log into a Linux virtual machine in Azure by using Microsoft Entra ID and OpenSSH and Log into a Windows virtual machine in Azure using Microsoft Entra ID including passwordless.
+
+#### Microsoft identity platform
+
+- When developers build a cloud-native application, they should use the Microsoft identity platform for developers as the identity provider for their applications. The Microsoft identity platform provides an OpenID Connect standard-compliant authentication service that developers can use to authenticate several identity types including:
+
+  - Work or school accounts, provisioned through Microsoft Entra ID
+
+  - Personal Microsoft accounts (Skype, Xbox, Outlook.com)
+  - Social or local accounts, by using Microsoft Entra ID</p></details><details><summary>[S3] Cited passage</summary><p>- The Microsoft identity platform best practices and recommendations checklist provides guidance on effectively integrating the application with the Microsoft identity platform.
+
+#### Managed identities
+
+- To enable access between Azure resources that don&#x27;t need to use credentials, use managed identities.
+
+- You shouldn&#x27;t share credentials or managed identities among various environments or applications. For example, don&#x27;t use identities for production resources and also in dev/test resources, even for the same application. Create separate credentials for each instance of an application to reduce the likelihood of a compromised test instance affecting production data. Separate credentials also make it easier to revoke credentials when they&#x27;re no longer required.
+
+- When there&#x27;s a requirement to use managed identities at scale, use a user-assigned managed identity for each resource type in each region. This approach prevents a churn of identities. For example, Azure Monitor Agent requires a managed identity on monitored Azure VMs, which can cause Microsoft Entra ID to create (and delete) a substantial number of identities. You can create user-assigned managed identities once and share them across multiple VMs. Use Azure Policy to implement this recommendation.
+
+#### Key Vault
+
+- You can use Key Vault to manage the secrets, keys, certificates that applications use.
+  - To manage access to secrets (data plane) and for administrative access (control plane), use RBAC.
+
+  - To control application access to Key Vault, use managed identities.
+
+- You should use separate key vaults for each application environment (development, preproduction, production) in each region. Use RBAC to manage access to secrets, keys, and certificates (data plane operations) and access to Key Vault (control plane). Deploy key vaults that have application secrets into the application landing zones.
+
+#### Microsoft Entra application proxy</p></details><details><summary>[S4] Cited passage</summary><p>To help reduce the risk of unauthorized access to your applications, incorporate the following considerations into your design.
+
+- There are several authentication and authorization standards, like OAuth 2.0, OpenID Connect, JSON web tokens (JWTs), and SAML (Security Assertion Markup Language). Determine which authentication and authorization standards to use for your application.
+
+- When you request an application landing zone from the platform team, you can help ensure that they create the appropriate subscriptions by asking them the following questions:
+
+  - How will end users authenticate to and access the application?
+
+  - Who needs role-based access control (RBAC) permissions for resources and services that the application uses?
+  - Do existing built-in roles cover the RBAC access requirements for both control plane and data plane access, or do you need to create new custom roles?
+  - Did the platform team implement any compliance policies that might cause problems with the application?
+  - Which application components need to communicate with each other?
+  - Are there any requirements for accessing the shared resources, such as Microsoft Entra Domain Services, that are deployed in the platform landing zone?
+
+#### Azure Key Vault and managed identities
+
+- Security breaches of public cloud resources often originate from leaked credentials that are embedded in code or other text. You can use managed identities and Key Vault to implement programmatic access and help reduce the risk of credential theft.
+
+- If your application or workload requires a service to securely store credentials, you can use Key Vault to manage secrets, keys, and certificates.
+
+- To avoid having credentials in your code, you can use managed identities with Azure VMs to authenticate to any service that supports Microsoft Entra ID authentication. For more information, see Use managed identities for Azure resources on a VM to acquire an access token. </p></details></section>
+<section><b>Reference · August 2024</b><p>Use a service connection with limited access and never hard-code secrets; keep keys, secrets or certificates in a secret store such as Azure Key Vault and reference it from Azure Pipelines or GitHub Actions.</p>
+<details><summary>Reference passage</summary><p>Never hard-code secrets in code or auxiliary documentation in your repositories. Adversaries scan repositories, searching for exposed confidential data to exploit. Set up a secret store such as Azure Key Vault, and reference the store in Azure Pipelines to securely retrieve keys, secrets, or certificates. For more information, see Secure the pipeline and CI/CD workflow. You can also use Key Vault secrets in GitHub Actions workflows.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-012"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-080" hidden>
+<small>ANSWER 09 OF 20 &nbsp; / &nbsp; n-080</small>
+<h2>Where can I find an interactive version of the Azure setup guide?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>The interactive version of the Azure setup guide is available in the Azure portal — open the **Azure Quickstart Center**, choose the **Projects and guides** tab, and select **Azure Setup Guide** to follow the step‑by‑step instructions【S1】.</p>
+<details><summary>[S1] Cited passage</summary><p>&gt; Note:
+&gt; This guide provides a starting point for readiness guidance in the Cloud Adoption Framework. For an interactive experience, view this guide in the Azure portal. Go to the Azure Quickstart Center in the Azure portal, select the **Projects and guides** tab, then select **Azure Setup Guide** and follow the step-by-step instructions.
+
+Before you start building and deploying solutions by using Azure services, you need to prepare your environment. In this guide, we introduce features that help you organize resources, control costs, and secure and manage your organization. For more information, best practices, and considerations related to preparing your cloud environment, see the Cloud Adoption Framework&#x27;s readiness section.
+
+You&#x27;ll learn how to:
+
+&gt;
+&gt; - Organize resources: Set up a management hierarchy to consistently apply access control, policy, and compliance to groups of resources and use tagging to track related resources.
+&gt; - Manage access: Use Azure role-based access control to make sure that users only have the permissions they need.
+&gt; - Manage costs and billing: Identify your subscription type, understand how billing works, and learn how to control costs.
+&gt; - Plan for governance, security, and compliance: Enforce and automate policies and security settings that help you follow applicable legal requirements.
+&gt; - Use monitoring and reporting: Get visibility across resources to find and fix problems, optimize performance, and gain insight into customer behavior.
+&gt; - Stay current with Azure: Track product updates to enable a proactive approach to change management.
+
+**Next steps:**
+
+&gt; Organize your resources to simplify how you apply settings</p></details></section>
+<section><b>Reference · August 2024</b><p>You can find an interactive experience of the guide in the Azure portal by going to the Azure Quickstart Center, choosing the Projects and guides tab, and selecting Azure Setup Guide.</p>
+<details><summary>Reference passage</summary><p>&gt; Note:
+&gt; This guide provides a starting point for readiness guidance in the Cloud Adoption Framework. For an interactive experience, view this guide in the Azure portal. Go to the Azure Quickstart Center in the Azure portal, select the **Projects and guides** tab, then select **Azure Setup Guide** and follow the step-by-step instructions.
+
+Before you start building and deploying solutions by using Azure services, you need to prepare your environment. In this guide, we introduce features that help you organize resources, control costs, and secure and manage your organization. For more information, best practices, and considerations related to preparing your cloud environment, see the Cloud Adoption Framework&#x27;s readiness section.
+
+You&#x27;ll learn how to:
+
+&gt;
+&gt; - Organize resources: Set up a management hierarchy to consistently apply access control, policy, and compliance to groups of resources and use tagging to track related resources.
+&gt; - Manage access: Use Azure role-based access control to make sure that users only have the permissions they need.
+&gt; - Manage costs and billing: Identify your subscription type, understand how billing works, and learn how to control costs.
+&gt; - Plan for governance, security, and compliance: Enforce and automate policies and security settings that help you follow applicable legal requirements.
+&gt; - Use monitoring and reporting: Get visibility across resources to find and fix problems, optimize performance, and gain insight into customer behavior.
+&gt; - Stay current with Azure: Track product updates to enable a proactive approach to change management.
+
+**Next steps:**
+
+&gt; Organize your resources to simplify how you apply settings</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-080"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-041" hidden>
+<small>ANSWER 10 OF 20 &nbsp; / &nbsp; n-041</small>
+<h2>What role does an Azure subscription play regarding billing and legal terms?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>An Azure subscription is the vehicle for both the legal and billing relationship with Microsoft: it is tied to a specific Azure offer that defines the legal agreement (terms, conditions, and rate plan) and it holds the payment agreement that captures the payment method and generates the monthly bill for the resources you consume [S1].</p>
+<details><summary>[S1] Cited passage</summary><p>An Azure subscription serves several purposes, such as:
+
+- **A legal agreement.** Each subscription is associated with an Azure offer, like a free trial or pay-as-you-go. Each offer provides a specific rate plan, benefits, and associated terms and conditions. Choose an Azure offer when you create a subscription.
+- **A payment agreement.** When you create a subscription, you provide payment information for that subscription, such as a credit card number. Each month, the costs that incur by the resources deployed to the subscription are calculated and billed to that payment method.
+- **A boundary of scale.** Scale limits you define for a subscription. The subscription&#x27;s resources can&#x27;t exceed the set scale limits. For example, there&#x27;s a limit on the number of virtual machines that you can create in a single subscription.
+- **An administrative boundary.** A subscription can act as a boundary for administration, security, and policy. Azure also provides other mechanisms to meet these needs, such as management groups, resource groups, and Azure role-based access control.</p></details></section>
+<section><b>Reference · August 2024</b><p>An Azure subscription acts as both a legal agreement tied to a specific rate plan and terms, and a payment agreement where monthly costs are billed to the provided payment method.</p>
+<details><summary>Reference passage</summary><p>An Azure subscription serves several purposes, such as:
+
+- **A legal agreement.** Each subscription is associated with an Azure offer, like a free trial or pay-as-you-go. Each offer provides a specific rate plan, benefits, and associated terms and conditions. Choose an Azure offer when you create a subscription.
+- **A payment agreement.** When you create a subscription, you provide payment information for that subscription, such as a credit card number. Each month, the costs that incur by the resources deployed to the subscription are calculated and billed to that payment method.
+- **A boundary of scale.** Scale limits you define for a subscription. The subscription&#x27;s resources can&#x27;t exceed the set scale limits. For example, there&#x27;s a limit on the number of virtual machines that you can create in a single subscription.
+- **An administrative boundary.** A subscription can act as a boundary for administration, security, and policy. Azure also provides other mechanisms to meet these needs, such as management groups, resource groups, and Azure role-based access control.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-041"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-015" hidden>
+<small>ANSWER 11 OF 20 &nbsp; / &nbsp; c-015</small>
+<h2>For a canary landing zone used to test policy changes, how should the canary subscriptions be organized for billing?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>- Place the canary subscriptions in their own set under a separate Enterprise Agreement (EA) department and account, distinct from production subscriptions, so billing can be tracked independently【S2】.  
+- This separate EA department allows the canary subscriptions to be moved within the canary management‑group hierarchy as needed while keeping their costs isolated【S2】.</p>
+<details><summary>[S2] Cited passage</summary><p>1. Use separate Microsoft Entra service principals (SPNs) or Managed Service Identities (MSIs) that are granted permissions over the relevant production environment or canary environment management group hierarchy.
+   - This guidance follows the principle of least privilege (PoLP)
+2. Use separate folders within a git repository, branches, or repositories to hold the Infrastructure-as-Code for the production environment and canary environment Azure landing zones deployments.
+   - Using the relevant Microsoft Entra service principals (SPNs) or Managed Service Identities (MSIs) as part of the CI/CD pipelines depending on which hierarchy is being deployed.
+3. Implement git branch policies or security for the canary environment as you have in place for the production environment.
+   - Consider reducing the number of approvers and checks for the canary environment to fail-fast.
+4. Use the same Azure Pipelines or GitHub actions that use environment variables to change which hierarchy is being deployed. Another option is to clone the pipelines and amend the hard-coded settings to define which hierarchy is being deployed.
+   - Using Azure Pipelines DevOps templates or GitHub Actions Workflow Templates will help you adhere to the *don&#x27;t repeat yourself (DRY)* principle.
+5. Have a set of canary subscriptions under a separate EA department and account that can be moved around the canary management group hierarchy as needed.
+   - It might be beneficial to have a set of resources always deployed into the canary environment subscriptions.
+   - It might be helpful to have Infrastructure-as-Code templates such as ARM templates, Bicep, or Terraform, that create a set of resources that enable validation of changes in the canary environment.
+6. Send all Azure activity logs for all Azure subscriptions, including any canary environment subscriptions, to the production environment Azure Log Analytics workspace as per the Azure landing zones design recommendations.</p></details></section>
+<section><b>Reference · August 2024</b><p>Keep a set of canary subscriptions under a separate EA department and account so they can be moved around the canary management group hierarchy.</p>
+<details><summary>Reference passage</summary><p>1. Use separate Microsoft Entra service principals (SPNs) or Managed Service Identities (MSIs) that are granted permissions over the relevant production environment or canary environment management group hierarchy.
+   - This guidance follows the principle of least privilege (PoLP)
+2. Use separate folders within a git repository, branches, or repositories to hold the Infrastructure-as-Code for the production environment and canary environment Azure landing zones deployments.
+   - Using the relevant Microsoft Entra service principals (SPNs) or Managed Service Identities (MSIs) as part of the CI/CD pipelines depending on which hierarchy is being deployed.
+3. Implement git branch policies or security for the canary environment as you have in place for the production environment.
+   - Consider reducing the number of approvers and checks for the canary environment to fail-fast.
+4. Use the same Azure Pipelines or GitHub actions that use environment variables to change which hierarchy is being deployed. Another option is to clone the pipelines and amend the hard-coded settings to define which hierarchy is being deployed.
+   - Using Azure Pipelines DevOps templates or GitHub Actions Workflow Templates will help you adhere to the *don&#x27;t repeat yourself (DRY)* principle.
+5. Have a set of canary subscriptions under a separate EA department and account that can be moved around the canary management group hierarchy as needed.
+   - It might be beneficial to have a set of resources always deployed into the canary environment subscriptions.
+   - It might be helpful to have Infrastructure-as-Code templates such as ARM templates, Bicep, or Terraform, that create a set of resources that enable validation of changes in the canary environment.
+6. Send all Azure activity logs for all Azure subscriptions, including any canary environment subscriptions, to the production environment Azure Log Analytics workspace as per the Azure landing zones design recommendations.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-015"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-091" hidden>
+<small>ANSWER 12 OF 20 &nbsp; / &nbsp; n-091</small>
+<h2>When do we have to use Azure DevOps repos instead of GitHub?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>Use Azure DevOps repos when your code lives outside GitHub or you need a more centralized way to manage workflow templates and build pipelines for complex scenarios — in those cases adopt Azure Pipelines, which works best with Azure DevOps repositories [S1].</p>
+<details><summary>[S1] Cited passage</summary><p>| DevOps stage | Tools |
+| - | - |
+| Planning | Azure Boards provides a stable and scalable solution for planning, repository management, data visualization, and hierarchical work item organization. It integrates with GitHub, so you can link work items and GitHub commits. It also allows you to choose your ideal workflow, whether that&#x27;s a simple, out-of-the-box workflow or a custom workflow you build with the powerful and flexible Azure Boards customization engine. When you need to visualize your data, Azure Boards helps you easily build and configure custom dashboards and monitor progress throughout your project lifecycles. |
+| CI/ CD| Use the GitHub Enterprise (GHE) version of GitHub, which includes GitHub Repo and GitHub Advanced Security (GHAS). GHAS includes CodeQL, Code Scanning, Secret Scanning, and Dependency Review. GHE also offers Codespaces, a cloud IDE you can use to develop code and that can replace **Visual Studio Code**, which organizations usually include in full-stack Azure DevOps scenarios. You can use GitHub Actions to automate non-build workflows if your repositories are in GitHub. If you have more complex scenarios where you need to access code from outside of GitHub or require centralized management for workflow templates and build pipelines, adopt Azure Pipelines. For Azure Boards, you can integrate Azure Pipelines with GitHub repositories. To learn about integrating Azure DevOps and GitHub, see Work with Azure DevOps and GitHub. GitHub Packages is a software package service that allows you to host your own packages privately or publicly. GitHub offers container registry support for hosting Docker or OCI images. You need access tokens in order to publish, install, or delete packages and keep your package lifecycle management secure. To automate packages, you can integrate GitHub Packages with GitHub Actions, GitHub APIs, and webhooks to create DevOps workflows that include code, CI, and deployments all in one interface. |
+| Operations | GitHub Insights provides analytic reports based on data from your GitHub Enterprise Server instance to help you understand and improve your software delivery process. For Landing Zone diagnostics and management, use the Azure services recommended in the Full-stack Azure DevOps scenario.|
+| Collaboration and feedback | You can use GitHub Discussions to share questions, ideas, conversations, requests for comment (RFC), resource planning, and announcements. Use Azure Boards to easily build and configure custom dashboards and monitor progress throughout your project lifecycles. Adopt Microsoft Teams for a complete team collaboration experience.|</p></details></section>
+<section><b>Reference · August 2024</b><p>You must use Azure DevOps repositories when local data residency rules apply and GitHub Repos cannot satisfy them.</p>
+<details><summary>Reference passage</summary><p>- When implementing Continuous Integration (CI)/Continuous Delivery (CD), consider adopting a tool that supports:
+  - Version Control Systems. Everything in your project must be checked in to a single version control repository like Git: code, tests, database scripts, build and deployment scripts, and anything else needed to create, install, run and test your application.
+  - Branching strategy.
+  - Automated builds.
+- Note that your choice of repository is also influenced by data sovereignty/residency requirements. If you need your data to be hosted locally in country/region other than US, you&#x27;ll need Azure DevOps repositories when GitHub Repos can&#x27;t be used.
+- To minimize the amount of manual configuration required to provision resources, consider adopting Infrastructure as Code (IaC). IaC lets you apply software engineering practices like testing and versioning, which make infrastructure and deployments automated, consistent, and repeatable. Keep scripts and templates under source control like any other code you maintain.
+- Adopt code scanning tools to help you detect code defects as soon as possible. Include pre-deployment checks to validate and confirm changes before any deployment (Example: &quot;what-if&quot;) function.
+- CI/CD tools speed up the time to market for your product. Tools that allow you to parallelize tasks and take advantage of elastic scalability on cloud-hosted infrastructure enhance the performance of your CI/CD process.
+- Consider using CI/CD tool features that support the measure of DevOps performance. Dashboards and reporting can track aspects of your development process like lead time, cycle time, velocity of work, and so on.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-091"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-066" hidden>
+<small>ANSWER 13 OF 20 &nbsp; / &nbsp; n-066</small>
+<h2>What happens to private DNS zone records when someone removes a private endpoint?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>- When a private endpoint is deleted, the DNS records that were created for it in the private DNS zone are automatically removed. [S1][S5]</p>
+<details><summary>[S1] Cited passage</summary><p>8. After a few minutes, the `DeployIfNotExists` policy triggers. The subsequent `dnsZoneGroup` deployment then adds the required DNS records for the private endpoint in the centrally managed DNS zone.
+
+9. After you create the private endpoint, select it, and review its FQDN and private IP:
+
+10. Check the activity log for the resource group where the private endpoint was created. Or you can check the activity log of the private endpoint itself. You&#x27;ll notice that after a few minutes, a `DeployIfNotExist` policy action runs and that configures the DNS zone group on the private endpoint:
+
+11. If the central networking team goes to the `privatelink.blob.core.windows.net` private DNS zone, they&#x27;ll confirm that the DNS record is there for the private endpoint you created, and both the name and IP address match the values within the private endpoint.
+
+At this point, application teams can use the storage account through a private endpoint from any VNet in the hub and spoke network environment and from on-premises. The DNS record has been automatically recorded in the private DNS zone.
+
+If an application owner deletes the private endpoint, the corresponding records in the private DNS zone are automatically removed.</p></details><details><summary>[S5] Cited passage</summary><p>There are two conditions that must be true for application teams to create any required Azure PaaS resources in their subscription:
+
+- Central networking and/or central platform team must ensure that application teams can only deploy and access Azure PaaS services by way of private endpoints.
+- Central networking and/or central platform teams must ensure that when they create private endpoints, they set up how to handle the corresponding records. Set up the corresponding records such that they&#x27;re automatically created in the centralized private DNS zone that matches the service being created.
+- DNS records must follow the lifecycle of the private endpoint, in that, it&#x27;s automatically removed when the private endpoint is deleted.
+
+&gt; Note:
+&gt; If FQDNs in network rules based on DNS resolution is needed to be used in Azure Firewall and Firewall policy (This capability allows you to filter outbound traffic with any TCP/UDP protocol -including NTP, SSH, RDP, and more-). You must enable Azure Firewall DNS Proxy to use FQDNs in your network rules, then those spoke VNets are forced to change their DNS setting from custom DNS server to Azure Firewall DNS Proxy. Changing the DNS settings of a spoke VNet requires reboot of all VMs inside that VNet.
+
+The following sections describe how application teams enable these conditions by using Azure Policy. The example uses Azure Storage as the Azure service that application teams need to deploy. But the same principle applies to most Azure services that support Private Link.</p></details></section>
+<section><b>Reference · August 2024</b><p>When an application owner deletes the private endpoint, the matching records in the private DNS zone are automatically removed.</p>
+<details><summary>Reference passage</summary><p>8. After a few minutes, the `DeployIfNotExists` policy triggers. The subsequent `dnsZoneGroup` deployment then adds the required DNS records for the private endpoint in the centrally managed DNS zone.
+
+9. After you create the private endpoint, select it, and review its FQDN and private IP:
+
+10. Check the activity log for the resource group where the private endpoint was created. Or you can check the activity log of the private endpoint itself. You&#x27;ll notice that after a few minutes, a `DeployIfNotExist` policy action runs and that configures the DNS zone group on the private endpoint:
+
+11. If the central networking team goes to the `privatelink.blob.core.windows.net` private DNS zone, they&#x27;ll confirm that the DNS record is there for the private endpoint you created, and both the name and IP address match the values within the private endpoint.
+
+At this point, application teams can use the storage account through a private endpoint from any VNet in the hub and spoke network environment and from on-premises. The DNS record has been automatically recorded in the private DNS zone.
+
+If an application owner deletes the private endpoint, the corresponding records in the private DNS zone are automatically removed.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-066"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-006" hidden>
+<small>ANSWER 14 OF 20 &nbsp; / &nbsp; c-006</small>
+<h2>Should a typical enterprise use deployIfNotExists and Modify policies for landing zone governance, or are they only for niche cases?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>**A typical enterprise should adopt DeployIfNotExists (DINE) and Modify policies for landing‑zone governance, though they can be deferred in niche scenarios.**
+
+- DINE and Modify policies are included in the Azure landing‑zone reference implementation and help ensure subscriptions and resources remain compliant while removing operational burden as the environment scales【S5】.  
+- They are recommended as a core part of policy‑driven governance for Azure landing zones【S2】.  
+- Enterprises may choose to postpone or disable these policies when regulatory compliance, strict change‑control, lack of expertise, or a requirement that all resources be defined in IaC apply【S2】.</p>
+<details><summary>[S2] Cited passage</summary><p>All assigned policies help you and the landing zone owners remain compliant. No actual workload resources are deployed via DINE or Modify policies. We don&#x27;t recommend this either. For more information, see Should we use Azure Policy to deploy workloads?. Only auxiliary or supporting resources or settings are deployed or configured by these DINE policies.
+
+The Azure landing zones reference implementations use DINE Azure policies to help you achieve policy-driven governance within your Azure environment. But maybe you can&#x27;t use DINE or Modify policies, or you aren&#x27;t ready to enable this type of Azure policy effect because of:
+
+- Regulatory compliance policies, standards, or law restrictions.
+- Strict change control processes that require human approval for every action within your Azure environment.
+- Lack of expertise, experience, and understanding of how to manage and use DINE policies.
+- Organizational requirements that all workload resource configuration, including auxiliary resources, supporting resources, and settings, are defined in infrastructure as code (IaC) by the workload application teams.
+
+If you fit into the preceding examples or similar scenarios, this article helps you understand how to adopt the Azure landing zone conceptual architecture and adhere to its design principles. Although you won&#x27;t use certain policies initially, you can choose to gradually enable them in the future. The goal is to help you achieve policy-driven governance.
+
+&gt; Important:
+&gt; Throughout this article, you&#x27;ll see two possible values used for the enforcement mode terms:
+&gt;  
+&gt; - Disabled or DoNotEnforce
+&gt; - Enabled or Default
+&gt;  
+&gt; The Azure portal uses Disabled and Enabled for the enforcement mode. Azure Resource Manager (ARM) templates and other API interfaces use DoNotEnforce and Default for the same options.
+&gt;  
+&gt; For more information, see Enforcement mode.</p></details><details><summary>[S5] Cited passage</summary><p>DINE and Modify policies are part of the Azure landing zone reference implementations. They help you and your organization ensure your landing zones, which are also known as subscriptions, and the resources within them are compliant. These policies also remove the operational burden for platform and landing zone teams as your Azure environment scales.
+
+For example, consider a scenario where a new landing zone subscription is provisioned and placed in the &quot;corp&quot; management group. DINE and Modify policies then take the following actions for the landing zone subscription:
+
+- Enable Microsoft Defender for Cloud. Configure Defender for Cloud exports to the central Log Analytics workspace in the management subscription.
+- Enable Defender for Cloud for the different supported offerings based on the policy parameters configured on the policy assignment.
+- Configure the Azure Activity logs to be sent to the central Log Analytics workspace in the management subscription.
+- Configure the diagnostic settings for all resources to be sent to the central Log Analytics workspace in the management subscription.
+- Deploy the required Azure Monitor agents for virtual machines and Azure Virtual Machine Scale Sets, including Azure Arc connected servers. Connect them to the central Log Analytics workspace in the management subscription.
+
+&gt; Note:
+&gt; You can disable the preceding options at any time or during deployment of the Azure landing zone reference implementations.
+&gt;  
+&gt; The preceding list shows a subset of all the policies that are assigned as part of the Azure landing zone accelerator. For a full list of policies that can be assigned by the Azure landing zone reference implementation, see Policies included in Azure landing zones reference implementations.
+&gt;
+&gt; The Azure landing zones bicep repo is modular. The above default policies can be deployed with the ALZ Default Policy Assignments module.  </p></details></section>
+<section><b>Reference · August 2024</b><p>Review the section on why to use DINE and Modify before you decide whether they suit your environment. The caveat about most customers applies to the specific rollout scenario.</p>
+<details><summary>Reference passage</summary><p>The following diagram summarizes the suggested phased approach:
+
+1. Set the enforcement mode to `DoNotEnforce` on policy assignments:
+   - By using this feature, you can modify the assignments&#x27; behavior to effectively become an audit-only policy without modifying the underlying policy definition.
+   - This approach also allows you to do manual remediation tasks on noncompliant resources by using remediation tasks if you want to.
+1. Set the enforcement mode to `Default` on policy assignments to reenable DINE policy assignments&#x27; automatic remediation *on a reduced scope*:
+   - You can choose to use an entire environment, for example, the Sandbox management group.
+   - Or, you can use a noncritical workload subscription.
+1. Set the enforcement mode to `Default` on policy assignments on the remaining DINE policies across the entire Azure environment.
+
+Because of regulatory compliance restrictions, some customers can never move past phase 1. This isn&#x27;t an issue and is supported to remain in this state, if necessary. Other customers can progress to phases 2 and 3 to fully adopt DINE and Modify policies to assist with policy-driven governance for their Azure environment.
+
+&gt; Note:
+&gt; The scenario and approach outlined in this article isn&#x27;t intended for or recommended for the majority of customers. Review the section Why use DINE and Modify policies? before you decide whether these policies are suitable and required for your environment.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-006"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-029" hidden>
+<small>ANSWER 15 OF 20 &nbsp; / &nbsp; c-029</small>
+<h2>Which IaC languages and version control or pipeline platforms does the Microsoft-recommended landing zone accelerator support for deploying the platform landing zone?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>- The Microsoft‑recommended landing‑zone accelerator can be deployed with **Azure native Bicep modules** or with the **Terraform module** for Azure landing zones【S4】.  
+- Both options are intended to be run through a **CI/CD pipeline** that automates the IaC deployment process【S1】.  
+- The pipeline code is typically stored in and triggered from common version‑control platforms such as **Azure DevOps or GitHub**, which provide the developer tooling for multi‑tenant deployments【S5】.</p>
+<details><summary>[S1] Cited passage</summary><p>- Adopt an IaC approach to deploying, managing, governing, and supporting Azure landing zone deployments.
+
+- Use Azure native tools for IaC in the following scenarios:
+
+  - You want to use only Azure native tools. Your organization might have prior ARM or Bicep template deployment experience.
+
+  - Your organization wants to have immediate support for all preview and GA versions of Azure services.
+
+- Use non-native tools for IaC in the following scenarios:
+
+  - Your organization currently uses Terraform to deploy infrastructure to other clouds like AWS or GCP.
+
+  - Your organization doesn&#x27;t need to have immediate support for all preview and GA versions of Azure services.
+
+- Use reusable IaC modules to avoid repetitive work. You can share modules across your organization to deploy multiple projects or workloads and manage less complex code.
+
+- Publish and use IaC modules from public registries in the following scenarios:
+
+  - You want to use modules for Azure Landing Zone already published to public registries. For more information, see Azure landing zones Terraform module.
+
+  - You want to use modules that are maintained, updated, and supported by Microsoft, Terraform, or other module providers.
+    - Make sure you check the support statement from any module provider you evaluate.
+
+- Publish and use IaC modules from private registries or version control systems in the following scenarios:
+
+  - You want to create your own modules based on your organizational requirements.
+
+  - You want to have full control of all features and maintain, update, and publish new versions of modules.
+
+- Use a CI/CD pipeline to deploy IaC artifacts and ensure the quality of your deployment and Azure environments.</p></details><details><summary>[S4] Cited passage</summary><p>| Implementation option | Description | Deployment instructions |
+|---|---|---|
+| Enterprise-scale foundation | Enterprise-ready platform foundation with all the necessary shared services to support the full IT portfolio, where connectivity can be added later as needed.    Design principles   Design areas | [![Dta-button]][DTA-WingTip]  Readme: foundation  Readme: Network topology (Virtual WAN)  Readme: Network topology (hub-spoke) |
+| Azure landing zones modular|Modular approach using Bicep for deploying the core platform capabilities. | Readme: Bicep modules
+| Enterprise-scale for small enterprises| This reference implementation is meant for organizations that don&#x27;t have a large IT team and do not require fine grained administration delegation models. | [![Dta-button]][DTA-small-enterprises] Readme |
+| Enterprise-scale for Azure Government|Reference implementation that can be deployed to Azure Government Cloud. | [![Dta-button]][DTA-AzureGov]  Readme|
+| CAF enterprise-scale landing zone (Azure China 21Vianet regions) | Reference implementation that can be deployed to Azure clouds in China. | [![Dta-button]][DTA-21Vianet]   Deploy |
+| Azure landing zones Terraform module | Deploys an enterprise-ready platform foundation using Terraform. Use this option when managing your platform using Terraform and need to accelerate delivery of the recommended resource hierarchy and governance model. Shared services, network connectivity, and application workloads can be integrated into your deployment or managed independently. |Readme |
+| Microsoft Cloud for Sovereignty | A sovereign landing zone uses the same code base as the Azure landing zone Bicep approach but has more orchestration and deployment automation capabilities. It also has Azure Policy initiatives and assignments to help meet sovereignty requirements for public-sector customers, partners, and independent software vendors (ISVs). | Readme |</p></details><details><summary>[S5] Cited passage</summary><p>When you use a centralized pipeline, you might need to build a small mapping table that contains data correlating the Microsoft Entra tenants and other metadata, such as the environment, associated subscriptions, organization name, and identity object ID used for authentication and authorization. This data can be called on during the run of the pipeline in a step that uses some logic and conditions to control which Microsoft Entra tenant it&#x27;s deployed to and with which identities. The data can be stored in services, such as Azure Cosmos DB or Azure Table storage.
+
+When you handle multiple environments, such as development, test, or production, they can be controlled in the same way by using the same, or separate, application registrations and enterprise applications with pipelines.
+
+You might decide to have separate pipelines for each Microsoft Entra tenant or use a single pipeline. The choice is yours based on your requirements.
+
+&gt; Note:
+&gt; Azure Lighthouse works similar to this approach, but Azure Lighthouse doesn&#x27;t allow the assignment of the RBAC owner, user access administrator, and roles with DataActions permissions. For more information, see Role support for Azure Lighthouse.
+&gt;
+&gt; The owner and user access roles are typically required in all Azure landing zone deployment scenarios. This requirement removes Azure Lighthouse as an option for the entire platform automation deployment aspect of Azure landing zones, but it&#x27;s still useful in some scenarios. For more information, see Azure Lighthouse usage in ALZ multi-tenant.
+
+#### Identities for platform administrators and developers - Approach 2
+
+In this approach, platform administrators and developers usually only need access to the managing Microsoft Entra tenant. This access grants them access to the developer tooling, like GitHub or Azure DevOps, that all tenants are deployed to and operated from.</p></details></section>
+<section><b>Reference · August 2024</b><p>The recommended Azure landing zone accelerator uses Infrastructure-as-Code based on Azure Resource Manager templates, and your organization needs skills in ARM templates and GitHub.</p>
+<details><summary>Reference passage</summary><p>There are two primary approaches. The choice will depend on how fast your teams can develop the required skills.
+
+- **Start with the Azure landing zone accelerator:** If your business requirements call for a rich initial implementation of landing zones with fully integrated governance, security, and operations from the start. If you need to, you can modify using Infrastructure-as-Code (IaC) to set up and configure an environment per your requirements. For IaC, your organization will require skills in Azure Resource Manager templates and GitHub.
+
+- **Customize:** If it&#x27;s more important to build your environment to meet specific requirements, or develop internal skills. In this approach, focus on the basic landing zones considerations required to start cloud adoption. All technical and business requirements are considered complete when your environment configuration aligns with Azure landing zone conceptual architecture. You can then focus on enhancing your landing zone.
+
+&gt; Important:
+&gt; Of the two approaches, the Azure landing zone accelerator is recommended because it&#x27;s the quickest way to achieve a scaled-out and mature environment.
+&gt;
+&gt; (https://aka.ms/caf/ready/accelerator)
+
+Beside the use of the Azure landing zone accelerator, there are use cases where organizations have specific business or technical requirements. For those cases, some customization might be needed.
+
+To address the customization use cases, consider the implementation options given in this article. The options are intended for users with strong skills in technologies such as Azure Resource Manager, Azure Policy, DevOps tools, and third-party deployment tools. Those technologies are required for a solid foundation on which to build a landing zone.
+
+&gt; Caution:
+&gt; The best practices used for customization will ultimately be aligned with the Azure landing zone. However, there&#x27;s added investment in time and effort which might be justified to fit specific business requirements.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-029"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-068" hidden>
+<small>ANSWER 16 OF 20 &nbsp; / &nbsp; n-068</small>
+<h2>Why should we use groups instead of individual users for Azure access?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>- Using groups simplifies maintenance of access policies, provides consistent access management across teams, and reduces configuration errors [S1][S2].  
+- Assigning roles to groups (instead of users) minimizes the number of role assignments, which helps stay within subscription limits [S4][S5].  
+- Group‑based assignments ensure that permissions automatically follow users when they join, leave, or move between teams, preventing lingering privileges [S5].  
+- Managing group membership through entitlement or identity governance tools adds approval and auditing workflows, improving security [S4].</p>
+<details><summary>[S1] Cited passage</summary><p>Managing who can access your Azure resources and subscriptions is an important part of your Azure governance strategy. Assigning group-based access rights and privileges is also a good practice. Dealing with groups instead of individual users simplifies maintenance of access policies, provides consistent access management across teams, and reduces configuration errors. Azure role-based access control (Azure RBAC) is the primary method of managing access in Azure.
+
+Azure RBAC lets you manage access of your resources in Azure. It helps you manage who has access to Azure resources, what they can do with those resources, and what scopes they can access.
+
+When you plan your access control strategy, grant users the least privilege required to get their work done. The following image shows a suggested pattern for assigning Azure RBAC.
+
+When you plan your access control methodology, try to work with people in your organization. We recommend that you work with people in security and compliance, IT administration, and enterprise architecture.
+
+The Cloud Adoption Framework offers more guidance on using Azure role-based access control in your cloud adoption efforts.</p></details><details><summary>[S2] Cited passage</summary><p>Group-based access rights and privileges are a good practice. Dealing with groups rather than individual users simplifies maintenance of access policies, provides consistent access management across teams, and reduces configuration errors. Assigning users to and removing users from appropriate groups helps keep current the privileges of a specific user. Azure role-based access control (Azure RBAC) offers fine-grained access management for resources organized around user roles.
+
+For an overview of recommended Azure RBAC practices as part of an identity and security strategy, see Azure identity management and access control security best practices.</p></details><details><summary>[S4] Cited passage</summary><p>- To make role assignments more manageable, don&#x27;t assign roles directly to users. Instead, assign roles to groups to help minimize the number of role assignments, which has a limit for each subscription.
+  - Use Microsoft Entra PIM for groups to apply just-in-time administrative access controls to privileged users. Consider controlling group membership with entitlement management. You can use the entitlement management feature to add approval and auditing workflows to group membership operations and help ensure that administrative group members aren&#x27;t unnecessarily added or removed.
+  - When you grant access to resources, use Microsoft Entra-only groups for Azure control-plane resources. Both Entra-only users and groups, and those synchronized from on-premises using Microsoft Entra Connect, can be added to an Entra-only group. Add on-premises groups to the Microsoft Entra-only group if a group management system is already in place. Using Entra-only groups helps protect the cloud control plane from unauthorized modification of on-premises directory services. Note that *Microsoft Entra-only* is also known as *cloud only*.
+
+- Create emergency-access accounts, or break-glass accounts, to avoid accidentally being locked out of your Microsoft Entra ID organization. Emergency-access accounts are highly privileged and are only assigned to specific individuals. Store the credentials for the accounts securely, monitor their use, and test them regularly to ensure that you can use them if there&#x27;s a disaster.
+
+  For more information, see Secure access practices for administrators in Microsoft Entra ID.</p></details><details><summary>[S5] Cited passage</summary><p>- Assign roles to groups, not to users. This approach helps to ensure that users have the correct permissions when they join or leave your organization. It also helps to ensure that users have the correct permissions when they move between teams. For example, if a user moves from the network team to the security team, you should remove them from the network group and add them to the security group. If you assign a role directly to a user, they retain the role after moving to a different team. Use ID Governance to manage group membership rather than manually adding and removing group members.
+- Maintain separate security configurations for different environments of the same application, such as dev/test and production. Create separate groups and role assignments for each environment. Don&#x27;t share managed identities or service principals across environments. Treat each environment as a separate landing zone. This approach helps to ensure isolation between dev/test and production, and standardizes the process of moving application deployments between environments. If the same individual requires access to several landing zones, you should assign them to the appropriate groups in each landing zone.
+- Consider whether platform administrators require permissions on application landing zones. If so, use Microsoft Entra PIM to control access to those resources, and assign the least-privileged permissions required. For example, a platform administrator might require access to a specific application landing zone to troubleshoot an issue but shouldn&#x27;t have routine access to the application data or code. In this case, the platform administrator can request access to the application. A privileged role administrator approves the request, and the platform administrator is granted the required permissions for the specified time period. This approach helps enforce separation of duties and protects application landing zones from accidental or malicious misconfiguration.
+- When you delegate administrative responsibility to others, such as application teams, consider whether they require the full set of privileges or only a subset. Follow the principle of least privilege. For example, you might assign the User Access Administrator or RBAC Administrator roles to a user who needs to manage access to Azure resources but not manage the resources themselves. To restrict the identities, identity types, and roles to which they can delegate and assign Azure RBAC assignments to, use delegated role assignments with conditions. Conditions enable application teams to manage their own security principals within the constraints that the platform team sets. More privileged role assignments require escalation to the platform team.
+- The following table shows an example role assignment structure for an Azure landing zone environment. It provides a balance between security and ease of administration. You can adapt the structure to suit your organization&#x27;s requirements. You can assign the same individual to multiple groups, depending on their role within the organization. But you should apply the RBAC assignments to a specific group within a specific landing zone.</p></details></section>
+<section><b>Reference · August 2024</b><p>Using groups simplifies access policy maintenance, ensures consistent team access management, and minimizes configuration mistakes.</p>
+<details><summary>Reference passage</summary><p>Managing who can access your Azure resources and subscriptions is an important part of your Azure governance strategy. Assigning group-based access rights and privileges is also a good practice. Dealing with groups instead of individual users simplifies maintenance of access policies, provides consistent access management across teams, and reduces configuration errors. Azure role-based access control (Azure RBAC) is the primary method of managing access in Azure.
+
+Azure RBAC lets you manage access of your resources in Azure. It helps you manage who has access to Azure resources, what they can do with those resources, and what scopes they can access.
+
+When you plan your access control strategy, grant users the least privilege required to get their work done. The following image shows a suggested pattern for assigning Azure RBAC.
+
+When you plan your access control methodology, try to work with people in your organization. We recommend that you work with people in security and compliance, IT administration, and enterprise architecture.
+
+The Cloud Adoption Framework offers more guidance on using Azure role-based access control in your cloud adoption efforts.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-068"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-016" hidden>
+<small>ANSWER 17 OF 20 &nbsp; / &nbsp; c-016</small>
+<h2>Which Azure region should we pick for our primary landing zone workloads, and what should drive that choice?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>**Pick a *recommended* Azure region for your primary landing‑zone workloads.**  
+- Recommended regions usually have **higher capacity**, helping support long‑term growth [S1].  
+- They tend to offer **lower costs** for many services, reducing your overall bill [S1].  
+- They receive **early access to new offerings** (e.g., AI, GPU resources) [S1].  
+- While the landing‑zone architecture is region‑agnostic, you must still specify a region for deployment metadata and regional resources [S5].  
+- Use these factors—capacity, cost, and service availability—to drive the region selection. [S1][S5]</p>
+<details><summary>[S1] Cited passage</summary><p>Azure offers two types of regions:
+
+- *Recommended* regions are suitable for most workloads.
+- *Alternate* regions aren&#x27;t optimized for primary workloads. Instead, alternate regions are available only for backup or failover, or only for customers with a company presence within a defined country/region.
+
+When deciding on a region, it&#x27;s a good idea to select a recommended region if you can, because of the following benefits:
+- **Recommended regions typically have higher capacity**. Because of the larger capacity, recommended regions can often support your long-term growth better than alternate regions can.
+- **Lower costs**. Many recommended regions provide lower costs for a range of Azure services. By using recommended regions, you might reduce your overall Azure bill.
+- **Gain early access to the latest offerings.** For example, AI capabilities and GPU resources are typically available in recommended regions sooner than in other regions.  
+
+Microsoft regularly reassesses the regions that we recommend. To take advantage of the benefits of newly recommended regions, consider adopting a multi-region strategy. This strategy helps to ensure you&#x27;re ready to use more regions for your own workloads.
+
+The services that you can deploy in a region depend on the region&#x27;s type, among other factors. For more information, see the following resources:
+
+- Available services by region types and service categories
+- Products available by region
+
+Some regions are reserved for customers who need disaster recovery within their country/region. To request access to these reserved access regions, create a new support request.</p></details><details><summary>[S5] Cited passage</summary><p>This article explains how landing zones use Azure regions. The Azure landing zone architecture is region-agnostic, but you need to specify Azure regions to deploy your Azure landing zone architecture. The following guidance describes how to add a region to an existing landing zone and also provides considerations for when you migrate your Azure estate to a different region.
+
+In some situations, you should deploy applications into multiple Azure regions to support your high availability and disaster recovery business requirements. You might not have an immediate need for multi-region applications, but you should design your Azure landing zone platform to support multiple regions, especially for connectivity, identity, and management services. Ensure that you can quickly enable and support multi-region application landing zones.
+
+For more information, see Select Azure regions.</p></details></section>
+<section><b>Reference · August 2024</b><p>Prefer a recommended region over an alternate region: recommended regions typically have higher capacity, lower costs and earlier access to offerings like AI and GPU. Alternate regions are meant for backup or failover.</p>
+<details><summary>Reference passage</summary><p>Azure offers two types of regions:
+
+- *Recommended* regions are suitable for most workloads.
+- *Alternate* regions aren&#x27;t optimized for primary workloads. Instead, alternate regions are available only for backup or failover, or only for customers with a company presence within a defined country/region.
+
+When deciding on a region, it&#x27;s a good idea to select a recommended region if you can, because of the following benefits:
+- **Recommended regions typically have higher capacity**. Because of the larger capacity, recommended regions can often support your long-term growth better than alternate regions can.
+- **Lower costs**. Many recommended regions provide lower costs for a range of Azure services. By using recommended regions, you might reduce your overall Azure bill.
+- **Gain early access to the latest offerings.** For example, AI capabilities and GPU resources are typically available in recommended regions sooner than in other regions.  
+
+Microsoft regularly reassesses the regions that we recommend. To take advantage of the benefits of newly recommended regions, consider adopting a multi-region strategy. This strategy helps to ensure you&#x27;re ready to use more regions for your own workloads.
+
+The services that you can deploy in a region depend on the region&#x27;s type, among other factors. For more information, see the following resources:
+
+- Available services by region types and service categories
+- Products available by region
+
+Some regions are reserved for customers who need disaster recovery within their country/region. To request access to these reserved access regions, create a new support request.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-016"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-088" hidden>
+<small>ANSWER 18 OF 20 &nbsp; / &nbsp; n-088</small>
+<h2>How do key vault access policies handle permissions for individual secrets?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>Key Vault access policies grant permissions at the vault level, not at the level of individual secrets; they cannot assign object‑specific permissions for a particular secret (or key or certificate) [S1].</p>
+<details><summary>[S1] Cited passage</summary><p>- Set subscription and scale limits as they apply to Azure Key Vault.
+
+   Key Vault has transaction limits for keys and secrets. To throttle transactions per vault for a certain period of time, see Azure limits.
+
+   Key Vault serves a security boundary because access permissions for keys, secrets, and certificates are at the vault level. Key Vault access policy assignments grant permissions separately to keys, secrets, or certificates. They don&#x27;t support granular, object-level permissions like a specific key, secret, or certificate key management.
+
+- Isolate application-specific and workload-specific secrets and shared secrets, as necessary, to control access.
+
+- Optimize Premium SKUs where HSM-protected (Hardware Security Module) keys are required.
+
+   Underlying HSMs are FIPS 140-2 Level 2 compliant. Manage Azure dedicated HSM for FIPS 140-2 Level 3 compliance by considering the supported scenarios.
+
+- Manage key rotation and secret expiration.
+
+- Use Key Vault certificates to manage certificate procurement and signing. Set alerting, notifications, and automated certificate renewals.
+
+- Set disaster recovery requirements for keys, certificates, and secrets.
+
+- Set Key Vault service replication and failover capabilities. Set availability and redundancy.
+
+- Monitor key, certificate, and secret usage.
+
+  Detect unauthorized access by using a key vault or Azure Monitor Log Analytics workspace. For more information, see Monitoring and alerting for Azure Key Vault.
+
+- Delegate Key Vault instantiation and privileged access. For more information, see Azure Key Vault security.
+
+- Set requirements for using customer-managed keys for native encryption mechanisms, such as Azure Storage encryption:
+
+  - Customer-managed keys
+  - Whole-disk encryption for virtual machines (VMs)
+  - Data-in-transit encryption
+  - Data-at-rest encryption</p></details></section>
+<section><b>Reference · August 2024</b><p>Access policy assignments grant permissions separately to keys, secrets, or certificates, but they do not support granular, object-level permissions for a specific key, secret, or certificate.</p>
+<details><summary>Reference passage</summary><p>- Set subscription and scale limits as they apply to Azure Key Vault.
+
+   Key Vault has transaction limits for keys and secrets. To throttle transactions per vault for a certain period of time, see Azure limits.
+
+   Key Vault serves a security boundary because access permissions for keys, secrets, and certificates are at the vault level. Key Vault access policy assignments grant permissions separately to keys, secrets, or certificates. They don&#x27;t support granular, object-level permissions like a specific key, secret, or certificate key management.
+
+- Isolate application-specific and workload-specific secrets and shared secrets, as necessary, to control access.
+
+- Optimize Premium SKUs where HSM-protected (Hardware Security Module) keys are required.
+
+   Underlying HSMs are FIPS 140-2 Level 2 compliant. Manage Azure dedicated HSM for FIPS 140-2 Level 3 compliance by considering the supported scenarios.
+
+- Manage key rotation and secret expiration.
+
+- Use Key Vault certificates to manage certificate procurement and signing. Set alerting, notifications, and automated certificate renewals.
+
+- Set disaster recovery requirements for keys, certificates, and secrets.
+
+- Set Key Vault service replication and failover capabilities. Set availability and redundancy.
+
+- Monitor key, certificate, and secret usage.
+
+  Detect unauthorized access by using a key vault or Azure Monitor Log Analytics workspace. For more information, see Monitoring and alerting for Azure Key Vault.
+
+- Delegate Key Vault instantiation and privileged access. For more information, see Azure Key Vault security.
+
+- Set requirements for using customer-managed keys for native encryption mechanisms, such as Azure Storage encryption:
+
+  - Customer-managed keys
+  - Whole-disk encryption for virtual machines (VMs)
+  - Data-in-transit encryption
+  - Data-at-rest encryption</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-088"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="n-077" hidden>
+<small>ANSWER 19 OF 20 &nbsp; / &nbsp; n-077</small>
+<h2>Can application security groups protect resources across different virtual networks?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>No – application security groups do not span or provide protection across virtual networks【S1】.</p>
+<details><summary>[S1] Cited passage</summary><p>This section explores key recommendations to deliver highly secure internal network segmentation within a landing zone to drive a network zero-trust implementation.
+
+**Design considerations:**
+
+- The zero-trust model assumes a breached state and verifies each request as though it originates from an uncontrolled network.
+
+- An advanced zero-trust network implementation employs fully distributed ingress/egress cloud micro-perimeters and deeper micro-segmentation.
+
+- Network security groups (NSG) can use Azure service tags to facilitate connectivity to Azure PaaS services.
+
+- Application security groups (ASG) don&#x27;t span or provide protection across virtual networks.
+
+- NSG flow logs are now supported through Azure Resource Manager templates.
+
+**Design recommendations:**
+
+- Delegate subnet creation to the landing zone owner. This will enable them to define how to segment workloads across subnets (for example, a single large subnet, multitier application, or network-injected application). The platform team can use Azure Policy to ensure that an NSG with specific rules (such as deny inbound SSH or RDP from internet, or allow/block traffic across landing zones) is always associated with subnets that have deny-only policies.
+
+- Use NSGs to help protect traffic across subnets, as well as east/west traffic across the platform (traffic between landing zones).
+
+- The application team should use application security groups at the subnet-level NSGs to help protect multitier VMs within the landing zone.
+
+- Use NSGs and application security groups to micro-segment traffic within the landing zone and avoid using a central NVA to filter traffic flows.
+
+- Enable NSG flow logs and feed them into Traffic Analytics to gain insights into internal and external traffic flows. Flow logs should be enabled on all critical VNets/subnets in your subscription as an audit-ability and security best practice.
+
+- Use NSGs to selectively allow connectivity between landing zones.</p></details></section>
+<section><b>Reference · August 2024</b><p>No, application security groups do not span or provide protection across virtual networks.</p>
+<details><summary>Reference passage</summary><p>This section explores key recommendations to deliver highly secure internal network segmentation within a landing zone to drive a network zero-trust implementation.
+
+**Design considerations:**
+
+- The zero-trust model assumes a breached state and verifies each request as though it originates from an uncontrolled network.
+
+- An advanced zero-trust network implementation employs fully distributed ingress/egress cloud micro-perimeters and deeper micro-segmentation.
+
+- Network security groups (NSG) can use Azure service tags to facilitate connectivity to Azure PaaS services.
+
+- Application security groups (ASG) don&#x27;t span or provide protection across virtual networks.
+
+- NSG flow logs are now supported through Azure Resource Manager templates.
+
+**Design recommendations:**
+
+- Delegate subnet creation to the landing zone owner. This will enable them to define how to segment workloads across subnets (for example, a single large subnet, multitier application, or network-injected application). The platform team can use Azure Policy to ensure that an NSG with specific rules (such as deny inbound SSH or RDP from internet, or allow/block traffic across landing zones) is always associated with subnets that have deny-only policies.
+
+- Use NSGs to help protect traffic across subnets, as well as east/west traffic across the platform (traffic between landing zones).
+
+- The application team should use application security groups at the subnet-level NSGs to help protect multitier VMs within the landing zone.
+
+- Use NSGs and application security groups to micro-segment traffic within the landing zone and avoid using a central NVA to filter traffic flows.
+
+- Enable NSG flow logs and feed them into Traffic Analytics to gain insights into internal and external traffic flows. Flow logs should be enabled on all critical VNets/subnets in your subscription as an audit-ability and security best practice.
+
+- Use NSGs to selectively allow connectivity between landing zones.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for n-077"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article><article data-id="c-030" hidden>
+<small>ANSWER 20 OF 20 &nbsp; / &nbsp; c-030</small>
+<h2>Which Terraform implementation should we consult to migrate custom landing zone policies to built-in policies?</h2>
+<div class="grid"><section><b>Assistant · answered</b><p>Consult the **Azure Landing Zone Terraform module** implementation for guidance on migrating custom policies to built‑in policies【S3】. The module includes specific update and migration steps for breaking changes, with version‑specific upgrade guidance provided at the bottom of the page【S5】.</p>
+<details><summary>[S3] Cited passage</summary><p>If you&#x27;re using the Azure landing zone Terraform module to manage your Azure landing zone deployment, this section references resources on how to migrate Azure landing zone custom policies and initiatives to Azure built-in policies.</p></details><details><summary>[S5] Cited passage</summary><p>The Azure landing zone Terraform module provides update guidance when deploying breaking changes. Follow the upgrade guidance available for your specific version here at the bottom of the page.</p></details></section>
+<section><b>Reference · August 2024</b><p>Consult the Azure landing zone Terraform module for policy migration resources.</p>
+<details><summary>Reference passage</summary><p>Over time, Azure landing zone custom policies and policy initiatives might be deprecated or superseded by Azure built-in policies. If so, they should be removed or migrated. This article describes how to migrate Azure landing zone custom policies and policy initiatives to Azure built-in policies.
+
+The guidance in this document describes the manual, high-level steps for your policies migration. It also provides references on how to process implementations managed through the Azure landing zone Terraform module or ALZ-Bicep.
+
+The following infographic shows the update process flow.</p></details></section></div>
+<textarea placeholder="Optional note" aria-label="Note for c-030"></textarea>
+<div class="actions"><button data-v="pass">Pass</button><button data-v="fail">Fail</button></div>
+</article>
+<footer><button id="back">Previous</button><button id="next">Next</button><button id="copy">Copy verdicts</button><button id="download">Download JSON</button></footer>
+<output aria-live="polite" id="msg"></output>
+<script>
+const get=id=>document.getElementById(id),cards=[...document.querySelectorAll('article')],key='m3-0e23f7639646ed27';
+let data={},index=0;
+try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{get('msg').textContent='Browser storage unavailable. Export before closing.'}
+const rows=()=>cards.map(c=>({id:c.dataset.id,...data[c.dataset.id]}));
+function render(){
+ const done=rows().filter(r=>r.verdict).length;
+ get('count').textContent=done+' / '+cards.length+' reviewed';
+ get('progress').max=cards.length;get('progress').value=done;
+ get('back').disabled=index===0;get('next').disabled=index===cards.length-1;
+ cards.forEach((c,i)=>{c.hidden=i!==index;const r=data[c.dataset.id]||{};
+ c.querySelector('textarea').value=r.note||'';
+ c.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(r.verdict===b.dataset.v)))});
+}
+function save(id,value){
+ data[id]={...data[id],...value};
+ try{localStorage.setItem(key,JSON.stringify(data));get('msg').textContent='Saved in this browser. Copy verdicts when finished.'}
+ catch{get('msg').textContent='Browser storage unavailable. Export before closing.'}
+}
+cards.forEach(c=>{
+ c.querySelector('textarea').oninput=e=>save(c.dataset.id,{note:e.target.value});
+ c.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{save(c.dataset.id,{verdict:b.dataset.v});render()})
+});
+get('back').onclick=()=>{index--;render()};get('next').onclick=()=>{index++;render()};
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(rows()));get('msg').textContent='Copied. Paste the verdicts into chat.'}catch{get('msg').textContent='Copy blocked. Use Download JSON.'}};
+get('download').onclick=()=>{const a=document.createElement('a');a.download=key+'.json';
+a.href=URL.createObjectURL(new Blob([JSON.stringify(rows())],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+index=Math.max(0,rows().findIndex(r=>!r.verdict));render()
+</script></html>

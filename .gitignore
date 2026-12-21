@@ -10,3 +10,6 @@ data/raw/
 artifacts/
 storage/
 .DS_Store
+
+# Generated monitoring UI. Rebuild from the committed traffic replay.
+reports/traffic-drift.html

@@ -179,3 +179,181 @@ def scoring_check() -> None:
     click.echo({s: report[s] for s in "AB"})
     if any(report[s]["reference_misses"] for s in "AB"):
         raise click.ClickException("Reference scoring mismatch")
+
+
+@main.command("baseline-search")
+def baseline_search() -> None:
+    """Run the pinned retriever on snapshot A without hosted model calls."""
+    from llm_evals import baseline
+
+    click.echo(baseline.search())
+
+
+@main.command("baseline-sample")
+def baseline_sample() -> None:
+    """Generate the M3 owner sample with the configured cached free providers."""
+    from llm_evals import baseline
+
+    baseline.answers()
+
+
+@main.command("answer-review")
+def answer_review() -> None:
+    """Create a local blind, exportable answer review."""
+    from llm_evals import answer_review as page
+
+    click.echo(page.write())
+
+
+@main.command("judge-check")
+@click.argument("labels", type=click.File("r"))
+def judge_check(labels) -> None:
+    """Compare the independent judge to exported owner decisions."""
+    from llm_evals import grader
+
+    click.echo(grader.validate(json.load(labels)))
+
+
+@main.command("baseline-launch")
+def baseline_launch() -> None:
+    """Resume the full M3 baseline and report rules-based launch metrics."""
+    from llm_evals import baseline
+
+    click.echo(baseline.answers(full=True))
+
+
+@main.command("judge-launch")
+def judge_launch() -> None:
+    """Score claim support on the completed baseline using the validated judge."""
+    from llm_evals import grader
+
+    click.echo(grader.launch_faithfulness())
+
+
+@main.command("launch-decision")
+def launch_decision() -> None:
+    """Summarize M3 launch checks from the existing run files."""
+    from llm_evals import launch_report
+
+    click.echo(json.dumps(launch_report.report(), indent=2))
+
+
+@main.command("fact-validate")
+def fact_validate() -> None:
+    """Check the separate versioned fact scorer against held-out examples."""
+    from llm_evals import fact_eval
+
+    result = fact_eval.validate()
+    click.echo(result)
+    if not result["passes"]:
+        raise click.ClickException("Fact scorer did not pass validation")
+
+
+@main.command("fact-rescore")
+def fact_rescore() -> None:
+    """Apply the validated fact scorer to the saved launch answers."""
+    from llm_evals import fact_eval
+
+    click.echo(fact_eval.score_launch())
+
+
+@main.command("fault-drill")
+def fault_drill() -> None:
+    """Replay the scripted fault library and blind component classifier."""
+    from llm_evals import faults
+
+    result = faults.run()
+    click.echo({key: result[key] for key in ("correct", "total", "false_alarms")})
+
+
+@main.command("scenario-search")
+@click.option("--knowledge-only", is_flag=True)
+def scenario_search(knowledge_only: bool) -> None:
+    """Run the local search variants for the documentation and ranking incidents."""
+    from llm_evals import scenario
+
+    scenario.search(knowledge_only)
+
+
+@main.command("scenario-replay")
+@click.option("--trace", is_flag=True, help="Export replayed traffic to the configured local Langfuse.")
+@click.option("--evidently", is_flag=True, help="Build the local Evidently comparison (monitoring extra).")
+def scenario_replay(trace: bool, evidently: bool) -> None:
+    """Rebuild the six-week incident report from recorded runs."""
+    from llm_evals import scenario
+
+    report = scenario.run()
+    if trace:
+        scenario.export_traces(report)
+    if evidently:
+        click.echo(scenario.evidently_report(report))
+    click.echo(list(report["weeks"]))
+
+
+@main.command("scenario-judge-swap")
+def scenario_judge_swap() -> None:
+    """Measure the planned grader swap on the same 20 reviewed answers."""
+    from llm_evals import scenario
+
+    click.echo(scenario.judge_swap())
+
+
+@main.command("scenario-knowledge")
+def scenario_knowledge() -> None:
+    """Compare real answers and stale citations on the mixed and current-only indexes."""
+    from llm_evals import scenario
+
+    click.echo(scenario.knowledge_answers())
+
+
+@main.command("portfolio-report")
+def portfolio_report() -> None:
+    """Build the portfolio results and slide deck from recorded runs."""
+    from llm_evals import portfolio
+
+    click.echo(portfolio.build())
+
+
+@main.command("release-check")
+@click.argument("reference", type=click.File("r"))
+@click.argument("candidate", type=click.File("r"))
+def release_check(reference, candidate) -> None:
+    """Compare precomputed per-case release metrics and exit nonzero when blocked."""
+    from llm_evals import release
+
+    try:
+        result = release.compare(json.load(reference), json.load(candidate))
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(json.dumps(result, indent=2))
+    if result["blocked"]:
+        raise click.ClickException("Release gate blocked this candidate")
+
+
+@main.command("fact-confirm")
+def fact_confirm() -> None:
+    """Run the untouched fact fixture after the scorer was frozen."""
+    from llm_evals import baseline, fact_eval
+
+    fixture = config.DATA / "dev/fact-scorer-unseen.json"
+    cases = json.loads(fixture.read_text())
+    scorer = fact_eval.settings()
+    verified = json.loads(fact_eval.VALIDATED.read_text())
+    if scorer != verified["scorer"] or not verified.get("summary", {}).get("passes"):
+        raise click.ClickException("Run the scorer validation before independent confirmation")
+    rows = list(fact_eval.evaluate(cases, scorer["model"]))
+    pairs = [
+        (expected, actual)
+        for case, row in zip(cases, rows, strict=True)
+        for expected, actual in zip(case["expected"], row["codes"], strict=True)
+    ]
+    summary = {
+        "facts": len(pairs),
+        "correct": sum(a == b for a, b in pairs),
+        "false_credit": sum(a != "P" and b == "P" for a, b in pairs),
+    }
+    baseline.write(
+        baseline.RUNS / "fact-v2-unseen.json",
+        {"scorer": scorer, "fixture_sha256": fact_eval.sha(fixture), "rows": rows, "summary": summary},
+    )
+    click.echo(summary)

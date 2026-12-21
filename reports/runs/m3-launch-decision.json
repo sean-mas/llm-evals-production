@@ -1,0 +1,66 @@
+{
+ "decision": "blocked",
+ "completed": 180,
+ "total": 180,
+ "checks": {
+  "recall_at_5": {
+   "value": 0.94,
+   "bar": 0.85,
+   "status": "pass"
+  },
+  "refusal": {
+   "value": 1.0,
+   "bar": 0.8,
+   "status": "pass"
+  },
+  "citation_validity": {
+   "value": 1,
+   "bar": 0.95,
+   "status": "pass"
+  },
+  "coverage": {
+   "value": 0.4716666666666667,
+   "bar": 0.7,
+   "status": "fail",
+   "upper_bound": 0.4716666666666667
+  },
+  "faithfulness": {
+   "value": 0.9862475442043221,
+   "bar": 0.85,
+   "status": "pass"
+  },
+  "judge_agreement": {
+   "value": 0.9,
+   "bar": 0.8,
+   "status": "pass",
+   "false_passes": 0,
+   "false_pass_limit": 2
+  }
+ },
+ "observed": {
+  "recall_at_5": 0.94,
+  "refused_out_of_scope": 30,
+  "out_of_scope_n": 30,
+  "citation_validity": 1,
+  "citation_attempts": 138,
+  "coverage": 0.4716666666666667,
+  "raw_coverage": 0.4483333333333333,
+  "answerable_n": 150
+ },
+ "answerable_statuses": {
+  "answered": 138,
+  "abstained": 12
+ },
+ "served_by": {
+  "groq:openai/gpt-oss-120b": 113,
+  "local_gate": 32,
+  "cloudflare:@cf/openai/gpt-oss-120b": 35
+ },
+ "claim_progress": {
+  "answers_scored": 138,
+  "answers_to_score": 138,
+  "claims_seen": 509,
+  "supported_claims_seen": 502,
+  "format_retries": 1
+ }
+}

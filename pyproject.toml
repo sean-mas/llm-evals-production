@@ -20,6 +20,12 @@ dependencies = [
 [project.scripts]
 evals = "llm_evals.cli:main"
 
+[project.optional-dependencies]
+monitoring = [
+    "evidently>=0.7.23",
+    "pandas>=2.3.3,<3",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

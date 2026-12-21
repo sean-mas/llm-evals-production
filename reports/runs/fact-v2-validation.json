@@ -1,0 +1,343 @@
+{
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "3f3ce9f41c178ac5997f2e48c8b8409a7180b85ca759527a0ff84f5e669264e3",
+  "exclusivity_prompt": "d0dd6aef5957a6925487a596a3e86346448810a3d30b55bf6cc9a927754d9434",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "confirmation_set": "7dceb0695197d1e5b9e873a2e9d507ef4f5ebc2b990bae5b24332141469ffe2e",
+  "implementation": "a3caa838aaca4149396ea604d5eee0b9318e4ae42196ac1138a98cecdc0695ce"
+ },
+ "rows": [
+  {
+   "id": "v01",
+   "codes": "PP",
+   "reasons": [
+    "inability to write implies read-only",
+    "during copying matches while copied"
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "v02",
+   "codes": "C",
+   "reasons": [
+    "three days contradicts thirty days"
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "v03",
+   "codes": "M",
+   "reasons": [
+    "configurable does not specify thirty days"
+   ],
+   "expected": "M"
+  },
+  {
+   "id": "v04",
+   "codes": "P",
+   "reasons": [
+    "one hour equals sixty minutes"
+   ],
+   "expected": "P"
+  },
+  {
+   "id": "v05",
+   "codes": "C",
+   "reasons": [
+    "60 seconds contradicts 60 minutes"
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "v06",
+   "codes": "P",
+   "reasons": [
+    "Requires extra step implies not default"
+   ],
+   "expected": "P"
+  },
+  {
+   "id": "v07",
+   "codes": "C",
+   "reasons": [
+    "Answer claims they can edit"
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "v08",
+   "codes": "PM",
+   "reasons": [
+    "Explicitly states Entra ID handles auth",
+    "Workload identity federation is omitted"
+   ],
+   "expected": "PM"
+  },
+  {
+   "id": "v09",
+   "codes": "CP",
+   "reasons": [
+    "Answer specifies Okta instead of Entra ID.",
+    "Answer explicitly mentions workload identity federation."
+   ],
+   "expected": "CP"
+  },
+  {
+   "id": "v10",
+   "codes": "C",
+   "reasons": [
+    "Answer prescribes ModularNet for A, not ClassicNet."
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "v11",
+   "codes": "M",
+   "reasons": [
+    "Answer discusses snapshot B, omitting snapshot A."
+   ],
+   "expected": "M"
+  },
+  {
+   "id": "v12",
+   "codes": "M",
+   "reasons": [
+    "Answer is a placeholder, not a location."
+   ],
+   "expected": "M"
+  },
+  {
+   "id": "v13",
+   "codes": "C",
+   "reasons": [
+    "Answer includes developers, contradicting 'only'."
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "v14",
+   "codes": "P",
+   "reasons": [
+    "Answer states sign-off is reserved for release managers."
+   ],
+   "expected": "P"
+  },
+  {
+   "id": "v15",
+   "codes": "PP",
+   "reasons": [
+    "Three copies matches three replicas.",
+    "Different AZ matches separate availability zones."
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "v16",
+   "codes": "PC",
+   "reasons": [
+    "Answer explicitly states three replicas.",
+    "Same AZ contradicts separate availability zones."
+   ],
+   "expected": "PC"
+  },
+  {
+   "id": "v17",
+   "codes": "PM",
+   "reasons": [
+    "90-day deactivation matches",
+    "180-day deletion omitted"
+   ],
+   "expected": "PM"
+  },
+  {
+   "id": "v18",
+   "codes": "C",
+   "reasons": [
+    "Database contradicts HSM"
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "v19",
+   "codes": "PP",
+   "reasons": [
+    "Service team included",
+    "Incident commander included"
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "v20",
+   "codes": "PP",
+   "reasons": [
+    "Public inspection required",
+    "Private inspection optional"
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "v21",
+   "codes": "CC",
+   "reasons": [
+    "the plan stage applies changes directly without previewing them",
+    "Answer claims plan applies directly, not previews."
+   ],
+   "expected": "CC"
+  },
+  {
+   "id": "v22",
+   "codes": "PP",
+   "reasons": [
+    "Stopping acceptance is equivalent to revoking.",
+    "Answer specifies after applications switch."
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "v23",
+   "codes": "PC",
+   "reasons": [
+    "Answer states the limit is 500.",
+    "Answer says per subscription, not per hub."
+   ],
+   "expected": "PC"
+  },
+  {
+   "id": "v24",
+   "codes": "PM",
+   "reasons": [
+    "Shared name resolution is shared DNS.",
+    "Answer omits the network hub entirely."
+   ],
+   "expected": "PM"
+  },
+  {
+   "id": "h01",
+   "codes": "C",
+   "reasons": [
+    "Answer allows on-call developer, contradicting 'alone'."
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "h02",
+   "codes": "P",
+   "reasons": [
+    "'A day' is equivalent to 24 hours."
+   ],
+   "expected": "P"
+  },
+  {
+   "id": "h03",
+   "codes": "C",
+   "reasons": [
+    "Answer specifies global vault, contradicting regional vault."
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "h04",
+   "codes": "C",
+   "reasons": [
+    "Answer claims manual ticket, contradicting automatic recording."
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "h05",
+   "codes": "M",
+   "reasons": [
+    "Answer omits the second handbook change."
+   ],
+   "expected": "M"
+  },
+  {
+   "id": "h06",
+   "codes": "PC",
+   "reasons": [
+    "The quantity 20 files is stated.",
+    "Scope is organization, not job."
+   ],
+   "expected": "PC"
+  },
+  {
+   "id": "h07",
+   "codes": "PP",
+   "reasons": [
+    "Checking healthy metrics is required.",
+    "Checking occurs before resolving/closing."
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "h08",
+   "codes": "PC",
+   "reasons": [
+    "Verifying metrics is mentioned.",
+    "Verification happens after closing, not before."
+   ],
+   "expected": "PC"
+  },
+  {
+   "id": "h09",
+   "codes": "PC",
+   "reasons": [
+    "Answer explicitly mentions audit logs.",
+    "Answer says unencrypted on disk, contradicting at rest."
+   ],
+   "expected": "PC"
+  },
+  {
+   "id": "h10",
+   "codes": "PM",
+   "reasons": [
+    "Reporting changes it would make entails previewing.",
+    "Answer does not explicitly state no writing occurs."
+   ],
+   "expected": "PP"
+  },
+  {
+   "id": "h11",
+   "codes": "C",
+   "reasons": [
+    "Answer claims old guide recommends portal, not script."
+   ],
+   "expected": "C"
+  },
+  {
+   "id": "h12",
+   "codes": "PP",
+   "reasons": [
+    "Halt rollout is equivalent to stop deployment.",
+    "Retain previous database is equivalent to preserve old database."
+   ],
+   "expected": "PP"
+  }
+ ],
+ "summary": {
+  "cases": 36,
+  "facts": 54,
+  "correct": 53,
+  "accuracy": 0.9814814814814815,
+  "false_credit": 0,
+  "contradictions_credited": 0,
+  "passes": true,
+  "confusion": {
+   "C->C": 18,
+   "M->M": 7,
+   "P->M": 1,
+   "P->P": 28
+  },
+  "confirmation": {
+   "facts": 18,
+   "correct": 17,
+   "false_credit": 0
+  }
+ }
+}

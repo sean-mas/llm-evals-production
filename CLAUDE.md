@@ -20,6 +20,25 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | Replace the changed-slice drafts with drafts written outside the tool (JSON lists with a `pair` index) | `uv run evals golden-import-changed FILE...` |
 | Add changed-slice drafts written from page-level diffs (JSON lists with a page `path`) | `uv run evals golden-import-changed-pages FILE...` |
 | Check, dedupe and select drafts into `data/golden/candidates.json` (preserves both review rounds) | `uv run evals golden-build` |
+| M3 validate semantic fact grading | `uv run evals fact-validate` |
+| M3 run the untouched scorer fixture | `uv run evals fact-confirm` |
+| M3 rescore the original baseline | `uv run evals fact-rescore` |
+| M4 injected fault detection drill | `uv run evals fault-drill` |
+| M5 rerun actual local retrieval variants | `uv run evals scenario-search` |
+| M5 compare citations and answers after the document refresh | `uv run evals scenario-knowledge` |
+| M5 compare graders on the same answers | `uv run evals scenario-judge-swap` |
+| M5 replay the incident scorecard | `uv run evals scenario-replay` |
+| M5 compare a release candidate to a paired baseline | `uv run evals release-check REFERENCE.json CANDIDATE.json` |
+| M6 regenerate the portfolio write-up and slides | `uv run evals portfolio-report` |
+| M5 generate the Evidently drift report | `uv run --extra monitoring evals scenario-replay --evidently` |
+| M5 import synthetic traces into local Langfuse | `uv run evals scenario-replay --trace` |
+| M3 launch decision from recorded results | `uv run evals launch-decision` |
+| M3 resumable full launch baseline | `uv run evals baseline-launch` |
+| M3 standalone review, copy verdicts into chat | `uv run evals answer-review` |
+| M3 claim support after grader validation | `uv run evals judge-launch` |
+| M3 grader agreement after owner review | `uv run evals judge-check LABELS.json` |
+| M3 cached owner sample on recorded evidence | `uv run evals baseline-sample` |
+| M3 offline retrieval baseline | `uv run evals baseline-search` |
 | Verify frozen evaluation and report corrected coverage | `uv run evals scoring-check` |
 | Audit reference answers and snapshot B coverage offline | `uv run evals golden-audit` |
 | Standalone review with local saving and JSON export, preserves round 1 page | `uv run evals golden-review-page --slices changed` |
@@ -57,6 +76,7 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | File | When | What |
 |---|---|---|
 | `ci.yml` | every push to main and every PR | `uv sync --locked`, ruff, pytest, CLI starts, compose file valid |
+| `release-check.yml` | manual candidate check | Pair precomputed metrics, fail on mismatch or measured regression |
 
 Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `timeout-minutes` on every job.
 
@@ -69,5 +89,6 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 ## Status
 
 - M0 and M1 merged. Groq gpt-oss-120b answers, Qwen judges. Cloudflare is the backup host.
-- M2 in progress. Both review rounds saved in `data/golden/human-check.json`. Candidate rows locked.
-- M2 scoring v1 locked. M3 authorized. Keep raw labels unchanged. See `docs/adlc/gate.md`.
+- M2 merged via PR #5. Both review rounds saved in `data/golden/human-check.json`. Candidate rows locked.
+- M3 baseline and claim audit complete. The phrase gate blocked launch. The completed semantic rescore clears the v2 evaluation gate.
+- M4 and M5 replay evidence is recorded. Use `docs/runbook.md` to reproduce it and `docs/results.md` for current results.

@@ -1,0 +1,5041 @@
+{
+ "judge": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "temperature": 0
+ },
+ "rubric_sha256": "0e8af7ad6060c8d0cde4fc397d3bff7912e298cab9122c4e48bef4db9d3353ac",
+ "launch_sha256": "994cea8482868759411dab2adfa9bd5bb7a062bf8fbfa793cbe6926448b7a842",
+ "rows": [
+  {
+   "id": "n-111",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the third step as establishing subscription vending and accurately describes its function and lifecycle position based on the provided citation.",
+   "claims": [
+    {
+     "text": "The third step in the subscription-vending lifecycle is to establish subscription vending.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This is the point where the platform begins offering subscriptions to application teams.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-021",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that the CSP partner manages the MPA, which is directly supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "The CSP partner fully manages the Microsoft Partner Agreement (MPA) in a CSP setup.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-026",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that native Windows client connectivity via Azure Bastion is in preview and operates over a secure TLS channel, which is supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Azure Bastion can be used from a Windows workstation with the native SSH/RDP client",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This capability is only available in preview",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It connects over a secure TLS channel",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-076",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the reason for creating a separate PCI archetype (isolation of compliance scope) and cites the provided sources which explicitly support this practice for compliance requirements that apply only to a subset of workloads.",
+   "claims": [
+    {
+     "text": "Create a separate PCI-DSS archetype under Landing Zones to isolate subscriptions that must meet payment-card compliance.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This allows assigning required PCI-specific Azure Policy initiatives (e.g., Microsoft Defender for Cloud PCI regulatory policy) without impacting other workloads.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach lets you apply compliance controls only where needed, keeping non-PCI workloads on their existing archetypes and policies.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It simplifies moving PCI-bound subscriptions into a dedicated management group that inherits the appropriate guardrails.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-012",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies OpenID Connect as the primary authentication method for pipelines, service principals as a fallback, and Azure Key Vault for secret storage. It also correctly recommends managed identities and RBAC for secure access. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Authenticate the pipeline with Azure using OpenID Connect, which provides a temporary, credential-free token for CI/CD deployments.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If OpenID Connect isn't available, use a service principal with the minimum required permissions.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Avoid hard-coding service principal credentials.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Store required secrets (e.g., passwords, certificates) in Azure Key Vault.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Reference Key Vault secrets in the pipeline as variables, never hard-coding them in code or configuration.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use managed identities together with Key Vault to grant the pipeline access to secrets without exposing credentials.",
+     "sources": [
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Apply RBAC to control both data-plane and control-plane access to Key Vault.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-080",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the location of the interactive Azure setup guide (Azure Quickstart Center in the Azure portal) and the specific steps to access it, which is fully supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "The interactive version of the Azure setup guide is available in the Azure portal.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "To access it, open the Azure Quickstart Center.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Choose the Projects and guides tab.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Select Azure Setup Guide to follow the step-by-step instructions.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-041",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the Azure subscription's role as both a legal agreement (tied to an offer/rate plan) and a payment agreement (billing to a payment method), which aligns with the reference and is fully supported by citation S1.",
+   "claims": [
+    {
+     "text": "An Azure subscription is tied to a specific Azure offer that defines the legal agreement (terms, conditions, and rate plan).",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "An Azure subscription holds the payment agreement that captures the payment method and generates the monthly bill for the resources you consume.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-015",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 1800,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that canary subscriptions should be placed under a separate Enterprise Agreement (EA) department and account to allow them to be moved within the canary management group hierarchy. This aligns with the reference and is supported by citation S2, which explicitly states: 'Have a set of canary subscriptions under a separate EA department and account that can be moved around the canary management group hierarchy as needed.' The claim about billing isolation is a logical inference from 'separate EA department and account' and is consistent with the intent of the guidance, though the citation primarily supports the structural organization. The core factual claim regarding the organizational structure is fully supported.",
+   "claims": [
+    {
+     "text": "Place the canary subscriptions in their own set under a separate Enterprise Agreement (EA) department and account",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This separate EA department allows the canary subscriptions to be moved within the canary management-group hierarchy as needed",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-091",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The response cites S1 to support the claim that Azure DevOps repos should be used when code lives outside GitHub or for centralized management of workflow templates and build pipelines. However, S1 states that in those scenarios, one should 'adopt Azure Pipelines' (which can integrate with GitHub repositories), not necessarily use Azure DevOps Repositories. The reference explicitly states that Azure DevOps Repositories are required when 'local data residency rules apply and GitHub Repos cannot satisfy them,' a condition completely omitted by the answer. Therefore, the answer fails to address the specific mandatory condition (data residency) and misattributes the recommendation for Azure Pipelines to Azure DevOps Repos.",
+   "claims": [
+    {
+     "text": "Use Azure DevOps repos when your code lives outside GitHub",
+     "sources": [
+      "S1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Use Azure DevOps repos when you need a more centralized way to manage workflow templates and build pipelines for complex scenarios",
+     "sources": [
+      "S1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "In those cases, adopt Azure Pipelines, which works best with Azure DevOps repositories",
+     "sources": [
+      "S1"
+     ],
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "n-066",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that DNS records are automatically removed when a private endpoint is deleted, which is supported by the provided citations.",
+   "claims": [
+    {
+     "text": "When a private endpoint is deleted, the DNS records that were created for it in the private DNS zone are automatically removed.",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-006",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that DINE and Modify policies are core components of Azure landing zone governance for typical enterprises, while accurately listing the specific niche scenarios (regulatory, change control, expertise, IaC requirements) where they might be deferred or disabled. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "DINE and Modify policies are included in the Azure landing-zone reference implementation.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DINE and Modify policies help ensure subscriptions and resources remain compliant.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DINE and Modify policies remove operational burden as the environment scales.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "They are recommended as a core part of policy-driven governance for Azure landing zones.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enterprises may choose to postpone or disable these policies when regulatory compliance restrictions apply.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enterprises may choose to postpone or disable these policies when strict change-control processes require human approval.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enterprises may choose to postpone or disable these policies due to lack of expertise or understanding.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enterprises may choose to postpone or disable these policies if organizational requirements mandate all resources be defined in IaC.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-029",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The response incorrectly claims that the Microsoft-recommended landing zone accelerator supports Bicep and Terraform as the primary IaC languages for the 'platform landing zone' deployment in a way that contradicts the specific reference provided. The reference explicitly states the recommended accelerator uses 'Infrastructure-as-Code based on Azure Resource Manager templates' and requires skills in 'ARM templates'. While S4 lists Bicep and Terraform as implementation options for various landing zone types, the specific 'recommended' accelerator described in the reference is ARM-based. Furthermore, the claim that the pipeline code is 'typically stored in... Azure DevOps or GitHub' is supported by S5, but the core claim about the IaC languages (Bicep/Terraform) for the *recommended* accelerator is not supported by the reference which specifies ARM. The answer conflates general landing zone options with the specific recommended accelerator's technology stack defined in the reference.",
+   "claims": [
+    {
+     "text": "The Microsoft-recommended landing-zone accelerator can be deployed with Azure native Bicep modules",
+     "sources": [
+      "S4"
+     ],
+     "supported": false
+    },
+    {
+     "text": "The Microsoft-Recommended landing-zone accelerator can be deployed with the Terraform module for Azure landing zones",
+     "sources": [
+      "S4"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Both options are run through a CI/CCD",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The CI/CCD automates the IaC deployment process",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The pipeline code is typically stored in and triggered from common version-control platforms such as Azure DevOps or GitHub",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure DevOps or GitHub provide the developer tooling for multi-tenant deployments",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-068",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the key benefits of using groups over individual users for Azure access as described in the provided citations: simplified maintenance, consistent management, reduced errors, staying within role assignment limits, and automatic permission updates upon user movement or departure. All claims are supported by the cited sources.",
+   "claims": [
+    {
+     "text": "Using groups simplifies maintenance of access policies, provides consistent access management across teams, and reduces configuration errors.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Assigning roles to groups minimizes the number of role assignments, which helps stay within subscription limits.",
+     "sources": [
+      "S4",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Group-based assignments ensure that permissions automatically follow users when they join, leave, or move between teams, preventing lingering privileges.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Managing group membership through entitlement or identity governance tools adds approval and auditing workflows, improving security.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-016",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that a recommended region should be chosen for primary landing zone workloads and accurately lists the driving factors (capacity, cost, early access to services) supported by the provided citations. It also correctly notes the need to specify a region despite the architecture being region-agnostic, supported by S5.",
+   "claims": [
+    {
+     "text": "Recommended regions usually have higher capacity, helping support long-term growth",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Recommended regions tend to offer lower costs for many services, reducing your overall bill",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Recommended regions receive early access to new offerings (e.g., AI, GPU resources)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The landing-zone architecture is region-agnostic, but you must still specify a region for deployment metadata and regional resources",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Capacity, cost, and service availability should drive the region selection",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-088",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that Key Vault access policies operate at the vault level and do not support granular, object-level permissions for individual secrets. This is directly supported by citation S1, which explicitly states that access policy assignments grant permissions separately to keys, secrets, or certificates but do not support granular, object-level permissions for a specific key, secret, or certificate.",
+   "claims": [
+    {
+     "text": "Key Vault access policies grant permissions at the vault level",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Key Vault access policies cannot assign object-specific permissions for a particular secret",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-077",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that application security groups do not span or provide protection across virtual networks, which is directly supported by the provided citation.",
+   "claims": [
+    {
+     "text": "Application security groups do not span or provide protection across virtual networks",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-030",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the Azure Landing Zone Terraform module as the implementation to consult, supported by S3. It also accurately states that the module provides version-specific upgrade guidance at the bottom of the page, supported by S5. All claims are factual and cited.",
+   "claims": [
+    {
+     "text": "Consult the Azure Landing Zone Terraform module implementation for guidance on migrating custom policies to built-in policies.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The module includes specific update and migration steps for breaking changes.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Version-specific upgrade guidance is provided at the bottom of the page.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-001",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the cloud platform function and cloud Center of Excellence as the teams that support decision-making for platform automation and DevOps, which is fully supported by citation S1.",
+   "claims": [
+    {
+     "text": "Decisions for platform automation and DevOps are typically supported by the cloud platform function.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Decisions for platform automation and DevOps are typically supported by the cloud Center of Excellence.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-002",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies using custom tags and the system-injected 'Compute type' tag in Azure Cost Management to differentiate training and inferencing spend. All claims are supported by the provided citation S1, which explicitly mentions using tags for cost breakdown and specifically notes that the 'Compute type' tag helps distinguish training vs inferencing cost patterns.",
+   "claims": [
+    {
+     "text": "Apply custom tags (e.g., project, team, billing code) to training and inference compute resources to filter spend.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Leverage the system-injected Compute type tag to filter the Cost Analysis view by compute category.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Compute type tag allows seeing a compute-wise breakdown of total spend to differentiate training vs inference costs.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-004",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the three required groups (cloud strategy, cloud platform, and cloud center of excellence) and cites S1, which explicitly lists these functions as necessary for decision-making and implementation in the billing and tenant design area.",
+   "claims": [
+    {
+     "text": "Cloud strategy is a group that needs to be involved for the billing and tenant design area",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Cloud platform is a group that needs to be involved for the billing and tenant design area",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Cloud Center of Excellence is a group that needs to be involved for the billing and tenant design area",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "These functions are typically required to make decisions and implement the Azure billing-offer and Microsoft Entra tenant design area",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-005",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the four main reasons for updating Azure landing zones as described in the provided citation: maintaining security, avoiding configuration drift/technical debt, optimizing for new features/deprecations, and aligning with the open-source implementation for community support. All claims are supported by S1.",
+   "claims": [
+    {
+     "text": "Regularly updating Azure landing zones helps maintain improved security and mitigate evolving cyber-threats.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Regularly updating Azure landing zones avoids platform configuration drift that creates technical debt and remediation effort.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Regularly updating Azure landing zones optimizes for new Azure features and services while retiring deprecated ones.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Staying aligned with the open-source landing-zone implementation improves the likelihood of community support.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-006",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately reflects the definition provided in the citation, identifying the enterprise-scale architecture as the strategic design path and target technical state, and correctly notes its evolution and dependence on organizational design decisions.",
+   "claims": [
+    {
+     "text": "The enterprise-scale architecture represents the strategic design path and target technical state for your Azure environment.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It evolves alongside the Azure platform.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It is defined by the design decisions your organization makes to map its Azure journey.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-007",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the main reasons for using multiple Azure regions as described in the provided citation S1. Each claim in the answer is supported by the text in S1, covering proximity/latency, dispersed users, compliance, resiliency, and cost/capacity optimization.",
+   "claims": [
+    {
+     "text": "Run workloads close to specific customers or partners to reduce latency and improve performance",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Support a geographically dispersed user base, ensuring users in many countries get fast access",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Meet data-sovereignty and compliance requirements by storing data only in permitted regions",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Achieve high resiliency for business-critical workloads by leveraging availability zones and protecting against region-wide outages",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Optimize costs and scale beyond regional quotas or capacity limits by selecting regions with lower pricing or more available capacity",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-008",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Azure NAT Gateway as the tool for direct outbound traffic, supported by citations S1 and S4. All factual claims are present in the provided source text.",
+   "claims": [
+    {
+     "text": "Use Azure NAT Gateway to provide direct outbound connectivity to the internet.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure NAT Gateway is a fully managed, highly resilient NAT service.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure NAT Gateway offers scalable, on-demand SNAT for outbound traffic.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure NAT Gateway is the recommended default outbound connectivity method.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure NAT Gateway simplifies operations.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure NAT Gateway avoids issues like SNAT port exhaustion.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-009",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the trunk-based development model as the recommended approach, which aligns with the reference and is supported by citation S1.",
+   "claims": [
+    {
+     "text": "Development teams should use a trunk-based development model.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "In this model, developers commit directly to a single main branch.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-010",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the recommended setup for App Service workloads with multiple environments as a single subscription, citing the specific constraint that deployment slots (a best practice for App Service) require resources to be in the same subscription. It also correctly notes the use of RBAC with PIM at the resource group level for security, which is explicitly supported by the provided citations. The additional point about managing policies via management groups, tags, or subscription-level policies is also supported by citation S2.",
+   "claims": [
+    {
+     "text": "The recommended setup for an App Service workload with multiple environments is to use a single Azure subscription.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Separate development, testing, and production environments should be managed within that single subscription.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Resource-group-level RBAC with PIM should be used for security in this setup.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Environment-specific policies can be applied via management groups, tags, or subscription-level policies if a single subscription is used.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-011",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Azure Automanage Machine Configuration (enabled via Azure Policy) as the tool for monitoring in-guest VM configuration drift. Both factual claims are supported by the provided citations S1 and S2.",
+   "claims": [
+    {
+     "text": "Azure Automanage Machine Configuration (enabled through Azure Policy) is the recommended tool for monitoring in-guest VM configuration drift",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It provides audit capabilities that detect configuration changes inside the VM",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-012",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two specific Azure policies mentioned in the documentation (Deny virtual network peering cross subscription and Deny ExpressRoute/VPN/Virtual WAN creation) and accurately describes their function in isolating sandbox networks. The third point regarding enforcement at the management group level is supported by the citation S2 which mentions using Azure policy to enforce controls preventing hybrid connectivity.",
+   "claims": [
+    {
+     "text": "The 'Deny virtual network peering cross subscription policy' blocks VNet peering from the sandbox subscription to networks outside the sandbox.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The 'Deny ExpressRoute/VPN/Virtual WAN creation policy' prevents the creation of ExpressRoute gateways, VPN gateways, and Virtual WAN hubs.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Preventing these resources stops hybrid connectivity to on-premises or other Azure locations.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure policies can be applied to enforce these controls to ensure sandbox networks cannot connect to external infrastructure.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-013",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies Microsoft Sentinel as the tool deployed in the Azure landing zone reference implementation to quickly establish visibility for Zero Trust, which is directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "Microsoft Sentinel is deployed in the Azure landing zone reference implementation to quickly establish visibility for Zero Trust",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-014",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies Azure Monitor Log Analytics workspace and SIEMs like Microsoft Sentinel as the destinations for streaming Azure DevOps audit logs for long-term retention and querying, which is supported by citation S3.",
+   "claims": [
+    {
+     "text": "Stream Azure DevOps audit logs to an Azure Monitor Log Analytics workspace",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Stream Azure DevOps audit logs onward to a SIEM such as Microsoft Sentinel",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This allows for long-term retention",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This allows for querying with Log Analytics",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-015",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that an Azure EA subscription can belong to only one account at a time, which is directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "An Azure Enterprise Agreement (EA) subscription can belong to only one account at a time",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-016",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the three out-of-scope elements (advanced operations, tech-platform-specific operations, and individual workload-level operations) as stated in the reference. The citation S1 explicitly supports these claims by stating 'any advanced operations, tech platform operations, or workload operations are out of scope for this exercise.'",
+   "claims": [
+    {
+     "text": "Advanced operations are out of scope for the management design area exercise",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Tech-platform-specific operations are out of scope for the management design area exercise",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Individual workload-level operations are out of scope for the management design area exercise",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-017",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that both the source and target resource groups are locked during the move operation, preventing add, update, or delete actions. This is fully supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "The source resource group and the target resource group are locked for the duration of the move operation.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This lock prevents any add, update, or delete actions on resources in either group.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-018",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies methods to spot idle resources (Cost Management recommendations, Azure Monitor for ML) and related cost-saving actions (auto-scaling, policy) supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Microsoft Cost Management – Optimize with recommendations automatically detects idle and under-used resources.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Monitor can be used to monitor Azure Machine Learning compute usage, including idle nodes and low CPU/GPU utilization.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enabling automatic scaling allows resources that become idle to be de-allocated, reducing spend.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Policy can be applied to limit VM SKUs to lower-cost options, preventing expensive idle VMs from being provisioned.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-019",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that billing roles cannot be assigned at the management group level and accurately identifies the valid scopes (billing account, billing profile, invoice section). The citation S2 explicitly supports the claim that these roles are outside standard Azure RBAC and cannot be assigned at a management group or resource group scope.",
+   "claims": [
+    {
+     "text": "Billing roles cannot be assigned at the management-group scope.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Billing role assignments are limited to billing-specific scopes such as the billing account, billing profile, or invoice section.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Billing roles are not applicable to resource groups.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-020",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that migrating apps to new subscriptions is not mandatory during landing zone transitions, supported by the provided citations which explicitly note that you don't necessarily have to migrate existing applications or services.",
+   "claims": [
+    {
+     "text": "You do not have to migrate existing applications or services into new subscriptions during a landing-zone transition",
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Moving workloads is optional",
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-022",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the strategy of creating separate connectivity management groups for conflicting regulations, mirroring the identity/security approach, and mentions the potential need for duplicated infrastructure and combined designs. All claims are supported by the provided citation S3.",
+   "claims": [
+    {
+     "text": "When connectivity requirements conflict, assign a dedicated connectivity management group to each set of regulations.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach mirrors the approach used for identity and security groups.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This may involve duplicating connectivity infrastructure in multiple regions.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If both connectivity and identity/security requirements conflict, combine the separate connectivity groups with corresponding identity/security groups in the same design.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-023",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the parallel deployment strategy within the same tenant, the creation of a new management group hierarchy, the optional duplication of existing groups in audit-only mode to prevent disruption, the lack of additional cost for this structural change, and the optional nature of workload migration. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Deploy the Azure landing zone accelerator in the same Microsoft Entra ID tenant in parallel with the current environment.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This deployment creates a new management group hierarchy that aligns with landing zone design principles.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The deployment leaves existing subscriptions untouched (does not affect the existing environment).",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If needed, duplicate current management groups (e.g., corp and online) and set policy assignments to audit-only mode (enforcementMode = DoNotEnforce or Disabled).",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Setting policies to audit-only allows evaluation without impacting workloads.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The deployment only copies the management group structure and policies, not the workloads.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach incurs no additional cost.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The deployment does not disrupt active applications.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "After deployment, you can gradually migrate workloads to new subscriptions under the new hierarchy.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can keep workloads where they are if migration isn't required.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-024",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that Azure Application Gateway should be deployed in the spoke virtual network alongside the application, rather than in the hub. It accurately cites the reasons provided in the documentation: better management and scaling (S4) and avoiding role-based access control issues when multiple teams share a hub-deployed gateway (S2). All factual claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Deploy Azure Application Gateway in the spoke virtual network alongside the application it is serving",
+     "sources": [
+      "S2",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Do not deploy Azure Application Gateway as a shared resource in the hub",
+     "sources": [
+      "S2",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This placement improves management and scaling for the specific workload",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This placement avoids role-based access control issues that arise when multiple teams share a hub-deployed gateway",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-025",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly defines cybersecurity risk as all potential damage or destruction of the business caused by human attackers attempting to steal currency, inside information, or technology, which is directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "Cybersecurity risk is defined as all potential damage or destruction of the business caused by human attackers attempting to steal currency, inside information, or technology.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-026",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the key strategies to avoid complex failovers: using non-overlapping IP ranges and designing for concurrent connectivity. It also adds a valid supporting point about redundant hybrid connectivity (ExpressRoute) which is supported by the citation. All claims are factually accurate and supported by the provided source S1.",
+   "claims": [
+    {
+     "text": "Use non-overlapping IP address ranges for production and DR networks because overlapping IPs require a complicated failover process that can delay recovery.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Design the BCDR network so both sites can stay connected concurrently, eliminating the need for a disruptive switch-over.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deploy multiple regions and ExpressRoute peering locations to provide redundant hybrid connectivity, reducing reliance on a single path during an outage.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-028",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly distinguishes between roles (actions/permissions) and scopes (assets/locations) based on the provided citations. It accurately reflects the definitions in S1 and provides concrete examples of roles and scopes from S4 and S5. All factual claims are supported by the attached citations.",
+   "claims": [
+    {
+     "text": "Roles define what a user can do with cost data (e.g., view, configure, manage budgets).",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scopes define where that permission applies (the specific subscriptions, management groups, or resource groups the user can affect).",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You assign a built-in role such as Cost Management Reader or Contributor.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You bind the role to a scope like a management group or subscription.",
+     "sources": [
+      "S4",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-029",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two specific RBAC permissions required for a rogue admin to create an unauthorized private endpoint, matching the provided citation S2. It accurately notes the requirement for the subnet to have privateEndpointNetworkPolicies set to Disabled and the write access to a resource group. The claim that this enables linking to a service in another tenant is supported by the citation describing the scenario where the endpoint links to a service in a separate subscription and Microsoft Entra tenant.",
+   "claims": [
+    {
+     "text": "A rogue administrator needs Microsoft.Network/virtualNetworks/join/action rights on a subnet.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The subnet must have privateEndpointNetworkPolicies set to Disabled.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A rogue administrator needs Microsoft.Network/privateEndpoints/write permission on a resource group in the target subscription.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "These rights enable the admin to create a private endpoint that links to a service in another tenant.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-030",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies strategies for scaling workloads to avoid platform limits, such as using subscriptions as scale units, monitoring usage, reserving capacity, organizing management groups, and isolating high-growth workloads. All factual claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Use subscriptions as scale units and create additional, dedicated subscriptions for large or specialized workloads (e.g., HPC, IoT, SAP) to keep them from hitting subscription limits",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Monitor usage with custom dashboards and alerts (e.g., 90% CPU)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Submit quota-increase requests before workloads exceed default limits",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Reserve capacity in the required regions so high-demand resources have guaranteed availability",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Place each subscription in the appropriate management group based on networking and governance needs",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Automate deployment to adapt to service limits",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "For applications that anticipate rapid growth, use separate subscriptions to avoid hard limits and noisy-neighbor problems",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-031",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the training subnet as the location for private endpoints, which is explicitly supported by citation S1.",
+   "claims": [
+    {
+     "text": "Private endpoints should be placed in the training subnet of the Azure Virtual Network.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The training subnet is used for all private endpoints such as storage, key vault, and container registry.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-032",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two specific filters (Cloud Adoption Framework Methodology set to Ready, and Regions set to the user's region) required to filter for landing zone offers in a specific area, which is fully supported by citation S1.",
+   "claims": [
+    {
+     "text": "On the Azure Customer Enablement Offers page, use the 'Cloud Adoption Framework Methodology' dropdown and set it to 'Ready'.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "On the Azure Customer Enablement Offers page, use the 'Regions' dropdown and set it to your specific region.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "These selections will show only landing-zone offers that match the Ready methodology in your area.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-033",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the factors determining the time to reach the target cloud architecture as business priorities/urgency, organization size, existing technical footprint, and team skill maturity. All claims are supported by the provided citation S1, which explicitly lists these factors.",
+   "claims": [
+    {
+     "text": "The time to reach the target cloud architecture depends on the organization's business priorities and the urgency to adopt new technologies.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The time to reach the target cloud architecture depends on the size of the organization.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The time to reach the target cloud architecture depends on its existing technical footprint.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The time to reach the target cloud architecture depends on the skill-maturity of its technical teams.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-034",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies methods to enforce peer review (branch policies, 4-eyes principle, restricting direct merges) and supports each claim with relevant citations from the provided August 2024 Azure documentation. Although the final sentence is truncated, the core factual claims are complete and supported.",
+   "claims": [
+    {
+     "text": "Teams can use Git repositories with branch policies that require pull-request merges and a minimum number of reviewer approvals before merging into protected branches.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Teams can apply the 4-eyes principle by instituting peer-programming or peer-review processes to ensure no code change is made alone.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Teams can set branch permissions to restrict direct merges, forcing all changes to go through the pull-request workflow.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Teams can configure policies to automatically add required reviewers.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-035",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two main strategies supported by the citations: providing an easy process for sandbox subscriptions in the primary tenant (S1) and using administrative units to restrict management and eliminate the need for separate tenants (S5). All claims are supported by the provided sources.",
+   "claims": [
+    {
+     "text": "Provide an easy, fast-track process for developers to obtain Azure sandbox subscriptions hosted in the corporate (primary) Microsoft Entra tenant.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This process prevents developers from needing to spin up separate tenants for rapid innovation.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use administrative units to limit who can manage specific objects in the tenant.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Administrative units can help eliminate the need for separate Microsoft Entra ID tenants as a security boundary.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use restricted management administrative units to prevent unauthorized modifications and privilege escalation.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-036",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the benefits of using an Azure Dev/Test subscription as described in the provided citation, including discounted rates, isolation/sandboxing, policy application, resource provider management, and cost thresholds. All claims are supported by the cited text.",
+   "claims": [
+    {
+     "text": "A Dev/Test subscription gives discounted rates on Azure services and software licensing for non-production workloads.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It lets you isolate sandbox environments, allowing rapid creation and teardown of resources while keeping test workloads separate from production.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can enable resource providers for test-only resources in the Dev/Test subscription without exposing them to production.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Placing non-production workloads in a Dev/Test subscription creates a clear boundary that simplifies resource management and policy application at the subscription level.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Cost thresholds can be set lower for Dev/Test subscriptions, aligning spending expectations with non-production needs.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-037",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the condition for using a traditional hub-and-spoke topology (fewer than 30 IPSec site-to-site tunnels and a modest number of sites) and cites S1, which explicitly supports this claim.",
+   "claims": [
+    {
+     "text": "Use a traditional hub-and-spoke topology when you have only a modest number of remote or branch sites per region",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use a traditional hub-and-spoke topology when you need fewer than 30 IPSec site-to-site tunnels",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-038",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately lists the specific details required during subscription intake as described in the provided citation S3. Each claim is supported by the text in S3, which explicitly mentions anticipated budgets, subscription owners, networking expectations, business criticality & confidentiality classification, and information for management group hierarchy placement.",
+   "claims": [
+    {
+     "text": "App teams should provide the anticipated budget for the subscription.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "App teams should provide designated subscription owner(s).",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "App teams should provide networking expectations (e.g., VNet requirements, connectivity).",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "App teams should provide business criticality and confidentiality classification of the workload.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "App teams should provide sufficient details to place the workload in the appropriate management-group hierarchy.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-040",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the reasons for integrating with Microsoft Entra ID (streamlining role assignment and identity lifecycle management, leveraging full capabilities) over personal access tokens, and these claims are directly supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Integrating CI/CD pipelines with Microsoft Entra ID allows leveraging the full set of identity capabilities.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Integration streamlines role-assignment processes.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Integration automates identity lifecycle management.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach is preferred over relying on static personal access tokens.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-042",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two editions (Free and Enhanced security features) and accurately describes their key characteristics as supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "The Free edition provides the secure score and related tools.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Enhanced security features edition includes all Microsoft Defender plans for broader protection.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-043",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the core problems solved by a hub-and-spoke network in Azure (cost/management efficiency, subscription limits, separation of concerns, and centralized security) and supports each claim with the appropriate citations from the provided text.",
+   "claims": [
+    {
+     "text": "Saves on costs and simplifies management by centralizing shared services (e.g., NVAs, DNS) so redundant resources are minimized",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Overcomes Azure subscription limits by peering VNet workloads from multiple subscriptions to a single hub",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Provides a clear separation of concerns, allowing central IT teams to host common services while workload teams manage their own spokes",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enables centralized security policy enforcement and reduces misconfiguration risk by routing traffic through a hub that inspects ingress/egress",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Reduces redundancy and overall operational overhead by using shared hub infrastructure for multiple spokes",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-044",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the reference implementations for Azure landing zones as listed in the provided citations. It accurately lists the four general options from S1 and the five enterprise-scale specific options from S5. All factual claims are supported by the attached citations.",
+   "claims": [
+    {
+     "text": "Azure landing zone reference implementations include Azure Virtual WAN, traditional hub-and-spoke, a foundation implementation, and a version for small enterprises",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The enterprise-scale guidance adds implementations for Enterprise-scale foundation, Enterprise-scale hub-and-spoke, Enterprise-scale Virtual WAN, Enterprise-scale for small enterprises, and Enterprise-scale for Azure Government",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-046",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that standard ExpressRoute private peering traffic is not encrypted by default, which is directly supported by the provided citation S2.",
+   "claims": [
+    {
+     "text": "Standard ExpressRoute private peering traffic is not encrypted by default",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-047",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two methods mentioned in the reference and citation S2: reviewing the Azure Enterprise Scale 'What's new' wiki and running the Azure Governance Visualizer script. The claims are supported by the provided citation.",
+   "claims": [
+    {
+     "text": "The Azure Enterprise Scale 'What's new' wiki flags policies that have been superseded by built-in Azure policies.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Azure Governance Visualizer script marks landing-zone policies as obsolete when a built-in equivalent exists.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-048",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that private DNS zones should be hosted centrally in the subscription containing the hub virtual network, which aligns with the citation stating they are typically hosted in the same subscription where the hub VNet deploys. The reference mentions a 'global connectivity subscription,' which is synonymous with the central connectivity/hub subscription described in the citation and answer.",
+   "claims": [
+    {
+     "text": "Private DNS zones should be hosted centrally in the Azure subscription that contains the hub virtual network.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-049",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the sovereign landing zone as a tailored variant of the Azure landing zone architecture intended for organizations (specifically public sector/government) requiring advanced sovereignty controls. It accurately lists the aligned capabilities (service residency, customer-managed keys, Azure Private Link, confidential computing) and the resulting default encryption/protection. It also correctly details the specific architectural additions (Confidential corp/online management groups) and the application of the Microsoft Cloud for Sovereignty policy baseline for controlling resource locations, deployment types, and key management. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "The sovereign landing zone is a tailored variant of the Azure landing zone architecture.",
+     "sources": [
+      "S1",
+      "S2",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It is designed for organizations, especially government or public-sector customers, that require advanced sovereignty controls.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It aligns Azure capabilities such as service residency, customer-managed keys, Azure Private Link, and confidential computing.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It provides default encryption and protection of data and workloads.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It aligns Azure capabilities to enforce encryption at rest, in transit, and in use.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The design adds dedicated management groups, specifically Confidential corp and Confidential online.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It applies a Microsoft Cloud for Sovereignty policy baseline.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The policy baseline controls resource locations, deployment types, and key management.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It is part of Microsoft Cloud for Sovereignty, which is oriented toward government organizations with sovereignty needs.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-050",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies ExpressRoute as the primary connectivity method with dual circuits for redundancy, Virtual WAN for global transit, and VPN as a backup, all of which are supported by the provided citations. The advice to choose geographically close regions to minimize latency is also supported by S3.",
+   "claims": [
+    {
+     "text": "Use ExpressRoute as the primary connectivity channel for connecting an on-premises network to Azure.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deploy dual ExpressRoute circuits from different peering locations to eliminate single points of failure.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deploy a Virtual WAN hub in each Azure region to provide global transit across regions.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Connect Virtual WAN hubs to on-premises sites via ExpressRoute.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Add site-to-site VPN connections as a backup to enhance resiliency.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Choose Azure regions that are geographically close to your datacenters to minimize latency when using ExpressRoute.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-051",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately summarizes the purpose of Azure Policy based on the provided citations. It correctly identifies the core functions (create, assign, manage policies; enforce rules; scan for compliance) and specific use cases (tagging, regions, SKUs, network placement, authentication) supported by S1 and S4. It also correctly notes the relationship with RBAC and cost management from S2, and the concept of guardrails from S5. All factual claims are supported by the attached citations.",
+   "claims": [
+    {
+     "text": "Azure Policy is a service that lets you create, assign, and manage policies that enforce rules on Azure resources to keep them compliant with corporate standards, security, and cost requirements.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It continuously scans resources, evaluates both existing and new deployments, and generates compliance events for monitoring and reporting.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "By applying these policies you can enforce tagging, region restrictions, SKU limits, network placement, and authentication settings, among other governance controls.",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Policy works alongside RBAC to supplement access controls and supports cost-management guardrails across the enterprise.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "In summary, its purpose is to provide guardrails that ensure security, compliance, and cost-effective usage of Azure services.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-052",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Microsoft Entra Connect cloud sync as the tool for providing SSO to on-prem AD DS users for Entra-backed apps, which is supported by the provided citation S2.",
+   "claims": [
+    {
+     "text": "Deploy Microsoft Entra Connect cloud sync to synchronize on-premises AD DS users and provide secure single sign-on (SSO) to Microsoft Entra ID-backed applications",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-053",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately reflects the key points from the provided citation: identifying affected systems, functions, and business impact, as well as the use of resource names by security tools like Defender for Cloud and Sentinel for referencing logs and alerts. All claims are supported by S1.",
+   "claims": [
+    {
+     "text": "Accurate resource naming lets you quickly pinpoint which systems are affected, understand what functions they support, and assess the business impact during a security incident",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Security tools like Microsoft Defender for Cloud and Microsoft Sentinel use resource names to correlate logs and alerts",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Consistent naming ensures those services can reference the correct resources",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-054",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the two elements (network security controls and Zero Trust access controls) that make up the cloud security perimeter, and the citation S1 explicitly supports this claim.",
+   "claims": [
+    {
+     "text": "The cloud security perimeter consists of network security controls",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The cloud security perimeter consists of Zero Trust access controls",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-055",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the recommended methods for automating subscription creation (IaC, service principals, security groups) and aligns with the provided citations. All factual claims are supported by the specific source identifiers attached to them.",
+   "claims": [
+    {
+     "text": "Use infrastructure-as-code (Bicep or Terraform) to programmatically create and configure the subscription.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Orchestrate the automation with GitHub Actions or Azure Pipelines.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Grant a service principal the permission to create subscriptions.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Have the service principal execute the IaC scripts.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Define a security group that can request new subscriptions through an automated workflow.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Include standard configuration (tags, RBAC, policies, etc.) in the IaC so each new subscription is consistent.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-056",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly lists the eight design areas as described in the reference and supported by citation S1. Each claim is factually accurate and directly supported by the provided text.",
+   "claims": [
+    {
+     "text": "Azure billing and Microsoft Entra tenant is a design area (A)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Identity and access management is a design area (B)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Resource organization is a design area (C)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Network topology and connectivity is a design area (E)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Security is a design area (F)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Management is a design area (D, G, H)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Governance is a design area (C, D)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Platform automation and DevOps is a design area (I)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-057",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The response fails to provide the specific maximum limit (500 virtual network connections) required by the reference. While it correctly states that a limit exists and that scaling is possible via multiple hubs, it omits the essential quantitative detail. Additionally, the citation S1 supports the existence of a limit for 'VM workloads' but does not explicitly state the limit for 'virtual network connections' as requested, making the specific claim unsupported by the provided text without the missing number.",
+   "claims": [
+    {
+     "text": "A single Azure Virtual WAN hub can only support a limited number of directly attached virtual networks (or VM workloads)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "When that limit is reached you can add additional hubs in the same region to scale beyond the single-hub limit",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-059",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the four phases of the landing zone journey as defined in the Ready guide, matching the reference and supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "The Ready guide defines four landing-zone phases",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The first phase is Bootstrap your environment",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Bootstrap your environment includes creating subscriptions manually or programmatically and using subscription-vending modules",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The second phase is Deploy Azure platform landing zone components",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deploy Azure platform landing zone components includes using the accelerator portal, Bicep modules, Bicep Accelerator, or Terraform module",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The third phase is Subscription landing zone vending process",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Subscription landing zone vending process involves provisioning subscriptions via vending modules (Terraform or Bicep)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The fourth phase is Deploy workload landing zone components",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deploy workload landing zone components involves applying cloud-adoption scenarios and related accelerators",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-060",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the four scope levels (management groups, subscriptions, resource groups, and resources) and provides accurate descriptions for each that are fully supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Management groups are top-level containers for applying policies, access, and compliance across multiple subscriptions.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Subscriptions are logical units that associate users with resources and serve as cost and quota boundaries.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Resource groups are logical containers that hold related Azure resources for deployment and management.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Resources are individual service instances such as VMs, storage accounts, or databases placed within a resource group.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-061",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly answers 'No' and provides the essential reasoning (security risk, isolation) supported by the provided citations. S1 explicitly advises against sharing managed identities between dev/test and production to prevent compromised test instances from affecting production data. S3 explicitly advises against sharing managed identities across environments and treating them as separate landing zones.",
+   "claims": [
+    {
+     "text": "You should not use the same managed identity for dev and prod applications.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Sharing a managed identity across environments increases the risk that a compromised test instance could affect production data.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Separate credentials should be created for each environment.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Guidance calls for separate security configurations for different environments.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Guidance explicitly advises against sharing managed identities between dev/test and production landing zones.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-062",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the security and management issues associated with multiple Microsoft Entra tenants, including increased overhead, licensing costs, identity friction, attack surface, service limitations, and lack of centralized management. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Management overhead rises because each tenant must be provisioned, secured, governed, and licensed separately",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "P1/P2 features (e.g., Privileged Identity Management) require individual licenses per tenant",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Global Administrator role can control any subscription linked to its tenant",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "When the Global Administrator role is owned by different teams across multiple tenants it creates ownership and privilege-escalation challenges",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Users and administrators end up with multiple identities and credentials if B2B isn't used",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Multiple identities and credentials increase user friction and the attack surface",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure services that are bound to a single tenant may not work across tenants",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Tenant-bound services limit workloads and cause configuration fragmentation",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "There is no centralized configuration, policy, or licensing management",
+     "sources": [
+      "S5",
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Lack of centralized management leads to duplicated security policies, licensing costs, and increased risk of inconsistent controls",
+     "sources": [
+      "S5",
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-063",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two main approaches for multi-tenant consumers: handling canaries separately in each tenant or using a single canary if following a deployment stamp pattern. It also correctly links the deployment stamp pattern to the recommended automation approach. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Multi-tenant ALZ consumers should follow the canary guidance in each Microsoft Entra tenant separately.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If tenants use a deployment-stamp pattern (identical ALZ structure with only naming differences), a single canary deployment can serve all tenants.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The single-canary approach is common for Managed Service Providers managing multiple similar client tenants.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Customers following the deployment stamp pattern might benefit from Automation approach 2 – Shared application registration (multi-tenant) with multiple service principals.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-064",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the primary reasons for choosing the complete isolation approach: regulatory compliance, the limitation of managed identities in cross-tenant scenarios, and organizational/business unit isolation needs. All claims are directly supported by the provided citations S1 and S4.",
+   "claims": [
+    {
+     "text": "A company may choose the complete-isolation approach when it must enforce strict segregation of each Microsoft Entra tenant for regulatory or governance reasons.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach requires separate automation assets (Git repo, pipelines, identities) per tenant.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If the organization only permits managed identities for platform automation, this approach is required because managed identities do not support cross-tenant scenarios.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It aligns with business-unit or organizational isolation needs where each unit runs its own tenant independently.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-065",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Site-to-Site VPN as the alternative to ExpressRoute for connecting Azure to another cloud provider. All factual claims are supported by the provided citations: S1 lists it as Option 3, S2 confirms it is the fastest deployment option if ExpressRoute isn't in use, and S3 explicitly recommends it when ExpressRoute isn't required or available.",
+   "claims": [
+    {
+     "text": "Use a Site-to-Site VPN over the public internet to connect Azure to the other cloud provider's network when ExpressRoute is not available or not required.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This option provides the quickest deployment if you haven't already implemented ExpressRoute or its equivalent in the other cloud.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It is the recommended fallback connectivity method in the design recommendations when ExpressRoute isn't required or isn't available.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-067",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that a single Azure VPN Gateway can run up to five concurrent packet captures, which is directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "A single Azure VPN Gateway can run up to five packet captures concurrently.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-069",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that the same NetOps role definition can be used for both central IT and spoke teams by assigning it at different scopes (hub vs. spoke subscriptions/resource groups). This aligns with the reference and is supported by the provided citations. S1 explicitly details the hub-and-spoke example and scope-based assignment for least privilege. S2 supports the general principle of role-based access control and separation of responsibilities, though S1 is the primary evidence for the specific scenario.",
+   "claims": [
+    {
+     "text": "Use the same NetOps role definition but assign it at different scopes",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Give central IT the NetOps role on the hub subscription (or hub resource group)",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Give each spoke team the NetOps role on its own spoke subscription or resource group",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scope-based assignments ensure each group can only manage networking within its assigned area",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scope-based assignments prevent broader access",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The role definition remains identical, preserving consistency",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The limited scope enforces the principle of least privilege",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-071",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately summarizes the role of DevOps in managing Azure landing zones as described in the citations. It correctly identifies DevOps as a framework guiding the lifecycle, lists specific areas of guidance (organization, architecture, CI/CD, incidents, automation, culture) supported by S4, and correctly identifies the cross-functional platform team responsible for execution supported by S5. All claims are factually consistent with the provided sources.",
+   "claims": [
+    {
+     "text": "DevOps provides the people-process-technology framework that drives the end-to-end lifecycle of Azure landing zones.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on how to self-organize.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on how to evolve the architecture.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on how to plan and iterate implementations.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on how to apply version control with CI/CD.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on how to operate and respond to incidents.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on the level of automation for provisioning and self-healing.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on how to collaborate across the organization.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "DevOps guides the team on fostering a security-first, continuous-learning culture.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The work is carried out by a cross-functional platform team.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This team designs, builds, provisions, manages, and maintains the landing zones.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The team draws members from central IT, security, compliance, and business units.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-072",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the Terraform Registry and GitHub repository as the primary locations for documentation and examples, which is supported by citation S1. It also correctly mentions HashiCorp Learn as a source for deployment tutorials, supported by S1. The claim about the Getting Started wiki is supported by S3. All factual claims are accurate and cited.",
+   "claims": [
+    {
+     "text": "You can view the enterprise-scale Terraform module documentation and examples on the Terraform Registry page for the module.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can view the enterprise-scale Terraform module documentation and examples in its GitHub repository.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The GitHub repository includes tutorials and sample configurations.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Registry entry links to the module’s Getting Started wiki.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Additional hands-on examples are available through HashiCorp Learn.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-073",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that Azure Policy for Private Endpoints Private DNS Zone automatically links spoke tenants to hub tenant Private DNS Zones via Azure Lighthouse, and that landing zone owners can modify the zone via Lighthouse delegation. Both claims are directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "Azure Policy for Private Endpoints Private DNS Zone is automatically linked from spoke Microsoft Entra tenants to centralized Private DNS Zones in the hub Microsoft Entra tenant when using Azure Lighthouse.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Application landing zone owners can modify the Private DNS Zone through their Lighthouse authorizations.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-074",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the specific scenarios where Azure Virtual WAN is recommended over traditional hub-and-spoke setups (more than two regions, global transit, minimizing overhead) and supports each claim with accurate citations from the provided documentation.",
+   "claims": [
+    {
+     "text": "Azure Virtual WAN is recommended for organizations with hub-and-spoke architectures across more than two Azure regions.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Virtual WAN is recommended when global transit connectivity between landing-zone virtual networks across regions is required.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Virtual WAN simplifies management by providing a single, centrally managed architecture that reduces the overhead of configuring many peering relationships and UDRs.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Virtual WAN is ideal for large or global deployments that need transitive routing across Azure regions and on-premises locations.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Virtual WAN eliminates the need to manually set up transitive routing for Azure networking.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Virtual WAN should be used when you want to minimize network-management complexity while supporting cross-region traffic.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-075",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the key components of a good Bicep module (logical grouping, parameters, resources, outputs) and the importance of documentation/reusability, all of which are supported by the provided citation S1. The specific example of an Azure Function, hosting plan, and storage account matches the reference and citation.",
+   "claims": [
+    {
+     "text": "A good Bicep module should include a logical grouping of related Azure resources defined together.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "An example of such a grouping is an Azure Function, its hosting plan, and a storage account.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Bicep modules should include Parameters that let callers supply values.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Bicep modules should include Resources blocks that declare the infrastructure objects the module will create or manage.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Bicep modules should include Output values that return useful information to the calling template.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Modules should have clear documentation of purpose and usage for reuse across deployments.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-078",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the recommendation to create the Virtual Network Manager instance in the Connectivity subscription and scope it to the intermediate root management group, as supported by citation S1. The additional detail about the security administrator feature is also supported by the same citation.",
+   "claims": [
+    {
+     "text": "Create the Virtual Network Manager instance in the Connectivity subscription.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Set the scope of the Virtual Network Manager instance to the intermediate root management group.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The scope can be set to the root management group or tenant for organization-wide rules.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enabling the security administrator feature on the instance allows applying organization-level security rules across all virtual networks in the landing-zone hierarchy.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-079",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that a single Azure Monitor Logs workspace should be deployed for central management, with exceptions for Azure RBAC, data sovereignty, and data retention policies. This aligns with the provided citation S1 and the reference. All factual claims are supported by the citation.",
+   "claims": [
+    {
+     "text": "Deploy a single Azure Monitor Logs workspace for central management",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Separate workspaces may be required due to Azure RBAC constraints",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Separate workspaces may be required due to data-sovereignty requirements",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Separate workspaces may be required due to specific data-retention policies",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-081",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that the initial onmicrosoft.com domain cannot be modified, which aligns with the reference and is supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "The *.onmicrosoft.com domain assigned when a Microsoft Entra tenant is created cannot be changed later.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-082",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the reasons for IAM in the cloud (security foundation, access control, audit, risk mitigation) and supports each claim with the provided citations S1 and S3, which contain the corresponding factual statements.",
+   "claims": [
+    {
+     "text": "Identity and access management is the foundation for security assurance in a public cloud",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "IAM grants access only after proper authentication and authorization controls are applied",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "IAM protects data and resources by enforcing who can request and receive access",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "IAM establishes a security perimeter for the environment",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Consistent IAM ensures the right individuals (or workloads) can access the right resources at the right time for the right reason",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "IAM provides reliable audit logging and non-repudiation of actions",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Centralizing identity services reduces the risk of unauthorized privilege escalation and data exfiltration across complex, heterogeneous cloud landscapes",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-083",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately describes EPAC as an open-source PowerShell-based project for integrating IaC with Azure Policy. It correctly identifies key capabilities such as stateful deployments, support for complex scenarios (multitenant, sovereign cloud), policy exemptions, documentation, and export of existing policies. It also correctly notes the supported deployment methods (Azure DevOps, GitHub Actions, PowerShell) and the architectural shift where EPAC becomes the source of truth, replacing the policy deployment features of Azure landing zone accelerators. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Enterprise Policy as Code (EPAC) is an open-source project built on a PowerShell module that lets you integrate infrastructure-as-code with Azure Policy management.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It provides a stateful, source-of-truth approach for deploying and managing policies.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It supports complex scenarios such as multitenant, sovereign-cloud, and non-standard management-group structures.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It adds capabilities like policy exemptions, documentation, and export of existing custom policies.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "EPAC can be executed via Azure DevOps, GitHub Actions, or PowerShell pipelines.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It allows separate identities for policy and role-assignment deployments.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "When adopted, EPAC replaces the policy deployment features of Azure landing-zone accelerators.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It becomes the sole source of truth for policies in the environment.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-084",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": true,
+   "verdict": "pass",
+   "reason": "Correctly identifies design and quality goals with valid citations.",
+   "claims": [
+    {
+     "text": "The main objective of TDD is to achieve better design",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The main objective of TDD is to achieve higher quality of the landing-zone code and its underlying infrastructure",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-085",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies using a resource selector like resourceLocation to target specific regions during policy assignment, which is supported by the provided citation.",
+   "claims": [
+    {
+     "text": "Use a resource selector (e.g., resourceLocation) in the policy assignment to filter and apply the tag policy only to resources in the desired Azure region",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-086",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the maintenance differences: AD DS on VMs is IaaS requiring admin management and patching, while Azure AD Domain Services is managed by Microsoft with no direct admin access to DCs and no admin responsibility for patching. All claims are supported by citation S1.",
+   "claims": [
+    {
+     "text": "AD DS deployed on Azure VMs is an IaaS solution",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Administrators must manage the virtual machines, apply OS and domain-controller patches, and perform all routine maintenance themselves for AD DS on VMs",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure AD Domain Services is a fully managed Azure service",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Admins have no direct access to the domain controllers in Azure AD Domain Services",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Microsoft handles patching and other maintenance operations for Azure AD Domain Services",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-090",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the required SKUs (Ultra Performance or ErGw3AZ) for the virtual network gateway when using FastPath with OCI, which is explicitly supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "FastPath with OCI requires an ExpressRoute virtual network gateway that uses either the Ultra Performance SKU or the ErGw3AZ SKU",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-092",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the specific function regarding templates (establishing a common set of reusable templates and libraries) and the associated practice (fostering InnerSourcing, e.g., Azure-verified modules) as described in the citation. The citation S1 explicitly supports these claims.",
+   "claims": [
+    {
+     "text": "Enabling teams should establish a common set of reusable templates and libraries for application and platform teams",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enabling teams should foster InnerSourcing, such as Azure-verified modules",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-093",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that the tenants are kept separate because parts of the corporation or acquired companies might be sold in the future, which aligns with the reference and citation S1. The claim that they retain separate Azure and Microsoft 365 services is also supported by S1.",
+   "claims": [
+    {
+     "text": "Contoso keeps Fabrikam and Tailwind in their own Microsoft Entra tenants",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The acquired companies retain separate Azure and Microsoft 365 services",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The tenants are kept isolated because parts of the Contoso Corporation and its acquired companies might be sold in the future",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-094",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately defines an AI factory based on the provided citation, including the core definition, optimization targets, and scaling benefits. All factual claims are directly supported by the text in S1.",
+   "claims": [
+    {
+     "text": "An AI factory is a system of repeatable business processes and standardized artifacts that enables the development and deployment of a large set of machine learning use cases",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "An AI factory optimizes team setup, recommended practices, MLOps strategy, architectural patterns, and reusable templates tailored to business requirements",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It relies on repeatable processes and reusable assets to help an organization efficiently scale from dozens to thousands of use cases",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-095",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the two-tier hierarchy structure (environment first, then geography) as described in the citation. All factual claims are supported by the provided source S2.",
+   "claims": [
+    {
+     "text": "The current hierarchy uses multiple management groups",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The first tier groups by environment (dev, test, prod)",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The second tier groups those environment groups by geography (region)",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-096",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately summarizes the topics covered in the Infrastructure as Code section for Azure Landing Zones, including benefits, tool selection (native vs. non-native), approach (imperative vs. declarative), module management, and CI/CD pipelines. All claims are supported by the provided citations S3 and S4.",
+   "claims": [
+    {
+     "text": "The IaC section covers adopting an IaC approach to deploy, manage, govern, and support landing zones, including benefits of automation and reduced configuration effort.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The IaC section covers choosing between Azure native tools (e.g., Azure CLI, ARM templates, Bicep) and non-native tools (e.g., Terraform) based on organizational experience and multicloud needs.",
+     "sources": [
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The IaC section covers deciding on an imperative versus declarative IaC style and understanding deployment scopes within Azure’s management hierarchy.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The IaC section covers using reusable IaC modules, with guidance on publishing them to public registries, private registries, or version-control systems to avoid repetitive code.",
+     "sources": [
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The IaC section covers implementing CI/CD pipelines to deploy IaC artifacts and enforce quality and consistency across environments.",
+     "sources": [
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-097",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the main drivers (growth in use cases/teams, compute scarcity, management overhead) and cites S1, which explicitly supports these points.",
+   "claims": [
+    {
+     "text": "The primary driver is the organization's growth in ML use cases and teams.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This growth creates scarce compute resources.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This growth adds management overhead.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Company-scale capacity and quota management are essential to address these issues.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-098",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly answers that subscriptions from different Azure offers can be used together in a landing zone architecture. It accurately states that these subscriptions must reside in the same Microsoft Entra tenant to be part of the management group hierarchy, while noting that billing can span multiple tenants. All claims are supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "A landing-zone architecture can include subscriptions from any Azure offer, such as Enterprise Agreement, Microsoft Customer Agreement, or CSP.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "All of those subscriptions must reside in the same Microsoft Entra tenant to be placed into the landing-zone's management-group hierarchy.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Billing can span multiple tenants if needed.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-099",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the reasons to avoid complex management group hierarchies (frequent amendments, inefficient scaling, lack of value, management overhead) and the recommendation for a flatter structure (3-4 levels). All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Complex management group hierarchies can require frequent amendment, scale inefficiently, and lack value.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Complex management group hierarchies increase management overhead.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A flatter hierarchy (three to four levels) reduces complexity and operational burden.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deeply nested groups can duplicate organizational structures without adding benefit.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Deeply nested groups can hinder policy and billing clarity.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-100",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the method for automatic cleanup (tagging with expiration date and using automation) as supported by the citations. It also correctly includes the subsequent step of moving the sandbox to the decommissioned management group and applying budget policies, both of which are supported by the provided text.",
+   "claims": [
+    {
+     "text": "Tag each sandbox subscription with an expiration date at creation",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Run automation (e.g., Azure Automation/Logic Apps) on a schedule that reads the tag and cancels or deletes the subscription when the date is reached",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "After deletion, move the sandbox to the decommissioned management group to maintain governance",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Apply a default budget policy at the sandbox management-group level to get cost alerts before expiration",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-101",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Microsoft Purview as the recommended tool for data governance and risk management in analytics deployments, which is directly supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Microsoft Purview is the recommended tool for data governance, protection, and risk management in cloud-scale analytics deployments.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-102",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly addresses how to limit permissions on DevOps tools by citing specific best practices found in the provided sources, including RBAC, security groups, conditional access, entitlement management, and auditing. All factual claims are supported by the attached citations.",
+   "claims": [
+    {
+     "text": "Use role-based access control (RBAC) through Microsoft Entra ID and assign users only the Azure DevOps roles they need.",
+     "sources": [
+      "S2",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Assign users the Basic access level and Contributor group for platform teams.",
+     "sources": [
+      "S2",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Restrict repository, branch, and pipeline permissions with security groups, branch policies, and by disabling permission inheritance wherever possible.",
+     "sources": [
+      "S2",
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Apply conditional access policies (MFA, IP address, device compliance) to Azure DevOps to enforce additional access controls.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Leverage Microsoft Entra ID entitlement management and Privileged Identity Management for time-bound or just-in-time elevated access to DevOps tools.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Periodically audit permissions and usage by streaming audit events to Log Analytics (or Microsoft Sentinel) and create alerts for unexpected permission changes.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-103",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The response omits the critical requirement stated in the reference: that any user with permissions to create subscriptions must be protected with Multi-Factor Authentication (MFA). While the other claims are supported by the citations, the failure to include this essential security control results in a material omission.",
+   "claims": [
+    {
+     "text": "Assign subscription-creation rights only to designated identities (users or service principals) and manage them through Azure RBAC and Microsoft Entra groups",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use Privileged Identity Management (PIM) for any elevated (write) access to those groups, ensuring standing access is minimized",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Prefer programmatic creation via a service principal that has been granted the “create subscription” permission",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Place that service principal in a dedicated security group that can request new subscriptions through an automated workflow",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Restrict the ability to create non-Enterprise Agreement subscriptions by using manual processes or Azure Support blocks",
+     "sources": [
+      "S3",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Hand off the subscription to the application team only after the platform team has applied the appropriate identity and RBAC controls",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-104",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the four specific conditions under which the landing zone architecture does not need to be modified when multiple regulations apply, matching the provided citation S1 exactly.",
+   "claims": [
+    {
+     "text": "You can skip modifying the landing-zone architecture when multiple regulations require the same Azure Policy assignments.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can skip modifying the landing-zone architecture when one set of controls is a superset of the other(s), so the superset covers all.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can skip modifying the landing-zone architecture when controls do not overlap, allowing a single implementation to satisfy each regulation.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can skip modifying the landing-zone architecture when regulations differ only in implementation style (e.g., different authorization models) where you can choose the one that best fits your organization.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-105",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Azure VPN Gateway and Azure ExpressRoute as the hybrid connectivity services used initially for lift and shift, which is fully supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Initially, lift-and-shift migrations use hybrid connectivity services such as Azure VPN Gateway or Azure ExpressRoute.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-106",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the built-in policy 'Azure Synapse workspaces should allow outbound data traffic only to approved targets' and explains that it enforces the `preventDataExfiltration` setting to deny managed private endpoints linking to services outside the customer tenant or permitted tenant IDs. It also correctly advises assigning the policy at the top-level management group and using exemptions where necessary. All claims are supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Enable the built-in policy 'Azure Synapse workspaces should allow outbound data traffic only to approved targets'.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This policy enforces the `preventDataExfiltration` setting on Synapse workspaces.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The policy denies managed private endpoints that link to services outside the customer tenant or a permitted set of tenant IDs.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Assign this policy at the top-level management group (or the appropriate scope).",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use exemptions only where necessary.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The policy's effect is Deny, so any attempt to create a managed private endpoint that could exfiltrate data will be blocked.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-108",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the shared criteria (technical knowledge, success, ethics) and the distinguishing factor (additional auditing process for Azure Expert MSPs) based on the provided citation S1.",
+   "claims": [
+    {
+     "text": "Both Advanced Specialization Partners and Azure Expert MSPs demonstrate deep technical knowledge, proven success, and ethical business practices",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Expert MSPs meet all the same criteria as Advanced Specialization Partners",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure Expert MSPs must also pass an additional, time- and cost-intensive auditing process",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-109",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that checking code early with CI triggers automated static analysis, validation, and test deployments to catch errors quickly (fail-fast/shift-left), which aligns with the provided citation S1.",
+   "claims": [
+    {
+     "text": "Developers who check their code early with CI trigger an automated process that runs static code analysis, validation and test deployments on every change",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This process catches errors quickly using the 'fail-fast' or 'shift-left' approach",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach prevents issues from reaching later stages and helps maintain code quality",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-110",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the reasons for merging tenants (reducing overhead, simplifying administration/collaboration, unified brand/domain) and cites S1, which explicitly supports these points in the context of acquisitions.",
+   "claims": [
+    {
+     "text": "Companies merge multiple Microsoft Entra tenants after an acquisition to reduce management overhead.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Merging tenants simplifies identity administration and improves the collaboration experience across the combined organization.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Consolidation allows a single custom domain (e.g., contoso.com) to be used for all identities, providing a unified brand identity.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Merging avoids the complexities of maintaining separate tenant policies, licensing, and security configurations.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-112",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response accurately reflects the content of the provided citation S1, covering availability, reliability, security, scalability, issue detection, cost optimization, and capacity planning. All claims are supported by the source.",
+   "claims": [
+    {
+     "text": "Monitoring platform landing zone components ensures the environment remains available, reliable, secure, and scalable",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It lets you promptly detect and resolve issues, optimize resource utilization, and proactively address security threats",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Continuous performance and health monitoring helps minimize downtime, control costs, and maintain efficient operation",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Capacity-planning insights let you anticipate resource needs and scale the platform as demand grows",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-113",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies 'Write access' as the typical role needed for platform team members who modify and deploy Azure Landing Zones, which is directly supported by citation S1.",
+   "claims": [
+    {
+     "text": "Write access is typically sufficient for platform team members who modify and deploy Azure Landing Zones",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-114",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that spokes can be connected directly using virtual network peering without going through the hub, and it includes the necessary caveat about reviewing architecture and security to ensure no critical controls are bypassed. Both claims are supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "You can link spokes directly by using virtual network peering, which lets the spokes communicate without routing traffic through the hub.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You should perform a thorough architecture and security review to confirm that bypassing the hub doesn't skip any required security or auditing controls.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-115",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that the new Security management group should be placed directly under the Platform management group, which is explicitly supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Place the new Security management group directly under the Platform management group in your hierarchy",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-116",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the platform team as the entity that sets up new subscriptions for app teams, which is supported by the provided citation S2.",
+   "claims": [
+    {
+     "text": "The platform team creates and configures new subscriptions for the application teams.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The platform team takes the request, provisions the subscription, and hands it off to the app team.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-117",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the first step in the migration process as determining if the policies are currently assigned at any scope, and it correctly mentions using the Azure Governance Visualizer's TenantSummary to check this. This is fully supported by citation S4.",
+   "claims": [
+    {
+     "text": "The first thing to do is determine whether the Azure landing-zone policies you plan to migrate are already assigned at any scope in your Azure estate.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can use the Azure Governance Visualizer's TenantSummary to determine policy scope.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-119",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies that relying on a single peering location creates a single point of failure and vulnerability to outages, which is supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Relying on ExpressRoute circuits from a single peering location creates a single point of failure",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Relying on ExpressRoute circuits from a single peering location leaves your organization vulnerable to outages at that peering site",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "n-120",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Azure Virtual Network Manager as the tool to centralize NSG rules. All specific steps (creating the instance, enabling security administrator, defining rules, grouping VNets) are supported by the provided citations S4 and S5. The claim about delegating lower-level rules to application teams is supported by S4 and S5.",
+   "claims": [
+    {
+     "text": "Use Azure Virtual Network Manager to centralize NSG rules across multiple VNets.",
+     "sources": [
+      "S1",
+      "S4",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Create a Virtual Network Manager instance in a hub (e.g., the Connectivity subscription) and set its scope to the appropriate management group.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Enable the security-administrator feature on the Virtual Network Manager instance.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Define security-administrator rules that explicitly allow or deny traffic.",
+     "sources": [
+      "S4",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "These rules are applied to all VNets and subnets in the defined scope, overriding individual NSG configurations.",
+     "sources": [
+      "S4",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Group the target VNets (statically or dynamically) within Virtual Network Manager so the same rule set is enforced across the entire group.",
+     "sources": [
+      "S4",
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach lets you centrally manage NSG policies while still delegating lower-level NSG rule creation to application teams.",
+     "sources": [
+      "S1",
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-002",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Microsoft Cloud for Sovereignty as the offering that adds confidential compute management groups to a landing zone for regulated industries, which is directly supported by the provided citation S1.",
+   "claims": [
+    {
+     "text": "Microsoft Cloud for Sovereignty adds confidential-compute management groups to a landing zone for regulated-industry workloads",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-003",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The answer incorrectly states that RBAC role assignments should not be placed at the management group scope, whereas the reference indicates that management groups are used for policy assignment and even suggests a platform management group for common policies and Azure role assignments. The citation S1 supports placing landing zone role assignments at a lower scope for governance reasons, but it does not support the blanket prohibition or the claim that it is 'not fine' to assign roles at the management group scope in general, especially given the reference's mention of platform management groups for role assignments.",
+   "claims": [
+    {
+     "text": "Workload-team RBAC role assignments should be placed at the subscription or resource-group level, not at the management-group scope.",
+     "sources": [
+      "S1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Policy assignments are kept at the management-group level.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Role assignments are recommended at a lower scope to preserve proper governance.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-004",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies 'aisa' as the abbreviation for a Cognitive Services multi-service account (kind CognitiveServices) and cites S1, which explicitly lists this mapping in the table.",
+   "claims": [
+    {
+     "text": "The abbreviation for a Cognitive Services multi-service account (kind CognitiveServices) is aisa",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-005",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the Azure Landing Zones Bicep implementation as the code base to use for adding custom policy definitions and assignments. The citations S1 and S2 explicitly support the existence of guidance for the Bicep implementation regarding custom policy definitions, initiatives, and assignments.",
+   "claims": [
+    {
+     "text": "Use the Azure Landing Zones Bicep implementation",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Bicep code base provides modules/guidance for adding custom Azure Policy definitions",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Bicep code base provides modules/guidance for adding custom Azure Policy initiatives",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Bicep code base provides modules/guidance for adding custom Azure Policy assignments",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-008",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Azure AD B2C as the service for customer sign-in that is independent of the landing zone tenant, which is supported by the provided citations.",
+   "claims": [
+    {
+     "text": "You can use Azure AD B2C for customer sign-in to your SaaS app",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Azure AD B2C works regardless of which Microsoft Entra tenant hosts your landing zone",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-009",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly states that deleted subscriptions count against the limit for Enterprise Agreement billing accounts, which is supported by the citation. The question asks generally about 'billing account', and the citation confirms this specifically for EA accounts, which is the primary context for the 5,000 limit mentioned in the reference. The claim is accurate and cited.",
+   "claims": [
+    {
+     "text": "Deleted subscriptions are included in the total count for a billing account’s subscription limit",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-010",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies the required roles (Application Administrator or Global Administrator) and the context (platform team configuring for app owner) based on the provided citation. All factual claims are supported by S1.",
+   "claims": [
+    {
+     "text": "The platform team must have an Application Administrator or Global Administrator role in Microsoft Entra ID to configure Microsoft Entra application proxy for the app owner",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-011",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies that the DDoS plan should be in the connectivity subscription and that all landing zone and platform VNets should use it, which is fully supported by citation S2. The reference's note about secure virtual hubs is a limitation not required to answer the specific question about where the plan lives and which networks use it in the standard landing zone context described in the citation.",
+   "claims": [
+    {
+     "text": "The DDoS protection plan should be created in the connectivity subscription.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A single Azure DDoS Standard plan is used for the whole landing-zone environment.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "All landing-zone virtual networks are associated with that plan.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "All platform virtual networks are associated with that plan.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-013",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the Azure Customer Enablement Offers page as the location for partner offers and accurately describes the filtering process using the 'Cloud Adoption Framework Methodology' (set to Ready) and 'Regions' dropdowns. It also correctly states that the offers come from vetted Azure Advanced Specialization Partners or Azure Expert Managed Services Providers. All claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "The Azure Customer Enablement Offers page is the marketplace of certified Azure partner offers.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can filter the list by selecting 'Ready' in the 'Cloud Adoption Framework Methodology' dropdown.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can filter the list by selecting your region in the 'Regions' dropdown.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "These filters show offers aligned with the Ready methodology in your area.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "You can find landing zone offers by scanning the links at the bottom of the offer tiles.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The offers come from Azure Advanced Specialization Partners or Azure Expert Managed Services Providers.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Microsoft vets and approves these partners/offers.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-014",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The response omits the essential recommendation to run Network Watcher packet capture regularly, which is required by the reference. While the NSG flow logs and Traffic Analytics part is supported, the material omission of packet capture causes a fail.",
+   "claims": [
+    {
+     "text": "Enable NSG flow logs on all critical VNets/subnets",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Feed the logs into Traffic Analytics",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This allows for near-real-time inspection and analysis of inbound, outbound, and east-west traffic across the landing zone",
+     "sources": [
+      "S2"
+     ],
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "c-017",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The answer correctly identifies Key Vault, Cognitive Services, and SQL Server as the services that should have the policy applied, which aligns with the citation stating to replicate the policy for these services. The citation explicitly supports these three services.",
+   "claims": [
+    {
+     "text": "Key Vault should have the deny-policy applied to block private-endpoint connections to other tenants",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Cognitive Services should have the deny-policy applied to block private-endpoint connections to other tenants",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "SQL Server should have the deny-policy applied to block private-endpoint connections to other tenants",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-018",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that managed identities do not support cross-tenant scenarios and that a multi-tenant application registration is required to authenticate to multiple tenants with a single set of credentials. All factual claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Managed identities do not support cross-tenant scenarios",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Using managed identities for cross-tenant deployment would require a separate identity per tenant",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A multi-tenant application registration is needed to authenticate to many tenants with one set of credentials",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This approach involves creating a service principal in each tenant based on the application registration",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-019",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies Microsoft Cloud for Sovereignty as the offering that includes the sovereign landing zone for public sector customers. Both claims are directly supported by the provided citations S1 and S2.",
+   "claims": [
+    {
+     "text": "Microsoft Cloud for Sovereignty includes the sovereign landing zone",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The sovereign landing zone is for public sector customers",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-020",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies that while separate subscriptions per environment are the ideal for isolation, a single subscription can be used for multiple environments under specific conditions (shared teams, policies, or architectural constraints like App Service plans). All factual claims are supported by the provided citations S1 and S2.",
+   "claims": [
+    {
+     "text": "Ideally, each application environment (dev, test, prod) should have its own subscription to keep isolation and policy control.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A single subscription can be used for multiple environments if they cannot be isolated, have the same functional teams, or can share the same policies.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "When using a single subscription for multiple environments, behavior can be differentiated using archetype-aligned management groups, sandbox subscriptions, or subscription-level policies.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "For workloads such as Azure App Service that require a single App Service plan, Microsoft recommends a single subscription.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "When using a single subscription for App Service workloads, security should be managed with RBAC and PIM at the resource-group level.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-021",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the location of the guidance (ALZ-Bicep migration section) and accurately describes its content (steps for moving custom policies to built-in ones) based on the provided citations.",
+   "claims": [
+    {
+     "text": "The guidance is in the Azure landing-zone governance guide under “Migrate Azure landing zone custom policies to Azure built-in policies → Update steps for ALZ-Bicep deployments.”",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "It provides the manual, high-level steps and references for moving ALZ-Bicep custom policies to built-in ones.",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-022",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that a non-zonal SKU like VpnGw2 can be deployed for branch office Site-to-Site VPN, and that zone-redundant gateways should be used where available for higher resilience. This aligns with the citation S2 which advises using VPN gateways for branches and deploying zone-redundant gateways where available for higher resilience, implying non-zonal is acceptable otherwise.",
+   "claims": [
+    {
+     "text": "You can deploy a standard (non-zonal) VPN gateway SKU such as VpnGw2 for a branch-office Site-to-Site VPN",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If you need higher resilience you should use a zone-redundant gateway where it's available",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-023",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the core strategy: isolating identity services in a dedicated Identity subscription under the platform management group and restricting administrative access to the platform team using RBAC and PIM. All factual claims are supported by the provided citations.",
+   "claims": [
+    {
+     "text": "Deploy domain controllers, Entra Connect, and other identity components in an Identity subscription under the platform management group.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Keeping identity components separate from application workloads ensures only the platform team can manage them.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Assign administrative roles to security groups, not to individual users.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Use Microsoft Entra PIM to protect privileged roles with just-in-time access and require approval for elevated permissions.",
+     "sources": [
+      "S2",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The platform team should configure the landing zone's access controls (RBAC, custom roles, PIM) when provisioning it.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Application owners can manage their resources but cannot change the underlying identity platform.",
+     "sources": [
+      "S1",
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Apply the principle of least privilege and separate security configurations for each environment.",
+     "sources": [
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-024",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies NSG flow logs as the required type of flow logs for critical VNets and subnets to gain traffic insights, aligning with the reference. It also correctly notes that these logs are captured by Azure Network Watcher and can be exported, which is supported by the provided citations. All factual claims are supported by the attached sources.",
+   "claims": [
+    {
+     "text": "Enable Network Security Group (NSG) flow logs on all critical VNets and subnets",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Feed NSG flow logs into Traffic Analytics for detailed traffic insights",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "NSG flow logs are captured by Azure Network Watcher",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    },
+    {
+     "text": "NSG flow logs can be exported for analysis",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-025",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly identifies the three standard platform subscriptions (Identity, Management, Connectivity) and lists representative resources for each that are supported by the provided citations. While the reference mentions Virtual WAN and the answer mentions hub-VNet, S1 explicitly supports hub-VNet as a central networking resource, making the claim valid within the context of the provided evidence. The answer does not contradict the reference's note about the absence of a separate security subscription, as it groups security under Identity/Management which aligns with S1's 'Identity and Security' and 'Management and DevOps' groupings.",
+   "claims": [
+    {
+     "text": "Stand up three separate platform subscriptions: Identity, Management, and Connectivity.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Identity subscription contains Azure AD, identity and security services, and related policies.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Management subscription hosts centralized logging (Log Analytics), DevOps pipelines, automation tooling, and security/monitoring resources.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The Connectivity subscription provides central networking resources such as hub-VNet, DDoS Protection plans, VPN/ExpressRoute, and other connectivity services.",
+     "sources": [
+      "S1",
+      "S2"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-027",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "pass",
+   "reason": "The response correctly states that ExpressRoute FastPath is available on all circuit types, requires an Ultra Performance or ErGw3AZ gateway SKU, and notes that certain features (like UDRs on the gateway subnet) are not supported. All claims are supported by the provided citations S1 and S4.",
+   "claims": [
+    {
+     "text": "ExpressRoute FastPath is supported on all ExpressRoute circuit types.",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "To enable FastPath, a virtual network gateway using either the Ultra Performance SKU or the ErGw3AZ SKU is required for route management.",
+     "sources": [
+      "S1",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Certain FastPath capabilities, such as user-defined routes (UDRs) on the gateway subnet, are not supported.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "c-028",
+   "model": "qwen/qwen3.8-27b",
+   "max_tokens": 950,
+   "format_retry": false,
+   "verdict": "fail",
+   "reason": "The response incorrectly states that it is acceptable to run more than one Entra tenant, whereas the provided reference explicitly states 'No; avoid creating multiple Microsoft Entra tenants and standardize on a single directory and identity.' While the citations support the nuance that exceptions exist, the direct answer contradicts the specific reference provided for this evaluation.",
+   "claims": [
+    {
+     "text": "You can run more than one Microsoft Entra tenant, but only when a single tenant cannot meet specific requirements.",
+     "sources": [
+      "S1",
+      "S3",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A single corporate tenant is the default and should be used unless there are unmet needs.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scenarios such as a SaaS ISV that needs one tenant for corporate resources and another for the SaaS solution are considered valid reasons for a second tenant.",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Using multiple tenants increases management overhead and licensing costs.",
+     "sources": [
+      "S2",
+      "S4"
+     ],
+     "supported": true
+    },
+    {
+     "text": "If multiple tenants are required, each tenant must have its own landing-zone deployment and associated management groups, policies, and subscriptions.",
+     "sources": [
+      "S5"
+     ],
+     "supported": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "answers_scored": 138,
+  "claims": 509,
+  "supported_claims": 502,
+  "answers_without_claims": 0,
+  "faithfulness": 0.9862475442043221
+ }
+}

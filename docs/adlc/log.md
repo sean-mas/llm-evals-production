@@ -89,3 +89,63 @@ The pasted verdicts matched every changed card in order, with no duplicates. All
 Owner requested both fixes and the M3 start. Kept the planned thresholds and predictions unchanged. [Scoring report](../../reports/scoring-v1.json) records full self-credit on 150 A and 116 B references. The original missing-phrase list remains for comparison. Alternatives are editorial and specific to each question. Four requirements that repeated the premise or requested irrelevant details were removed with reasons. Self-credit tests consistency and cannot validate unseen answers.
 
 Of the 39 flagged B cases, 5 have verified evidence. The remaining 34 are excluded only for B and paired runs. These exclusions limit generalization to topics that disappeared. The unchanged normal subset relies on same-page phrase presence, which cannot detect a reversal of meaning. The full-set power estimate does not apply to smaller paired comparisons.
+
+## 2026-12-19 · M3 · retrieval before generation
+
+[Recorded baseline](../../reports/runs/m3-search.json) on A with the unmodified configuration and in-memory Qdrant. The expected page appeared for 141 of 150 answerable questions (0.94). The expected page was present for 115 of 120 normal questions and 26 of 30 changed questions. Page recall clears the 0.85 bar. The correct page can contain an irrelevant chunk, so this does not establish answer quality.
+
+The evidence filter would stop 9 answerable questions, 7 with the expected page retrieved. It would also stop 23 of 30 out-of-scope questions. The model can still decline the rest. Keep the threshold unchanged for this baseline. Diagnose weak evidence on separate calibration data before a new release attempt.
+
+The [blind sample](../../reports/review/answer-check.html) uses a fixed seed and only answerable questions, with changed cases deliberately overrepresented. Treat refusals as failed answers here. Do not extrapolate its pass rate to all traffic. The independent judge sees the response, reference and citations without the owner's labels. The owner sample checks the binary verdict, not every claim.
+
+Baseline provenance after the M2 squash merge: search commit `c42c837` corresponds to `78d4777`, and generation commit `ce8bd3f` to `93d550d`. Verified identical trees before recording this mapping. The original run files retain their actual execution SHAs. The [answer sample](../../reports/runs/m3-label-sample.json) contains 18 Groq generations and 2 evidence-gate stops.
+
+## 2026-12-19 · M3 · grader checked against owner labels
+
+The [owner labels](../../data/golden/m3-owner-labels.json) include 17 passes and 3 fails. The [grader run](../../reports/runs/m3-judge.json) agreed on 90%, with 0 false passes and 2 false fails (c-007, c-029). It passed the pre-registered binary agreement gate. One disagreement was a refusal the owner accepted. Preserve the verdict as submitted. There were only three human failures, so false-pass performance remains uncertain. This check validates the binary decision on this sample. Individual claim support still needs its own review for stronger evidence.
+
+Groq rejected an uncached request above its free output-token cap. Keep cache hits from the original budget and cap fresh requests at 950. The run records the budget per row and used the same judge and rubric throughout.
+
+The full launch run reuses the recorded ranked passages and 20 sampled answers. All 30 out-of-scope questions were refused. The in-progress file records each response; full-set answer coverage, citation validity and claim support are pending. Claim support is measured on delivered answers to answerable questions. Refusals and citation rejections are measured separately, and missing claim extractions leave that metric unresolved.
+
+## 2026-12-19 · M3 · launch blocked on key-fact coverage
+
+The [decision checkpoint](../../reports/runs/m3-launch-decision.json) covers 117 of 180 questions. Phrase coverage averaged 50.7% across 87 completed answerable questions. Even awarding perfect coverage on every remaining question that could pass the pre-recorded evidence gate gives a maximum of 68.7%, below the pre-registered 70% floor. The launch verdict is blocked regardless of the remaining checks. The baseline and claim audit continue to measure the remaining diagnostics.
+
+A phrase miss is evidence about the frozen scorer. For example, n-022 received no phrase credit for proposing separate connectivity management groups for conflicting regulations, while the validated grader accepted its meaning and citation. Missing or stale facts and answerable refusals remain separate failure modes. Keep the original launch evidence and develop the next scoring rule against independently reviewed examples.
+
+## 2026-12-19 · M3 · full baseline confirms launch block
+
+The [full baseline](../../reports/runs/m3-launch.json) recorded 180 responses. Key-fact coverage was 47.2% on 150 answerable questions, against a 70% requirement. Raw coverage before the editorial scoring overlay was 44.8%. There were 12 refusals on answerable questions. Of the 138 attempted answers, all had in-range citations. All 30 out-of-scope questions were refused. Groq served 113 requests and the configured Cloudflare backup served 35. The local gate stopped 32 questions before generation.
+
+The [claim-support run](../../reports/runs/m3-launch-judge.json) paused after 96 of 138 answers when Groq returned its daily quota limit. It had found support for 365 of 370 extracted claims. That partial count is a diagnostic. The launch claim-support gate remains pending. One malformed result was retried with a compact JSON instruction under the same rubric. The retry is recorded per row. The no-go holds regardless of the remaining claim judgments.
+
+## 2026-12-21 · M3 · claim audit complete
+
+The [launch scorecard](../../reports/runs/m3-launch-decision.json) records support for 502 of 509 extracted claims across all 138 delivered answers (98.6%, above the 85% bar). Claim support checks statements the assistant made. It cannot credit required facts the assistant omitted, and the owner calibrated answer verdicts rather than individual claim labels. The launch remains blocked on 47.2% key-fact coverage against the 70% bar.
+
+The phrase rules awarded zero to eight delivered answers the owner passed. Across the full run, the rules awarded zero to 42 answers the automated grader passed. That disagreement includes phrasing differences and needs independent review before using it as a quality measure. For example, n-017 says the two resource groups are locked for the duration of the move and prevents add, update, or delete actions. It received zero phrase credit despite expressing both expected facts. The audit also found genuine discrepancies. On c-029 the answer omitted the ARM templates named in the snapshot A reference.
+
+Granting perfect coverage to the 25 cases that either refused or delivered an answer without retrieving the exact reference passage would raise coverage only to 63.5% if all other answers stayed the same. First, validate a scorer that checks for each required fact by meaning. Use held-out examples with paraphrases, omissions and contradictions and keep explicit checks on version-sensitive facts. Freeze the new scoring rules before running them across the baseline. Use the remaining misses to decide what the assistant needs to change.
+
+## 2026-12-21 · M3 · semantic scorer protocol
+
+The owner authorized version 2 and rescoring the same baseline. Before looking at its outputs, fix the validation bar at 90% three-way fact agreement, at most one false credit, and zero contradictions credited. The separately authored development fixture covers paraphrases, omissions, wrong versions, numbers, scope and polarity. Its labels are withheld from the scorer. It serves as a targeted check, with limited evidence for real-world generalization. The original 70% launch bar and v1 result remain in the record. Other launch checks refer to the same original 180 responses.
+
+## 2026-12-21 · M3 · validated semantic rescore in progress
+
+Four candidate experiments did not clear the pre-registered validation gate. The fact-ID scorer with a separate exclusivity check did. All failed runs are retained. The approved version matched 53 of 54 fact labels with zero false credits and zero contradictions credited. The GitHub artifact retains the original sealed launch answers and phrase result. Provider quota stopped the full semantic run after 92 of 138 delivered answers. With answerable refusals counted, the final score is bounded between 57.7% and 88.3% until the remaining judgments arrive.
+
+## 2026-12-21 · M4–M6 · replay and evidence
+
+The [fault matrix](../../reports/runs/m4-fault-drill.json) contains 13 scripted single-fault cases and seven controls. All 20 were classified as designed with zero false alarms. The rules and mutations share a lab environment. This is an integration check and provides limited evidence about live incidents.
+
+W1 reweights recorded events and uses [Evidently](../../reports/runs/m5-evidently.json) to inspect changes in refusal, evidence score and traffic mix. W2 and W3 run real retrieval with pinned local encoders. W4 uses a paired development bake-off. W5 compares both models on the same owner-labeled answers and includes an all-pass control to show why agreement alone can miss false passes. [The generated results](../results.md) distinguish measured behavior, replay and pending evidence. A [local runbook](../runbook.md) documents how to rebuild the portfolio from the private GitHub branch.
+
+W2 completed the paired generation run on all 30 changed-document questions in each arm. The mixed index cited superseded guidance in 20 of 30 answers. Rebuilding on B removed stale citations, raised page recall from 80% to 90%, and moved B phrase coverage from 35.0% to 43.9%. That last metric still showed missed wording and facts. The fix removes stale evidence and leaves broader answer coverage to the release check. See [paired answers](../../reports/runs/m5-knowledge-answers.json). The keyless replay also passed in a clean checkout, and local Langfuse returned all six incident summary observations.
+
+## 2026-12-21 · M3 semantic rescore complete
+
+Groq accepted the retry. The validated semantic scorer covered all 138 delivered answers. The 12 answerable refusals stayed at zero and the 30 out-of-scope responses retained their refusal scores. The [full rescore](../../reports/runs/m3-fact-v2.json) reached 83.7% against the existing 70% bar. The v2 simulated launch gate passes. The historical phrase result remains 47.2%. These versions measure the same saved generation, so the difference reflects scoring.
+
+The [untouched confirmation fixture](../../reports/runs/fact-v2-unseen.json) matched 17 of 18 labels with zero false credits. The fixture is small and independently authored from the saved launch answers. Changed-document coverage was 66.7%, compared with 87.9% on ordinary cases. Prioritize version-sensitive answer completeness in a follow-up. M4–M6 measurements, portfolio notes and keyless replay are available from the README. The repository is private.

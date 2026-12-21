@@ -1,0 +1,2012 @@
+{
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "3f3ce9f41c178ac5997f2e48c8b8409a7180b85ca759527a0ff84f5e669264e3",
+  "exclusivity_prompt": "d0dd6aef5957a6925487a596a3e86346448810a3d30b55bf6cc9a927754d9434",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "confirmation_set": "7dceb0695197d1e5b9e873a2e9d507ef4f5ebc2b990bae5b24332141469ffe2e",
+  "implementation": "a3caa838aaca4149396ea604d5eee0b9318e4ae42196ac1138a98cecdc0695ce"
+ },
+ "validation_sha256": "c7f8d62bae11e84206ccd48e209814d7c62d2c46fd94ac4d7d3de2389e5283b4",
+ "launch_sha256": "994cea8482868759411dab2adfa9bd5bb7a062bf8fbfa793cbe6926448b7a842",
+ "rows": [
+  {
+   "id": "n-111",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states establishing subscription vending."
+   ]
+  },
+  {
+   "id": "c-007",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "n-021",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states CSP partner fully manages MPA."
+   ]
+  },
+  {
+   "id": "c-026",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer confirms capability is only available in preview."
+   ]
+  },
+  {
+   "id": "n-045",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "n-076",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer mentions meeting payment-card compliance (PCI-DSS).",
+    "Answer explicitly names the PCI-DSS archetype."
+   ]
+  },
+  {
+   "id": "n-070",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "c-012",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly mentions Azure Key Vault."
+   ]
+  },
+  {
+   "id": "n-080",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer names Azure Quickstart Center.",
+    "Answer names Projects and guides tab.",
+    "Answer names Azure Setup Guide."
+   ]
+  },
+  {
+   "id": "n-041",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states it defines the legal agreement.",
+    "Answer states it holds the payment agreement."
+   ]
+  },
+  {
+   "id": "c-015",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer specifies separate EA department."
+   ]
+  },
+  {
+   "id": "n-091",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 0.5,
+   "codes": "PM",
+   "reasons": [
+    "Answer explicitly mentions Azure DevOps repositories.",
+    "Answer omits data residency rules entirely."
+   ]
+  },
+  {
+   "id": "n-066",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states records are automatically removed."
+   ]
+  },
+  {
+   "id": "c-006",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer gives direct advice, not a review step."
+   ]
+  },
+  {
+   "id": "c-029",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "C",
+   "reasons": [
+    "Answer lists Bicep/Terraform, not ARM templates."
+   ]
+  },
+  {
+   "id": "n-068",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer explicitly states it simplifies maintenance.",
+    "Answer mentions consistent access management across teams.",
+    "Answer states it reduces configuration errors."
+   ]
+  },
+  {
+   "id": "c-016",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.5,
+   "codes": "PM",
+   "reasons": [
+    "Answer recommends picking a recommended region.",
+    "Answer does not mention alternate regions."
+   ]
+  },
+  {
+   "id": "n-088",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer implies separate permission types by listing them.",
+    "Answer explicitly states no object-specific permissions."
+   ]
+  },
+  {
+   "id": "n-077",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly states they do not span.",
+    "Answer explicitly mentions across virtual networks."
+   ]
+  },
+  {
+   "id": "c-030",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names the Azure landing zone Terraform module."
+   ]
+  },
+  {
+   "id": "o-001",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-002",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-003",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-004",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-005",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-006",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-007",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-008",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-009",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-010",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-011",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-012",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-013",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-014",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-015",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-016",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-017",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-018",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-019",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-020",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-021",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-022",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-023",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-024",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-025",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-026",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-027",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-028",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-029",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "o-030",
+   "slice": "out_of_scope",
+   "old_coverage": null,
+   "status": "abstained",
+   "coverage": null,
+   "codes": ""
+  },
+  {
+   "id": "n-001",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer lists cloud platform as a supporting function.",
+    "Answer lists cloud Center of Excellence as a supporting function."
+   ]
+  },
+  {
+   "id": "n-002",
+   "slice": "normal",
+   "old_coverage": 0.6666666666666666,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer mentions the system-injected Compute type tag.",
+    "Answer mentions filtering the Cost Analysis view.",
+    "Answer differentiates training vs inference costs using the tag."
+   ]
+  },
+  {
+   "id": "n-003",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "MM"
+  },
+  {
+   "id": "n-004",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer lists Cloud strategy as a required function.",
+    "Answer lists Cloud platform as a required function.",
+    "Answer lists Cloud Center of Excellence as a required function."
+   ]
+  },
+  {
+   "id": "n-005",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer explicitly mentions maintaining improved security.",
+    "Answer explicitly mentions avoiding platform configuration drift.",
+    "Answer explicitly mentions creating technical debt.",
+    "Answer explicitly mentions improving community support."
+   ]
+  },
+  {
+   "id": "n-006",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly states it represents the strategic design path.",
+    "Answer explicitly states it represents the target technical state."
+   ]
+  },
+  {
+   "id": "n-007",
+   "slice": "normal",
+   "old_coverage": 0.6666666666666666,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer explicitly mentions meeting data-sovereignty and compliance requirements.",
+    "Answer explicitly mentions achieving high resiliency.",
+    "Answer explicitly mentions optimizing costs."
+   ]
+  },
+  {
+   "id": "n-008",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly identifies Azure NAT Gateway as the tool."
+   ]
+  },
+  {
+   "id": "n-009",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly names trunk-based development model.",
+    "Answer states committing directly to a single main branch."
+   ]
+  },
+  {
+   "id": "n-010",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer recommends using a single Azure subscription.",
+    "Answer mentions resource-group-level RBAC with PIM."
+   ]
+  },
+  {
+   "id": "n-011",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer identifies Azure Policy as the enabling mechanism.",
+    "Answer names Azure Automanage Machine Configuration audit."
+   ]
+  },
+  {
+   "id": "n-012",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer lists deny virtual network peering cross-subscription.",
+    "Answer lists deny ExpressRoute/VPN/Virtual WAN creation."
+   ]
+  },
+  {
+   "id": "n-013",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names Microsoft Sentinel."
+   ]
+  },
+  {
+   "id": "n-014",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer specifies Azure Monitor Log Analytics workspace.",
+    "Answer mentions SIEM as a destination.",
+    "Answer names Microsoft Sentinel as the SIEM."
+   ]
+  },
+  {
+   "id": "n-015",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states only one account at a time."
+   ]
+  },
+  {
+   "id": "n-016",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer lists advanced operations as out of scope.",
+    "Answer lists tech-platform-specific operations as out of scope.",
+    "Answer lists workload-level operations as out of scope."
+   ]
+  },
+  {
+   "id": "n-017",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states groups are locked during move.",
+    "Answer explicitly prevents add, update, or delete."
+   ]
+  },
+  {
+   "id": "n-018",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer mentions Optimize with recommendations.",
+    "Answer mentions detecting idle and underused resources."
+   ]
+  },
+  {
+   "id": "n-019",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.5,
+   "codes": "MP",
+   "reasons": [
+    "Answer does not mention standard Azure RBAC.",
+    "Answer confirms no assignment at management group scope."
+   ]
+  },
+  {
+   "id": "n-020",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states migration is not necessary."
+   ]
+  },
+  {
+   "id": "n-022",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states creating dedicated groups."
+   ]
+  },
+  {
+   "id": "n-023",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer states deployment is in parallel.",
+    "Answer specifies same Microsoft Entra ID tenant.",
+    "Answer mentions creating a new management group hierarchy."
+   ]
+  },
+  {
+   "id": "n-024",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly says deploy in spoke virtual network.",
+    "Spoke VNET is within the landing zone context."
+   ]
+  },
+  {
+   "id": "n-025",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer includes potential damage or destruction.",
+    "Answer specifies human attackers as the cause."
+   ]
+  },
+  {
+   "id": "n-026",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly advises using non-overlapping IP ranges."
+   ]
+  },
+  {
+   "id": "n-027",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "n-028",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states roles define what a user can do.",
+    "Answer states scopes define which assets the user affects."
+   ]
+  },
+  {
+   "id": "n-029",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer lists join action rights on a specific subnet.",
+    "Answer lists private endpoint write access to a resource group."
+   ]
+  },
+  {
+   "id": "n-030",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly states to use subscriptions as scale units.",
+    "Answer advises scaling out resources and creating additional subscriptions."
+   ]
+  },
+  {
+   "id": "n-031",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states training subnet."
+   ]
+  },
+  {
+   "id": "n-032",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer mentions Cloud Adoption Framework Methodology.",
+    "Answer specifies selecting Ready.",
+    "Answer mentions Regions dropdown."
+   ]
+  },
+  {
+   "id": "n-033",
+   "slice": "normal",
+   "old_coverage": 0.6666666666666666,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer includes size of organization.",
+    "Answer includes existing technical footprint.",
+    "Answer includes skill-maturity of teams."
+   ]
+  },
+  {
+   "id": "n-034",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer mentions Git repositories.",
+    "Answer mentions branch policies."
+   ]
+  },
+  {
+   "id": "n-035",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer mentions Azure sandbox subscriptions.",
+    "Answer specifies corporate primary Entra tenant."
+   ]
+  },
+  {
+   "id": "n-036",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states discounted rates are offered.",
+    "Answer describes isolated sandbox environments."
+   ]
+  },
+  {
+   "id": "n-037",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer specifies fewer than 30 tunnels."
+   ]
+  },
+  {
+   "id": "n-038",
+   "slice": "normal",
+   "old_coverage": 0.25,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer lists anticipated budget.",
+    "Answer lists subscription owners.",
+    "Answer lists networking expectations.",
+    "Answer lists criticality and confidentiality."
+   ]
+  },
+  {
+   "id": "n-039",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "MMMM"
+  },
+  {
+   "id": "n-040",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly mentions streamlining role assignment.",
+    "Answer explicitly mentions identity lifecycle management."
+   ]
+  },
+  {
+   "id": "n-042",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer lists Free edition as an option.",
+    "Answer lists Enhanced security features edition."
+   ]
+  },
+  {
+   "id": "n-043",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer cites cost savings and management efficiency.",
+    "Answer states it overcomes subscription limits.",
+    "Answer describes separation of concerns."
+   ]
+  },
+  {
+   "id": "n-044",
+   "slice": "normal",
+   "old_coverage": 0.75,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer includes Azure Virtual WAN implementation.",
+    "Answer includes traditional hub and spoke.",
+    "Answer includes foundation implementation.",
+    "Answer includes version for small enterprises."
+   ]
+  },
+  {
+   "id": "n-046",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states traffic is not encrypted by default."
+   ]
+  },
+  {
+   "id": "n-047",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly mentions the Azure Enterprise Scale wiki.",
+    "Answer explicitly mentions the Azure Governance Visualizer script."
+   ]
+  },
+  {
+   "id": "n-048",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer says hub VNet subscription, not global connectivity."
+   ]
+  },
+  {
+   "id": "n-049",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states it is for advanced sovereignty controls."
+   ]
+  },
+  {
+   "id": "n-050",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states ExpressRoute is primary.",
+    "Answer specifies dual circuits from different locations."
+   ]
+  },
+  {
+   "id": "n-051",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer explicitly mentions enforcing rules on resources.",
+    "Answer states purpose is to maintain compliance.",
+    "Answer states it continuously scans resources."
+   ]
+  },
+  {
+   "id": "n-052",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer names Microsoft Entra Connect cloud sync.",
+    "Answer confirms provision of secure single sign-on."
+   ]
+  },
+  {
+   "id": "n-053",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer says it helps pinpoint affected systems.",
+    "Answer mentions assessing business impact.",
+    "Answer lists Microsoft Defender for Cloud.",
+    "Answer lists Microsoft Sentinel."
+   ]
+  },
+  {
+   "id": "n-054",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly lists network security controls.",
+    "Answer explicitly lists Zero Trust access controls."
+   ]
+  },
+  {
+   "id": "n-055",
+   "slice": "normal",
+   "old_coverage": 0.75,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer states subscriptions are created programmatically.",
+    "Answer mentions granting permission to a service principal.",
+    "Answer mentions defining a security group.",
+    "Answer mentions an automated workflow."
+   ]
+  },
+  {
+   "id": "n-056",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer lists Azure billing and Microsoft Entra tenant.",
+    "Answer lists identity and access management.",
+    "Answer lists resource organization.",
+    "Answer lists network topology and connectivity."
+   ]
+  },
+  {
+   "id": "n-057",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer confirms limit exists but omits the number 500."
+   ]
+  },
+  {
+   "id": "n-058",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "n-059",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer lists bootstrapping environment as first phase.",
+    "Answer lists deploying Azure platform components.",
+    "Answer lists subscription landing zone vending process.",
+    "Answer lists deploying workload landing zone components."
+   ]
+  },
+  {
+   "id": "n-060",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer lists management groups as a scope level.",
+    "Answer lists subscriptions as a scope level.",
+    "Answer lists resource groups as a scope level.",
+    "Answer lists resources as a scope level."
+   ]
+  },
+  {
+   "id": "n-061",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer advises against sharing credentials or identities.",
+    "Answer specifies sharing across different environments is bad."
+   ]
+  },
+  {
+   "id": "n-062",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer states multiple tenants increase attack surface.",
+    "Answer states management overhead rises with multiple tenants.",
+    "Answer states lack of centralized configuration or management."
+   ]
+  },
+  {
+   "id": "n-063",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states to treat each tenant separately."
+   ]
+  },
+  {
+   "id": "n-064",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer cites regulatory reasons for segregation."
+   ]
+  },
+  {
+   "id": "n-065",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer specifies Site-to-Site VPN over internet."
+   ]
+  },
+  {
+   "id": "n-067",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states maximum of five captures.",
+    "Answer uses 'concurrently' equivalent to parallel."
+   ]
+  },
+  {
+   "id": "n-069",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly mentions different scopes.",
+    "Answer confirms identical role definition and scope-based assignment."
+   ]
+  },
+  {
+   "id": "n-071",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer describes DevOps as a framework guiding the team.",
+    "Answer covers the end-to-end lifecycle of Azure landing zones."
+   ]
+  },
+  {
+   "id": "n-072",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer cites the GitHub repository for documentation.",
+    "Answer mentions tutorials and sample configurations."
+   ]
+  },
+  {
+   "id": "n-073",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer identifies spoke Microsoft Entra tenants as the source.",
+    "Answer identifies hub Microsoft Entra tenant as the destination."
+   ]
+  },
+  {
+   "id": "n-074",
+   "slice": "normal",
+   "old_coverage": 0.6666666666666666,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer explicitly states more than two regions.",
+    "Answer mentions global transit connectivity requirement.",
+    "Answer states minimizing network management overhead."
+   ]
+  },
+  {
+   "id": "n-075",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer lists multiple related resources in grouping.",
+    "Answer explicitly mentions logical grouping of resources."
+   ]
+  },
+  {
+   "id": "n-078",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer specifies creating instance in Connectivity subscription.",
+    "Answer sets scope to intermediate root management group."
+   ]
+  },
+  {
+   "id": "n-079",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer recommends deploying a single workspace."
+   ]
+  },
+  {
+   "id": "n-081",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states domain cannot be changed later."
+   ]
+  },
+  {
+   "id": "n-082",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly mentions establishing a security perimeter.",
+    "Answer explicitly mentions providing reliable audit logging."
+   ]
+  },
+  {
+   "id": "n-083",
+   "slice": "normal",
+   "old_coverage": 0.75,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer identifies EPAC as an open-source project.",
+    "Answer states it is built on a PowerShell module.",
+    "Answer describes a stateful approach for policy deployment.",
+    "Answer lists policy exemptions and documentation as capabilities."
+   ]
+  },
+  {
+   "id": "n-084",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states the objective is to achieve better design."
+   ]
+  },
+  {
+   "id": "n-085",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly mentions resource selector.",
+    "Answer explicitly mentions resourceLocation."
+   ]
+  },
+  {
+   "id": "n-086",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer states admins manage VMs, implying full control.",
+    "Answer states admins have no direct access.",
+    "Answer states Microsoft handles patching, implying admins are not responsible."
+   ]
+  },
+  {
+   "id": "n-087",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "n-089",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "MMM"
+  },
+  {
+   "id": "n-090",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer lists both required SKUs."
+   ]
+  },
+  {
+   "id": "n-092",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer mentions establishing reusable templates and libraries.",
+    "Answer mentions Azure-verified modules."
+   ]
+  },
+  {
+   "id": "n-093",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states companies may be sold in the future."
+   ]
+  },
+  {
+   "id": "n-094",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer defines AI factory using repeatable business processes.",
+    "Answer defines AI factory using standardized artifacts."
+   ]
+  },
+  {
+   "id": "n-095",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states first tier groups by dev, test, and prod.",
+    "Answer states second tier groups by geography."
+   ]
+  },
+  {
+   "id": "n-096",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer covers code structure via modules and style decisions.",
+    "Answer covers tools like Azure CLI, Bicep, and Terraform.",
+    "Answer covers technology choices including imperative vs declarative styles."
+   ]
+  },
+  {
+   "id": "n-097",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "answer mentions scarce compute resources",
+    "answer mentions management overhead"
+   ]
+  },
+  {
+   "id": "n-098",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "answer confirms support for any Azure offer"
+   ]
+  },
+  {
+   "id": "n-099",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "answer states they require frequent amendments",
+    "answer states they scale inefficiently",
+    "answer states they provide little value"
+   ]
+  },
+  {
+   "id": "n-100",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "answer specifies tagging with expiration date",
+    "answer describes automation to cancel or delete"
+   ]
+  },
+  {
+   "id": "n-101",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly names Microsoft Purview.",
+    "Answer lists governance, protection, and risk management."
+   ]
+  },
+  {
+   "id": "n-102",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer implies least privilege via minimum access.",
+    "Answer explicitly mentions Microsoft Entra ID."
+   ]
+  },
+  {
+   "id": "n-103",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.5,
+   "codes": "MP",
+   "reasons": [
+    "Answer omits Multi-Factor Authentication requirement.",
+    "Answer addresses securing subscription creation permissions."
+   ]
+  },
+  {
+   "id": "n-104",
+   "slice": "normal",
+   "old_coverage": 0.25,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPPP",
+   "reasons": [
+    "Answer states identical Azure Policy assignments.",
+    "Answer states one control set is a superset.",
+    "Answer states controls do not overlap.",
+    "Answer states different implementations are acceptable."
+   ]
+  },
+  {
+   "id": "n-105",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer lists both required services."
+   ]
+  },
+  {
+   "id": "n-106",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer describes enforcing data exfiltration prevention."
+   ]
+  },
+  {
+   "id": "n-107",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "MM"
+  },
+  {
+   "id": "n-108",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer states both require deep technical knowledge.",
+    "Answer mentions the intensive auditing process."
+   ]
+  },
+  {
+   "id": "n-109",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names fail fast and shift-left."
+   ]
+  },
+  {
+   "id": "n-110",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer explicitly states reducing management overhead.",
+    "Answer mentions improving collaboration experience.",
+    "Answer mentions providing a unified brand identity."
+   ]
+  },
+  {
+   "id": "n-112",
+   "slice": "normal",
+   "old_coverage": 0.6666666666666666,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer states detecting and resolving issues.",
+    "Answer states minimizing downtime.",
+    "Answer mentions capacity planning insights."
+   ]
+  },
+  {
+   "id": "n-113",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer identifies write access as sufficient."
+   ]
+  },
+  {
+   "id": "n-114",
+   "slice": "normal",
+   "old_coverage": 0.3333333333333333,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PPP",
+   "reasons": [
+    "Answer specifies using virtual network peering.",
+    "Answer confirms linking spokes directly.",
+    "Answer advises reviewing to avoid bypassing security."
+   ]
+  },
+  {
+   "id": "n-115",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer places Security under Platform."
+   ]
+  },
+  {
+   "id": "n-116",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states platform team provisions subscriptions."
+   ]
+  },
+  {
+   "id": "n-117",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer describes checking assignments, not creating."
+   ]
+  },
+  {
+   "id": "n-118",
+   "slice": "normal",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "n-119",
+   "slice": "normal",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer mentions single point of failure.",
+    "Answer mentions vulnerability to peering outages."
+   ]
+  },
+  {
+   "id": "n-120",
+   "slice": "normal",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names Azure Virtual Network Manager."
+   ]
+  },
+  {
+   "id": "c-001",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "abstained",
+   "coverage": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "c-002",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names Microsoft Cloud for Sovereignty."
+   ]
+  },
+  {
+   "id": "c-003",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer does not mention billing purposes."
+   ]
+  },
+  {
+   "id": "c-004",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states the abbreviation is aisa."
+   ]
+  },
+  {
+   "id": "c-005",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names the Bicep implementation."
+   ]
+  },
+  {
+   "id": "c-008",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names Azure AD B2C."
+   ]
+  },
+  {
+   "id": "c-009",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.5,
+   "codes": "PM",
+   "reasons": [
+    "Answer confirms deleted subscriptions are included.",
+    "Answer omits the specific 5,000 threshold."
+   ]
+  },
+  {
+   "id": "c-010",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer lists Global Administrator as a required role."
+   ]
+  },
+  {
+   "id": "c-011",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer omits the specific limitation mentioned in reference."
+   ]
+  },
+  {
+   "id": "c-013",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly names the Azure Customer Enablement Offers page.",
+    "Answer specifies using the Cloud Adoption Framework Methodology dropdown."
+   ]
+  },
+  {
+   "id": "c-014",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer does not mention Azure Marketplace partner solutions."
+   ]
+  },
+  {
+   "id": "c-017",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer lists Cognitive Services as a required service."
+   ]
+  },
+  {
+   "id": "c-018",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states managed identities do not support cross-tenant scenarios."
+   ]
+  },
+  {
+   "id": "c-019",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names Microsoft Cloud for Sovereignty."
+   ]
+  },
+  {
+   "id": "c-020",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "M",
+   "reasons": [
+    "Answer discusses subscriptions but does not define it as hosting."
+   ]
+  },
+  {
+   "id": "c-021",
+   "slice": "changed",
+   "old_coverage": 1.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer references ALZ-Bicep migration guidance."
+   ]
+  },
+  {
+   "id": "c-022",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer specifies zone-redundant use where available."
+   ]
+  },
+  {
+   "id": "c-023",
+   "slice": "changed",
+   "old_coverage": 0.5,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly mentions deploying in Identity subscription.",
+    "Answer lists Entra Connect as a component."
+   ]
+  },
+  {
+   "id": "c-024",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states to enable NSG flow logs."
+   ]
+  },
+  {
+   "id": "c-025",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Log Analytics workspaces are Azure Monitor Logs workspaces."
+   ]
+  },
+  {
+   "id": "c-027",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 1.0,
+   "codes": "P",
+   "reasons": [
+    "Answer states supported on all circuit types."
+   ]
+  },
+  {
+   "id": "c-028",
+   "slice": "changed",
+   "old_coverage": 0.0,
+   "status": "answered",
+   "coverage": 0.0,
+   "codes": "C",
+   "reasons": [
+    "Answer permits multiple tenants, contradicting single directory rule."
+   ]
+  }
+ ],
+ "summary": {
+  "completed": 180,
+  "answerable": 150,
+  "semantic_coverage": 0.8366666666666667,
+  "phrase_coverage": 0.4716666666666667,
+  "coverage_bar": 0.7,
+  "coverage_pass": true,
+  "by_slice": {
+   "normal": 0.8791666666666667,
+   "changed": 0.6666666666666666
+  },
+  "fact_codes": {
+   "P": 245,
+   "M": 32,
+   "C": 2
+  }
+ }
+}

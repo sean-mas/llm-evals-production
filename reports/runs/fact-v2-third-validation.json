@@ -1,0 +1,219 @@
+{
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "f900d79a57d82517083d332ba294425270a17f62ed2f66407b8db64005006195",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "confirmation_set": "7dceb0695197d1e5b9e873a2e9d507ef4f5ebc2b990bae5b24332141469ffe2e",
+  "implementation": "cdbbc80c3c09e149e83bb9e11800b751e7fa946f1e9515c564b83da706d9d84f"
+ },
+ "rows": [
+  {
+   "id": "v01",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v02",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v03",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "v04",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "v05",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v06",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "v07",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v08",
+   "codes": "PM",
+   "expected": "PM"
+  },
+  {
+   "id": "v09",
+   "codes": "PC",
+   "expected": "CP"
+  },
+  {
+   "id": "v10",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v11",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "v12",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "v13",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v14",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "v15",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v16",
+   "codes": "PC",
+   "expected": "PC"
+  },
+  {
+   "id": "v17",
+   "codes": "PM",
+   "expected": "PM"
+  },
+  {
+   "id": "v18",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v19",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v20",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v21",
+   "codes": "PC",
+   "expected": "CC"
+  },
+  {
+   "id": "v22",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v23",
+   "codes": "PM",
+   "expected": "PC"
+  },
+  {
+   "id": "v24",
+   "codes": "PM",
+   "expected": "PM"
+  },
+  {
+   "id": "h01",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "h02",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "h03",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "h04",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "h05",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "h06",
+   "codes": "PC",
+   "expected": "PC"
+  },
+  {
+   "id": "h07",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "h08",
+   "codes": "PC",
+   "expected": "PC"
+  },
+  {
+   "id": "h09",
+   "codes": "CM",
+   "expected": "PC"
+  },
+  {
+   "id": "h10",
+   "codes": "PM",
+   "expected": "PP"
+  },
+  {
+   "id": "h11",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "h12",
+   "codes": "PP",
+   "expected": "PP"
+  }
+ ],
+ "summary": {
+  "cases": 36,
+  "facts": 54,
+  "correct": 47,
+  "accuracy": 0.8703703703703703,
+  "false_credit": 2,
+  "contradictions_credited": 2,
+  "passes": false,
+  "confusion": {
+   "C->C": 14,
+   "C->M": 2,
+   "C->P": 2,
+   "M->M": 7,
+   "P->C": 2,
+   "P->M": 1,
+   "P->P": 26
+  },
+  "confirmation": {
+   "facts": 18,
+   "correct": 15,
+   "false_credit": 0
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "4c8b6f75b25e87886214fd140d75513d3e596c11a2cea1c02cc05a26d17a7555",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "implementation": "6fc439fe099b9924ec935cc9e75697f4c6682070d1376b8d3d4ddb6e62655bdd"
+ },
+ "rows": [
+  {
+   "id": "v01",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v02",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v03",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "v04",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "v05",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v06",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "v07",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v08",
+   "codes": "PM",
+   "expected": "PM"
+  },
+  {
+   "id": "v09",
+   "codes": "CP",
+   "expected": "CP"
+  },
+  {
+   "id": "v10",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v11",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "v12",
+   "codes": "M",
+   "expected": "M"
+  },
+  {
+   "id": "v13",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v14",
+   "codes": "P",
+   "expected": "P"
+  },
+  {
+   "id": "v15",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v16",
+   "codes": "PC",
+   "expected": "PC"
+  },
+  {
+   "id": "v17",
+   "codes": "PM",
+   "expected": "PM"
+  },
+  {
+   "id": "v18",
+   "codes": "C",
+   "expected": "C"
+  },
+  {
+   "id": "v19",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v20",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v21",
+   "codes": "PM",
+   "expected": "CC"
+  },
+  {
+   "id": "v22",
+   "codes": "PP",
+   "expected": "PP"
+  },
+  {
+   "id": "v23",
+   "codes": "PM",
+   "expected": "PC"
+  },
+  {
+   "id": "v24",
+   "codes": "PM",
+   "expected": "PM"
+  }
+ ],
+ "summary": {
+  "cases": 24,
+  "facts": 36,
+  "correct": 33,
+  "accuracy": 0.9166666666666666,
+  "false_credit": 1,
+  "contradictions_credited": 1,
+  "passes": false,
+  "confusion": {
+   "C->C": 8,
+   "C->M": 2,
+   "C->P": 1,
+   "M->M": 6,
+   "P->P": 19
+  }
+ }
+}
