@@ -1,0 +1,39 @@
+{
+ "evaluation": "d66a2304eb9312f1ec1730d1f6b2983e01c734871c0a27e0ec94557de8f9a69b",
+ "prompt_sha256": "e61241d1e62bb5e24f53c6d1526cee9144d0113979cc022b26776cc63d86f3bf",
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "3f3ce9f41c178ac5997f2e48c8b8409a7180b85ca759527a0ff84f5e669264e3",
+  "exclusivity_prompt": "d0dd6aef5957a6925487a596a3e86346448810a3d30b55bf6cc9a927754d9434",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "confirmation_set": "7dceb0695197d1e5b9e873a2e9d507ef4f5ebc2b990bae5b24332141469ffe2e",
+  "implementation": "a3caa838aaca4149396ea604d5eee0b9318e4ae42196ac1138a98cecdc0695ce"
+ },
+ "rows": [
+  {
+   "id": "c-001",
+   "score": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "c-007",
+   "score": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "c-011",
+   "score": 0.0,
+   "codes": "M"
+  },
+  {
+   "id": "c-029",
+   "score": 0.0,
+   "codes": "M"
+  }
+ ]
+}

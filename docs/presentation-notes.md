@@ -28,6 +28,6 @@ Two pinned snapshots model a documentation refresh. Keeping the superseded pages
 
 The ranking variant drops the reranker and changes chunk size. Its recall change was smaller than predicted, so that check did not block it. The generator comparison comes from a small shared development set. The judge comparison uses the same owner-reviewed answers and shows how two graders can have the same aggregate agreement while disagreeing on individual questions. Inspect disagreements and uncertainty before promoting a change.
 
-## 8 · Keep the decision reproducible
+## 8 · Keep the baseline when the trade-off fails
 
-The reviewer can clone the repository, inspect the frozen inputs and regenerate the scorecards with no provider keys. For a live investigation the optional Docker stack exposes the traces and the traffic report helps focus attention. The private release record distinguishes measured runs, synthetic faults and incomplete checks, so a reader can follow the evidence behind each decision.
+The guarded prompt recovered some required facts on changed-document questions. Standard coverage and support for individual claims fell, so we kept the baseline. The reviewer can clone the repository, inspect the frozen inputs and regenerate the scorecards with no provider keys. For a live investigation the optional Docker stack exposes the traces and the traffic report helps focus attention. The private release record distinguishes measured runs, synthetic faults and incomplete checks, so a reader can follow the evidence behind each decision.

@@ -7,6 +7,76 @@ from llm_evals import scenario
 from llm_evals.config import ROOT
 
 
+def guarded_followup():
+    path = ROOT / "reports/runs/m7-version-decision-guarded.json"
+    if not path.exists():
+        return [], None
+    run = scenario.read(path.stem)
+    if (
+        run["adoption"] != "hold"
+        or run["facts"]["all_answerable"]["after"] is None
+        or "changed" not in run["claim_support"]
+    ):
+        return [], None
+    coverage = run["facts"]
+    audit = run["claim_support"]
+    scope = audit["changed"]
+    before, after = scope["before"], scope["after"]
+    claim_before = before["supported"] / before["total"]
+    claim_after = after["supported"] / after["total"]
+    audit_detail = (
+        f"Overall claim support was {audit['before']:.1%} → {audit['after']:.1%}."
+        if audit["after"] is not None
+        else (
+            f"The overall claim audit reached {audit['scored']}/{audit['expected_for_recorded_answers']} "
+            "delivered answers before the free-tier quota blocked it. The changed-document claim audit is complete."
+        )
+    )
+    lines = [
+        "## Follow-up · Keep the baseline",
+        "",
+        (
+            f"The guarded prompt was evaluated on the same {run['answers']} questions with fixed retrieval. "
+            "It kept baseline refusals and reused baseline answers when a proposed replacement failed validation."
+        ),
+        "",
+        "| Check | Baseline | Guarded |",
+        "|---|---:|---:|",
+        *[
+            f"| {label} fact coverage | {coverage[key]['before']:.1%} | {coverage[key]['after']:.1%} |"
+            for label, key in (
+                ("Changed documents", "changed"),
+                ("Standard questions", "normal"),
+                ("Overall", "all_answerable"),
+            )
+        ],
+        (
+            f"| Claim support on {scope['answers']} changed-document answers | "
+            f"{claim_before:.1%} ({before['supported']}/{before['total']}) | "
+            f"{claim_after:.1%} ({after['supported']}/{after['total']}) |"
+        ),
+        f"| Out-of-scope refusal | {run['policy']['refusal']['before']:.0%} | {run['policy']['refusal']['after']:.0%} |",
+        f"| Valid citation IDs | {run['policy']['citation']['before']:.0%} | {run['policy']['citation']['after']:.0%} |",
+        "",
+        "The changed-document coverage increase was small and its confidence interval included zero. "
+        "Standard coverage and changed-document claim support fell, so the baseline remains the selected version. "
+        + audit_detail,
+        "",
+        "[Paired scorecard](../reports/runs/m7-version-decision-guarded.json)",
+        "",
+    ]
+    slide = (
+        "Keep a change only when the trade-off holds",
+        "Baseline retained",
+        (
+            f"Changed-document coverage rose to {coverage['changed']['after']:.1%}. "
+            f"Standard coverage fell to {coverage['normal']['after']:.1%} and support on changed documents "
+            f"fell to {claim_after:.1%}."
+        ),
+    )
+    return lines, slide
+
+
 def build():
     launch = scenario.read("m3-launch-decision")
     facts = scenario.read("m3-fact-v2")
@@ -82,6 +152,7 @@ def build():
     )
     stale_label = "answers cite stale guidance" if kb else "questions retrieve stale guidance"
     facts_line = f"{semantic['phrase_coverage']:.1%} → {semantic_text}"
+    followup_lines, followup_slide = guarded_followup()
     lines = [
         "# Launch decision and incident notes",
         "",
@@ -137,6 +208,7 @@ def build():
             "It does not estimate production detection performance."
         ),
         "",
+        *followup_lines,
         "## Evidence",
         "",
         "- [Launch rules and original predictions](adlc/gate.md)",
@@ -186,7 +258,8 @@ def build():
             f"{paired['before']:.0%} → {paired['after']:.0%} recall",
             f"The search variant did not justify the predicted drop. {judge_result}",
         ),
-        (
+        followup_slide
+        or (
             "Keep the release decision reproducible",
             verdict,
             "Replay the evidence offline, regenerate the scorecard and review observed limitations before release.",

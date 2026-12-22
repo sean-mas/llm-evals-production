@@ -1,0 +1,32 @@
+{
+ "evaluation": "d66a2304eb9312f1ec1730d1f6b2983e01c734871c0a27e0ec94557de8f9a69b",
+ "answers": 94,
+ "facts": {
+  "changed": {
+   "scored": 4,
+   "total": 30
+  },
+  "normal": {
+   "scored": 0,
+   "total": 120
+  },
+  "all_answerable": {
+   "scored": 4,
+   "total": 150
+  }
+ },
+ "recall_at_5": 0.94,
+ "unchanged_retrieval": true,
+ "policy": {},
+ "claim_support": {
+  "scored": 0,
+  "expected_for_recorded_answers": 59,
+  "before": 0.9862475442043221,
+  "after": null
+ },
+ "providers": {
+  "cloudflare:@cf/openai/gpt-oss-120b": 22,
+  "groq:openai/gpt-oss-120b": 48,
+  "local gate": 24
+ }
+}

@@ -357,3 +357,15 @@ def fact_confirm() -> None:
         {"scorer": scorer, "fixture_sha256": fact_eval.sha(fixture), "rows": rows, "summary": summary},
     )
     click.echo(summary)
+
+
+@main.command("version-compare")
+@click.argument("step", type=click.Choice(["dev", "generate", "semantic", "claims", "report"]))
+@click.option(
+    "--guarded", is_flag=True, help="Keep baseline refusals and fall back on invalid candidate replies."
+)
+def version_compare(step: str, guarded: bool) -> None:
+    """Test version-aware answers on the original paired evaluation."""
+    from llm_evals import version_candidate
+
+    click.echo(version_candidate.dev() if step == "dev" else getattr(version_candidate, step)(guarded))

@@ -1,0 +1,101 @@
+{
+ "evaluation": "d66a2304eb9312f1ec1730d1f6b2983e01c734871c0a27e0ec94557de8f9a69b",
+ "answers": 180,
+ "raw_candidate_answers": 172,
+ "baseline_answers_reused": 46,
+ "guarded": true,
+ "facts": {
+  "changed": {
+   "n": 30,
+   "before": 0.6666666666666666,
+   "after": 0.6833333333333333,
+   "change": 0.016666666666666666,
+   "interval95": [
+    -0.08333333333333333,
+    0.11666666666666667
+   ],
+   "blocked": false
+  },
+  "normal": {
+   "n": 120,
+   "before": 0.8791666666666667,
+   "after": 0.8638888888888889,
+   "change": -0.015277777777777777,
+   "interval95": [
+    -0.03194444444444445,
+    -0.002777777777777778
+   ],
+   "blocked": false
+  },
+  "all_answerable": {
+   "n": 150,
+   "before": 0.8366666666666667,
+   "after": 0.8277777777777777,
+   "change": -0.008888888888888889,
+   "interval95": [
+    -0.03222222222222222,
+    0.014444444444444444
+   ],
+   "blocked": false
+  }
+ },
+ "recall_at_5": 0.94,
+ "unchanged_retrieval": true,
+ "policy": {
+  "refusal": {
+   "before": 1,
+   "after": 1
+  },
+  "citation": {
+   "before": 1,
+   "after": 1
+  },
+  "answerable_answer_rate": {
+   "before": 0.92,
+   "after": 0.92
+  }
+ },
+ "changed_phrase_diagnostic": {
+  "before": 0.38333333333333336,
+  "after": 0.4166666666666667,
+  "n": 30
+ },
+ "candidate_statuses": {
+  "abstained": 42,
+  "answered": 138
+ },
+ "citation_rejections": [],
+ "claim_support": {
+  "scored": 47,
+  "expected_for_recorded_answers": 138,
+  "before": 0.9862475442043221,
+  "after": null,
+  "changed": {
+   "answers": 28,
+   "before": {
+    "supported": 98,
+    "total": 102
+   },
+   "after": {
+    "supported": 98,
+    "total": 106
+   }
+  }
+ },
+ "providers": {
+  "cloudflare:@cf/openai/gpt-oss-120b": 35,
+  "groq:openai/gpt-oss-120b": 113,
+  "local gate": 32
+ },
+ "audit_complete": false,
+ "adoption_checks": {
+  "refusal_preserved": true,
+  "citation_preserved": true,
+  "answerable_answer_rate_preserved": true,
+  "changed_improved": true,
+  "normal_preserved": false,
+  "overall_preserved": false,
+  "changed_claims_preserved": false
+ },
+ "adoption": "hold"
+}

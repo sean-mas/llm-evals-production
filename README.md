@@ -4,9 +4,9 @@
 
 A production-style RAG assistant evaluated against two pinned versions of Microsoft’s public Azure landing zone guidance. The project follows one question from search through answer and citation, then shows how traffic drift, stale content, and component changes affect those checks.
 
-[Launch verdict and six incident results](docs/results.md) · [Presentation](docs/presentation.pdf) · [Speaker notes](docs/presentation-notes.md) · [Reproduction runbook](docs/runbook.md) · [Pre-registered launch rules](docs/adlc/gate.md)
+[Launch verdict and six incident results](docs/results.md) · [Presentation](docs/presentation.pdf) · [Speaker notes](docs/presentation-notes.md) · [Reproduction runbook](docs/runbook.md) · [Project status](docs/status.md) · [Pre-registered launch rules](docs/adlc/gate.md)
 
-The same saved answers cleared the validated semantic coverage gate after the phrase scorer had blocked them. Changed-document questions remain the weakest slice. See the [full scorecard](docs/results.md).
+The same saved answers cleared the validated semantic coverage gate after the phrase scorer had blocked them. The guarded follow-up improved changed-document coverage slightly while reducing standard coverage and support for changed-document claims. The baseline remains selected. See the [full scorecard](docs/results.md).
 
 ## Replay the evidence
 

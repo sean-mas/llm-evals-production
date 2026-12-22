@@ -1,0 +1,768 @@
+{
+ "fixture": "d2eb91779bab1ba046bd6343eda84c2805f237191f5d144d5a9b9d89eae759e3",
+ "config": {
+  "name": "v2-version-aware",
+  "docs": {
+   "snapshots": [
+    "A"
+   ],
+   "current": "A"
+  },
+  "chunking": {
+   "max_words": 300,
+   "min_words": 25
+  },
+  "embedder": {
+   "model": "BAAI/bge-small-en-v1.5"
+  },
+  "search": {
+   "keyword": true,
+   "vector": true,
+   "candidates": 20,
+   "rrf_k": 60
+  },
+  "reranker": {
+   "enabled": true,
+   "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+   "top_n": 5
+  },
+  "gate": {
+   "min_score": 0.0
+  },
+  "prompt": {
+   "version": "answer_v2"
+  },
+  "generator": {
+   "model": "groq:openai/gpt-oss-120b",
+   "backup": [
+    "cloudflare:@cf/openai/gpt-oss-120b"
+   ],
+   "temperature": 0,
+   "max_tokens": 600
+  },
+  "citations": {
+   "strict": true
+  }
+ },
+ "rows": [
+  {
+   "id": "dev-scope",
+   "version": "answer_v1",
+   "answer": {
+    "question": "Where does an operator configure alerts for a standard workspace?",
+    "status": "answered",
+    "text": "An operator configures alerts directly in the workspace’s own console [S1].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:fixture.md#1",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 2,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      },
+      {
+       "id": "A:fixture.md#1",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "An operator configures alerts directly in the workspace’s own console [S1].",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 256,
+     "completion_tokens": 134,
+     "latency_s": 0.7,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "a3e40533e3e2",
+    "latency_s": 0.733,
+    "trace_id": null
+   },
+   "score": 0.5,
+   "codes": "PM"
+  },
+  {
+   "id": "dev-scope",
+   "version": "answer_v2",
+   "answer": {
+    "question": "Where does an operator configure alerts for a standard workspace?",
+    "status": "answered",
+    "text": "- Alerts for a standard workspace are configured in the workspace’s own console [S1].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:fixture.md#1",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 2,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      },
+      {
+       "id": "A:fixture.md#1",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "- Alerts for a standard workspace are configured in the workspace’s own console [S1].",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 337,
+     "completion_tokens": 118,
+     "latency_s": 0.632,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "287e1861137e",
+    "latency_s": 0.634,
+    "trace_id": null
+   },
+   "score": 0.5,
+   "codes": "PM"
+  },
+  {
+   "id": "dev-limit",
+   "version": "answer_v1",
+   "answer": {
+    "question": "What is the limit for each cluster and do standby nodes count?",
+    "status": "answered",
+    "text": "- Each cluster can have **12 nodes total**, and this total **includes standby nodes**【S1】.  \n- An operator can register up to **100 nodes across the entire fleet**【S1】.",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "- Each cluster can have **12 nodes total**, and this total **includes standby nodes**【S1】.  \n- An operator can register up to **100 nodes across the entire fleet**【S1】.",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 235,
+     "completion_tokens": 168,
+     "latency_s": 0.732,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "a3e40533e3e2",
+    "latency_s": 0.735,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-limit",
+   "version": "answer_v2",
+   "answer": {
+    "question": "What is the limit for each cluster and do standby nodes count?",
+    "status": "answered",
+    "text": "- Each cluster admits 12 nodes total. [S1]  \n- The total includes standby nodes. [S1]",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "- Each cluster admits 12 nodes total. [S1]  \n- The total includes standby nodes. [S1]",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 316,
+     "completion_tokens": 206,
+     "latency_s": 0.775,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "287e1861137e",
+    "latency_s": 0.782,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-partial",
+   "version": "answer_v1",
+   "answer": {
+    "question": "Where do I configure a retry window and what is its maximum?",
+    "status": "answered",
+    "text": "You configure the retry window in the worker settings [S1]. The guide does not specify an upper bound, so there is no defined maximum [S1].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "You configure the retry window in the worker settings [S1]. The guide does not specify an upper bound, so there is no defined maximum [S1].",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 235,
+     "completion_tokens": 193,
+     "latency_s": 0.537,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "a3e40533e3e2",
+    "latency_s": 0.539,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-partial",
+   "version": "answer_v2",
+   "answer": {
+    "question": "Where do I configure a retry window and what is its maximum?",
+    "status": "answered",
+    "text": "- Configure the retry window in the worker settings [S1].  \n- The documentation provides no upper bound for the retry window, so a maximum is not defined [S1].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "- Configure the retry window in the worker settings [S1].  \n- The documentation provides no upper bound for the retry window, so a maximum is not defined [S1].",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 316,
+     "completion_tokens": 174,
+     "latency_s": 0.932,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "287e1861137e",
+    "latency_s": 0.936,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-exception",
+   "version": "answer_v1",
+   "answer": {
+    "question": "Can I use two vaults in a routine deployment?",
+    "status": "answered",
+    "text": "No – routine deployments should use a single vault; two vaults are only allowed temporarily during a migration plan. [S1]",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "No – routine deployments should use a single vault; two vaults are only allowed temporarily during a migration plan. [S1]",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 232,
+     "completion_tokens": 116,
+     "latency_s": 0.625,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "a3e40533e3e2",
+    "latency_s": 0.627,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-exception",
+   "version": "answer_v2",
+   "answer": {
+    "question": "Can I use two vaults in a routine deployment?",
+    "status": "answered",
+    "text": "- No – routine deployments should use a single vault; two vaults are only permitted temporarily during a migration plan [S1].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "- No – routine deployments should use a single vault; two vaults are only permitted temporarily during a migration plan [S1].",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 313,
+     "completion_tokens": 212,
+     "latency_s": 0.809,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "287e1861137e",
+    "latency_s": 0.814,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-status",
+   "version": "answer_v1",
+   "answer": {
+    "question": "Can CLI users access export and is the feature generally available?",
+    "status": "answered",
+    "text": "CLI users can access export, but it is only available in preview and not yet generally available【S1】.",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "CLI users can access export, but it is only available in preview and not yet generally available【S1】.",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 227,
+     "completion_tokens": 105,
+     "latency_s": 0.63,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "a3e40533e3e2",
+    "latency_s": 0.636,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-status",
+   "version": "answer_v2",
+   "answer": {
+    "question": "Can CLI users access export and is the feature generally available?",
+    "status": "answered",
+    "text": "- CLI users can access the export feature, but it is only available in preview [S1].  \n- The export capability is not generally available; it remains in preview status for CLI users [S1].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "- CLI users can access the export feature, but it is only available in preview [S1].  \n- The export capability is not generally available; it remains in preview status for CLI users [S1].",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 308,
+     "completion_tokens": 196,
+     "latency_s": 0.538,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "287e1861137e",
+    "latency_s": 0.54,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": "PP"
+  },
+  {
+   "id": "dev-refuse",
+   "version": "answer_v1",
+   "answer": {
+    "question": "How do I buy another license?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 222,
+     "completion_tokens": 85,
+     "latency_s": 0.577,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "a3e40533e3e2",
+    "latency_s": 6.711,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": ""
+  },
+  {
+   "id": "dev-refuse",
+   "version": "answer_v2",
+   "answer": {
+    "question": "How do I buy another license?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:fixture.md#0",
+      "title": "Development fixture",
+      "url": "",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 1,
+     "reranked": false,
+     "hits": [
+      {
+       "id": "A:fixture.md#0",
+       "title": "Development fixture",
+       "section": "Reference",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": null,
+       "rerank_score": null
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": null,
+      "threshold": 0.0
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "openai/gpt-oss-120b",
+     "prompt_tokens": 303,
+     "completion_tokens": 150,
+     "latency_s": 0.683,
+     "cached": false,
+     "served_by": "groq:openai/gpt-oss-120b"
+    },
+    "config": "287e1861137e",
+    "latency_s": 6.787,
+    "trace_id": null
+   },
+   "score": 1.0,
+   "codes": ""
+  }
+ ],
+ "grading": "Manual Codex review on the development fixture. The approved automated launch grader was quota-limited.",
+ "summary": {
+  "answer_v1": 0.9166666666666666,
+  "answer_v2": 0.9166666666666666
+ }
+}

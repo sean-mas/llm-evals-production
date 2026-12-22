@@ -26,6 +26,23 @@ The semantic grader matched 53/54 development fact labels and credited 0 false f
 
 The fault replay classified 20/20 scripted cases with 0 false alarms. It checks single-fault wiring against recorded traffic. It does not estimate production detection performance.
 
+## Follow-up · Keep the baseline
+
+The guarded prompt was evaluated on the same 180 questions with fixed retrieval. It kept baseline refusals and reused baseline answers when a proposed replacement failed validation.
+
+| Check | Baseline | Guarded |
+|---|---:|---:|
+| Changed documents fact coverage | 66.7% | 68.3% |
+| Standard questions fact coverage | 87.9% | 86.4% |
+| Overall fact coverage | 83.7% | 82.8% |
+| Claim support on 28 changed-document answers | 96.1% (98/102) | 92.5% (98/106) |
+| Out-of-scope refusal | 100% | 100% |
+| Valid citation IDs | 100% | 100% |
+
+The changed-document coverage increase was small and its confidence interval included zero. Standard coverage and changed-document claim support fell, so the baseline remains the selected version. The overall claim audit reached 47/138 delivered answers before the free-tier quota blocked it. The changed-document claim audit is complete.
+
+[Paired scorecard](../reports/runs/m7-version-decision-guarded.json)
+
 ## Evidence
 
 - [Launch rules and original predictions](adlc/gate.md)
