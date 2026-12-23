@@ -1,6 +1,6 @@
 # Plan
 
-The visual version is [`plan.html`](plan.html). Each milestone is one PR, squash-merged after green CI. **Gates** need the owner's sign-off before the next milestone starts.
+Each milestone is one PR, squash-merged after green CI. **Gates** need the owner's sign-off before the next milestone starts.
 
 | # | Milestone | Days | Owner checkpoint |
 |---|---|---:|---|

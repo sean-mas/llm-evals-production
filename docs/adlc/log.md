@@ -175,3 +175,15 @@ Microsoft Learn remains accessible. The original GitHub snapshot source returned
 The independent review reproduced the saved results and identified incomplete-input paths in the release checks. The paired gate now requires every locked ID for each metric. The portfolio rebuild derives coverage from the saved fact rows and checks their baseline and scorer provenance. A second source audit found three invalid changed-document references. The [sensitivity check](../results.md#reference-quality-audit) preserves the original set and recomputes both arms with the same exclusions. The baseline decision holds.
 
 The follow-up review checked failure paths and evidence identity. The release check now derives judge agreement from the owner labels and stored judgments. Candidate grades carry fingerprints of the effective answer and cited passages. Fingerprints were added to the original committed grades using the recorded responses and unchanged corpus. No grades or answers were replaced. Snapshot refreshes also refuse to replace a directory containing unmanaged files or links.
+
+## 2026-12-23 · W2 rescored by meaning, portfolio story reworked
+
+The document refresh result still used the exact-phrase scorer that the launch check had shown to undercount. The frozen, validated meaning-based scorer graded the same saved answers. Coverage was 66.7% with mixed pages and 75.0% after removing old pages, against a 65% release floor. Exact phrases had given 35.0% and 43.9%. The assistant did not change. The gain between the two indexes is uncertain because its interval includes zero. See the [per-fact grades](../../reports/runs/m5-knowledge-facts.json).
+
+Ten of the 30 answers still miss a fact. Two lack the expected page in the search results, one is a refusal despite the page being found, and seven answered without a required detail. These are release questions, so any fix must be developed on separate examples.
+
+The results now compare every prediction with its measurement and show grader agreement next to a grader that always says pass. They also state that the follow-up prompt was rejected by a stricter rule than the pre-registered one. The internal planning page `plan.html` was removed. W4 still uses exact phrases.
+
+## 2026-12-23 · Published with a cleaned history
+
+The owner approved publishing. An internal planning page was removed from every earlier commit, so commit IDs changed. Nothing else in the earlier commits was altered. Run files keep the commit IDs recorded when they ran, which refer to the history before this cleanup.

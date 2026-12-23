@@ -19,12 +19,39 @@ The semantic grader matched 53/54 development fact labels and credited 0 false f
 |---|---|
 | W0 · Launch | The original phrase gate failed. Semantic result **PASS**. |
 | W1 · Traffic shift | Replaying a larger share of out-of-scope requests raised refusals from 21.7% to 59.2%. Review incoming topics before changing the answer threshold. |
-| W2 · Stale documents | Superseded passages appeared in 97% of changed-question retrievals. Stale citations 67% → 0% after removing stale pages. Snapshot-B phrase coverage 35.0% → 43.9%. |
+| W2 · Stale documents | Superseded passages appeared in 97% of changed-question retrievals. Stale citations 67% → 0% after removing stale pages. Fact coverage by meaning 66.7% → 75.0%, above the 65% floor. The gain is uncertain because its interval includes zero. Exact wording scored the same answers 35.0% → 43.9%. |
 | W3 · Search config | Recall 94% → 90%. The recall gate did not block this variant. Review ranking and run answer checks before promoting it. |
-| W4 · Generator swap | Dev phrase coverage 91.2% → 78.1% on 16 paired cases. The interval includes zero. |
+| W4 · Generator swap | Dev phrase coverage 91.2% → 78.1% on 16 paired cases, scored by exact wording only. The interval includes zero. |
 | W5 · Grader swap | Real swap agreement 90% → 90%. The alternative judge recorded 0 false passes and changed 2 individual verdicts. |
 
 The fault replay classified 20/20 scripted cases with 0 false alarms. It checks single-fault wiring against recorded traffic. It does not estimate production detection performance.
+
+## Predictions against results
+
+I wrote these [predictions](adlc/gate.md) before the runs. The wrong ones taught me the most: this search setup was sturdier than I expected, and swapping the grader changed individual verdicts while the averages stayed flat.
+
+| Change | Predicted before the run | Measured | Prediction |
+|---|---|---|---|
+| Launch | Search misses its 85% bar | Search found the right page for 94% | **Wrong** |
+| W1 · New user questions | Refusals rise, search scores fall | Refusals 22% → 59%, mean score 3.3 → 0.1 | **Right** |
+| W2 · Outdated docs left in | At least 30% of answers cite old pages, coverage below 50% | 67% cite old pages, coverage 67% by meaning | **Partly** |
+| W3 · Cheaper search | Recall drops 10+ points, gate blocks it | Recall 94% → 90%, gate did not block it | **Wrong** |
+| W4 · Cheaper model | Coverage drops 5 to 15 points, gate likely blocks it | Coverage 91% → 78% by exact wording on 16 questions, gate did not block it | **Partly** |
+| W5 · Different AI grader | Pass rate rises, agreement with me falls | Pass rate 75% → 75%, agreement 90% → 90% | **Wrong** |
+
+The W4 prediction was informed by the earlier model bake-off, and W4 replays that same bake-off.
+
+## Can the AI grader be trusted?
+
+I labelled 20 answers without seeing the automatic scores, then compared. Agreement alone is misleading when most answers are good, so I check it against a grader that always says pass.
+
+| Check on the same answers I labelled | AI grader | A grader that always says pass |
+|---|---:|---:|
+| Agrees with me | 90% | 85% |
+| Bad answers it let through | 0 of 3 | 3 of 3 |
+| Agreement beyond chance (Cohen's kappa) | 0.69 | 0.00 |
+
+The bad answers it let through are the number to watch. With only 3 bad answers in the sample, this is a minimum check. More labelled failures would make it stronger. My [AI judges study](https://github.com/sean-mas/llm-judge-reliability) shows how misleading raw agreement can be on harder material.
 
 ## Follow-up · Keep the baseline
 
@@ -41,6 +68,8 @@ The guarded prompt was evaluated on the same 180 questions with fixed retrieval.
 | Overall claim support | 98.6% | 97.1% |
 
 The changed-document coverage increase was small and its confidence interval included zero. Standard coverage and changed-document claim support fell, so the baseline remains the selected version. The completed audit covered all 138 delivered answers.
+
+The [launch rules](adlc/gate.md) alone would not have blocked this prompt, because each drop was within their 5-point tolerance. I used a stricter rule for this optional change: improve the changed-document answers and lower nothing else. That rule was written for this follow-up and was not pre-registered. A second prompt also adds cost and upkeep, and an uncertain gain did not justify it.
 
 [Paired scorecard](../reports/runs/m7-version-decision-guarded.json)
 
@@ -62,5 +91,6 @@ Excluding these cases on both sides leaves 27 changed questions. Baseline covera
 - [Grader validation](../reports/runs/fact-v2-validation.json)
 - [Untouched confirmation](../reports/runs/fact-v2-unseen.json)
 - [Incident measurements](../reports/runs/m5-scenario.json)
+- [Meaning-based rescore after the document refresh](../reports/runs/m5-knowledge-facts.json)
 - [Fault drill](../reports/runs/m4-fault-drill.json)
 - [Evidently measurements](../reports/runs/m5-evidently.json)

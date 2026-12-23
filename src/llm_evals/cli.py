@@ -318,6 +318,14 @@ def scenario_knowledge() -> None:
     click.echo(scenario.knowledge_answers())
 
 
+@main.command("scenario-facts")
+def scenario_facts() -> None:
+    """Rescore the saved document-refresh answers by meaning with the validated fact scorer."""
+    from llm_evals import scenario
+
+    click.echo(scenario.knowledge_facts())
+
+
 @main.command("portfolio-report")
 def portfolio_report() -> None:
     """Build the portfolio results and slide deck from recorded runs."""

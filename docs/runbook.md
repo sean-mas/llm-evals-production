@@ -16,7 +16,7 @@ Open [the scorecard and incident notes](results.md). The original launch measure
 2. Run `uv run evals scoring-check` to verify frozen inputs.
 3. Run `uv run evals launch-decision`, `uv run evals fault-drill`, and `uv run evals scenario-replay`.
 4. Run `uv run evals version-compare report --guarded` to regenerate the final paired comparison and adoption decision.
-5. Run `uv run evals portfolio-report` and open the result write-up and presentation.
+5. Run `uv run evals portfolio-report` and open the result write-up and presentation. It also rewrites the README results block and chart. To refresh the PDF, open `docs/presentation.html` in Chrome and print to PDF without headers and footers.
 6. For the traffic comparison, run `uv run --extra monitoring evals scenario-replay --evidently`. The generated HTML is local. The JSON is checked in.
 
 The historical corpus is included in `data/docs/`. The original GitHub source returned 404 during the release review, so rebuilding the snapshots with `evals snapshot` requires a local clone containing the pinned commits and their Markdown blobs. Use the checked-in corpus for the replay and local assistant.
@@ -33,7 +33,7 @@ The historical corpus is included in `data/docs/`. The original GitHub source re
 
 ## Run live experiments
 
-Use `uv run evals config` to check presence of provider keys. The model clients cache requests locally. Quota failures can pause a run. Replaying the command uses cached completions. `uv run evals scenario-search` uses local model weights. The first run needs access to download weights. `uv run evals scenario-knowledge` and `uv run evals scenario-judge-swap` use approved hosted models. `uv run evals fact-validate` and `uv run evals fact-rescore` re-run the semantic grading pipeline.
+Use `uv run evals config` to check presence of provider keys. The model clients cache requests locally. Quota failures can pause a run. Replaying the command uses cached completions. `uv run evals scenario-search` uses local model weights. The first run needs access to download weights. `uv run evals scenario-knowledge` and `uv run evals scenario-judge-swap` use approved hosted models. `uv run evals scenario-facts` rescores the saved document refresh answers by meaning. `uv run evals fact-validate` and `uv run evals fact-rescore` re-run the semantic grading pipeline.
 
 Local Langfuse can import replayed traffic via `uv run evals scenario-replay --trace`. The import creates new observations each time. Treat them as synthetic traffic. Set `LANGFUSE_HOST` and `QDRANT_URL` to local service URLs and keep credentials in the ignored local environment.
 

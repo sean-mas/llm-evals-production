@@ -9,6 +9,7 @@ from llm_evals import baseline, scoring, system_config
 
 OUT = baseline.RUNS / "m5-scenario.json"
 SEARCH = baseline.RUNS / "m5-search.json"
+KNOWLEDGE_FACTS = baseline.RUNS / "m5-knowledge-facts.json"
 
 
 def read(name):
@@ -104,6 +105,79 @@ def paired_gate(base, candidate, tolerance=0.05, floor=0.80):
     }
 
 
+def knowledge_facts():
+    """Rescore the saved W2 answers by meaning with the frozen, validated launch scorer."""
+    from llm_evals import fact_eval
+
+    validation = read("fact-v2-validation")
+    if validation["scorer"] != fact_eval.settings() or not validation["summary"]["passes"]:
+        raise ValueError("Validate this exact scorer before applying it to the W2 answers")
+    recorded = read("m5-knowledge-answers")
+    if recorded["evaluation"] != scoring.verify() or "summary" not in recorded:
+        raise ValueError("Need the complete recorded W2 answers")
+    cases = {c["id"]: c for c in scoring.cases("B") if c["slice"] == "changed"}
+    result = {
+        "evaluation": recorded["evaluation"],
+        "scorer": validation["scorer"],
+        "answers_sha256": fact_eval.sha(baseline.RUNS / "m5-knowledge-answers.json"),
+        "rows": [],
+    }
+    for variant in ("w2_mixed", "w2_current_only"):
+        rows = [r for r in recorded["rows"] if r["variant"] == variant]
+        delivered = [
+            {
+                "id": r["id"],
+                "question": cases[r["id"]]["question"],
+                "reference": cases[r["id"]]["reference_answer"],
+                "answer": r["answer"]["text"],
+                "facts": cases[r["id"]]["key_facts"],
+            }
+            for r in rows
+            if r["answer"]["status"] == "answered"
+        ]
+        graded = {}
+        for g in fact_eval.evaluate(delivered, result["scorer"]["model"]):
+            graded[g["id"]] = g
+            print(variant, g["id"], g["codes"], flush=True)
+        for r in rows:
+            facts = cases[r["id"]]["key_facts"]
+            g = graded.get(r["id"], {"codes": "M" * len(facts), "reasons": []})
+            result["rows"].append(
+                {
+                    "id": r["id"],
+                    "variant": variant,
+                    "status": r["answer"]["status"],
+                    "codes": g["codes"],
+                    "coverage": g["codes"].count("P") / len(facts),
+                    "phrase_coverage": r["coverage"],
+                    "reasons": g["reasons"],
+                }
+            )
+    baseline.write(KNOWLEDGE_FACTS, result)
+    return knowledge_fact_comparison(result)
+
+
+def knowledge_fact_comparison(facts):
+    """Recompute the paired W2 comparison from per-fact codes, after checking what was graded."""
+    from llm_evals import fact_eval
+
+    answers = baseline.RUNS / "m5-knowledge-answers.json"
+    if (
+        facts["evaluation"] != scoring.verify()
+        or facts["answers_sha256"] != fact_eval.sha(answers)
+        or facts["scorer"] != fact_eval.settings()
+    ):
+        raise ValueError("W2 fact grades must match the recorded answers and the validated scorer")
+    sizes = {c["id"]: len(c["key_facts"]) for c in scoring.cases("B") if c["slice"] == "changed"}
+    sides = {}
+    for variant in ("w2_mixed", "w2_current_only"):
+        rows = {r["id"]: r for r in facts["rows"] if r["variant"] == variant}
+        if rows.keys() != sizes.keys() or any(len(rows[k]["codes"]) != n for k, n in sizes.items()):
+            raise ValueError("W2 fact grades must cover every changed question")
+        sides[variant] = {k: r["codes"].count("P") / len(r["codes"]) for k, r in rows.items()}
+    return paired_gate(sides["w2_mixed"], sides["w2_current_only"], floor=0.65)
+
+
 def run():
     launch = read("m3-launch")
     if launch["evaluation"] != scoring.verify() or not launch["complete"]:
@@ -190,6 +264,10 @@ def run():
                 ),
                 evidence="paired real retrieval and generation on the changed-document slice",
             )
+            if KNOWLEDGE_FACTS.exists():
+                weeks["W2"]["semantic_comparison"] = knowledge_fact_comparison(
+                    json.loads(KNOWLEDGE_FACTS.read_text())
+                )
     report = {
         "kind": "production scenario replay",
         "evaluation": launch["evaluation"],

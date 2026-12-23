@@ -4,7 +4,7 @@ import json
 from html import escape
 from statistics import mean
 
-from llm_evals import fact_eval, launch_report, scenario, scoring
+from llm_evals import fact_eval, launch_report, scenario, scoring, story
 from llm_evals.config import DATA, ROOT
 
 
@@ -117,12 +117,19 @@ def guarded_followup():
         "Standard coverage and changed-document claim support fell, so the baseline remains the selected version. "
         + audit_detail,
         "",
+        (
+            "The [launch rules](adlc/gate.md) alone would not have blocked this prompt, because each drop was within "
+            "their 5-point tolerance. I used a stricter rule for this optional change: improve the changed-document "
+            "answers and lower nothing else. That rule was written for this follow-up and was not pre-registered. "
+            "A second prompt also adds cost and upkeep, and an uncertain gain did not justify it."
+        ),
+        "",
         "[Paired scorecard](../reports/runs/m7-version-decision-guarded.json)",
         "",
     ]
     slide = (
-        "Keep a change only when the trade-off holds",
-        "Baseline retained",
+        "I rejected my own improvement",
+        "An uncertain gain, with losses elsewhere",
         (
             f"Changed-document coverage rose to {coverage['changed']['after']:.1%}. "
             f"Standard coverage fell to {coverage['normal']['after']:.1%}. "
@@ -233,10 +240,13 @@ def build():
         else "The all-pass control triggered on false passes. The real model swap remains incomplete."
     )
     kb = w2.get("answer_comparison")
+    refresh = w2["semantic_comparison"]
     kb_result = (
         f"Stale citations {kb['w2_mixed']['superseded_citation_rate']:.0%} → "
         f"{kb['w2_current_only']['superseded_citation_rate']:.0%} after removing stale pages. "
-        f"Snapshot-B phrase coverage {kb['w2_mixed']['phrase_coverage']:.1%} → "
+        f"Fact coverage by meaning {refresh['before']:.1%} → {refresh['after']:.1%}, above the "
+        f"{story.RELEASE_FLOOR:.0%} floor. The gain is uncertain because its interval includes zero. "
+        f"Exact wording scored the same answers {kb['w2_mixed']['phrase_coverage']:.1%} → "
         f"{kb['w2_current_only']['phrase_coverage']:.1%}."
         if kb
         else "The comparison is measured at retrieval. The citation prediction remains open."
@@ -249,9 +259,14 @@ def build():
         if kb
         else w2["w2_current_only"]["superseded_context_rate"]
     )
-    stale_label = "answers cite stale guidance" if kb else "questions retrieve stale guidance"
+    stale_label = "answers cite outdated guidance" if kb else "questions retrieve outdated guidance"
+    claims = audit["supported_claims_seen"] / audit["claims_seen"]
     facts_line = f"{semantic['phrase_coverage']:.1%} → {semantic_text}"
     followup_lines, followup_slide = guarded_followup()
+    trust = story.grader_trust(weeks)
+    attempts = story.scorer_attempts()
+    predicted = story.predictions(weeks, observed["recall_at_5"])
+    groups = story.coverage_groups(semantic, weeks)
     lines = [
         "# Launch decision and incident notes",
         "",
@@ -297,7 +312,7 @@ def build():
         ),
         (
             f"| W4 · Generator swap | Dev phrase coverage {dev['before']:.1%} → {dev['after']:.1%} "
-            f"on {dev['n']} paired cases. The interval includes zero. |"
+            f"on {dev['n']} paired cases, scored by exact wording only. The interval includes zero. |"
         ),
         f"| W5 · Grader swap | {judge_result} |",
         "",
@@ -305,6 +320,35 @@ def build():
             f"The fault replay classified {matrix['correct']}/{matrix['total']} scripted cases with "
             f"{matrix['false_alarms']} false alarms. It checks single-fault wiring against recorded traffic. "
             "It does not estimate production detection performance."
+        ),
+        "",
+        "## Predictions against results",
+        "",
+        (
+            "I wrote these [predictions](adlc/gate.md) before the runs. The wrong ones taught me the most: this search "
+            "setup was sturdier than I expected, and swapping the grader changed individual verdicts while the "
+            "averages stayed flat."
+        ),
+        "",
+        *story.prediction_lines(predicted),
+        "",
+        "The W4 prediction was informed by the earlier model bake-off, and W4 replays that same bake-off.",
+        "",
+        "## Can the AI grader be trusted?",
+        "",
+        (
+            f"I labelled {trust['n']} answers without seeing the automatic scores, then compared. "
+            "Agreement alone is misleading when most answers are good, so I check it against a grader that always "
+            "says pass."
+        ),
+        "",
+        *story.trust_lines(trust),
+        "",
+        (
+            f"The bad answers it let through are the number to watch. With only {trust['owner_fails']} bad answers in "
+            "the sample, this is a minimum check. More labelled failures would make it stronger. "
+            "My [AI judges study](https://github.com/sean-mas/llm-judge-reliability) shows how misleading raw "
+            "agreement can be on harder material."
         ),
         "",
         *followup_lines,
@@ -317,78 +361,122 @@ def build():
         "- [Grader validation](../reports/runs/fact-v2-validation.json)",
         *(["- [Untouched confirmation](../reports/runs/fact-v2-unseen.json)"] if confirmation else []),
         "- [Incident measurements](../reports/runs/m5-scenario.json)",
+        "- [Meaning-based rescore after the document refresh](../reports/runs/m5-knowledge-facts.json)",
         "- [Fault drill](../reports/runs/m4-fault-drill.json)",
         "- [Evidently measurements](../reports/runs/m5-evidently.json)",
         "",
     ]
     (ROOT / "docs/results.md").write_text("\n".join(lines))
+    svg = story.chart(groups)
+    story.CHART.parent.mkdir(parents=True, exist_ok=True)
+    story.CHART.write_text(svg)
+    story.write_readme(story.readme_block(groups, trust, weeks, attempts))
+    figure = f'<div class="figure">{svg}</div>'
     slides = [
         (
-            "Can we release the Azure landing zone assistant?",
-            f"Baseline launch decision · {verdict}",
-            "A production evaluation project using public Microsoft documentation.",
+            "My AI assistant failed its launch check",
+            "The test was wrong. I had to prove it.",
+            "Evaluating an Azure documentation assistant, before launch and through five simulated changes.",
+            "",
         ),
         (
-            "Make each failure visible",
-            "Retrieve → decide → answer → verify",
-            "Measure page recall, refusals, citation IDs, supported claims and required facts separately.",
+            "Test each part, so a failure has an address",
+            "Search → decide → answer → check",
+            "",
+            table(
+                ("Part", "Question it answers", "Result", "Minimum"),
+                [
+                    ("Search", "Was the right page found?", f"{observed['recall_at_5']:.0%}", "85%"),
+                    (
+                        "Decide",
+                        "Were off-topic questions refused?",
+                        f"{observed['refused_out_of_scope'] / observed['out_of_scope_n']:.0%}",
+                        "80%",
+                    ),
+                    ("Answer", "Do the sources back each claim?", f"{claims:.0%}", "85%"),
+                    ("Answer", "Are the required facts there?", f"{semantic['phrase_coverage']:.0%}", "70%"),
+                ],
+            ),
         ),
         (
-            "The first gate caught a real measurement problem",
-            facts_line,
-            "Exact phrases undercounted acceptable answers. The same saved responses were rescored by meaning.",
+            "Correct answers were scoring zero",
+            f"{semantic['phrase_coverage']:.0%} covered, {semantic['coverage_bar']:.0%} needed",
+            (
+                "The failed answers showed why. The scorer matched exact phrases, so a right answer in other words got no "
+                "credit. The minimum stayed where it was. The scorer had to change."
+            ),
+            "",
         ),
         (
-            "Validate the scorer before using it",
-            f"{validation['correct']}/{validation['facts']} separate validation labels",
-            "Check paraphrases, missing facts, contradictions, scope and older versus newer guidance.",
+            "I tested the new scorer before trusting it",
+            f"{attempts.count(False)} versions rejected, 1 accepted",
+            (
+                f"The accepted version matched {validation['correct']} of {validation['facts']} labels. On a separate "
+                f"set it had never seen, it matched {holdout['correct']} of {holdout['facts']} and never credited a "
+                "wrong fact."
+            ),
+            "",
+        ),
+        ("Same answers, better measurement", "", "", figure),
+        (
+            "I check the AI grader against my own labels",
+            f"{trust['agreement']:.0%} agreement can mislead",
+            "",
+            table(
+                (f"On {trust['n']} answers I labelled", "AI grader", "Always says pass"),
+                [
+                    ("Agrees with me", f"{trust['agreement']:.0%}", f"{trust['always_pass_agreement']:.0%}"),
+                    (
+                        "Bad answers let through",
+                        f"{trust['false_passes']} of {trust['owner_fails']}",
+                        f"{trust['always_pass_false_passes']} of {trust['owner_fails']}",
+                    ),
+                ],
+            ),
         ),
         (
-            "Track a change in what users ask",
-            f"{w1['reference']['refusal']:.0%} → {w1['traffic_shift']['refusal']:.0%} refusal",
-            "The observed change came from the replayed traffic mix. The assistant stayed fixed.",
-        ),
-        (
-            "Trace stale evidence back to the index",
+            "After launch, the documentation changed",
             f"{stale_mixed:.0%} → {stale_current:.0%} of {stale_label}",
-            "Rebuilding the index with only the current snapshot removed exposure to superseded passages.",
+            (
+                f"Old and new pages were mixed in the search index. Removing the old ones fixed the citations, with "
+                f"{refresh['after']:.0%} of required facts covered."
+            ),
+            bars([("Old and new pages", stale_mixed), ("New pages only", stale_current)]),
         ),
         (
-            "Compare alternatives on identical cases",
-            f"{paired['before']:.0%} → {paired['after']:.0%} recall",
-            f"The search variant did not justify the predicted drop. {judge_result}",
+            "I wrote predictions first. Several were wrong.",
+            "",
+            "",
+            table(("Change", "Measured", "Prediction"), [(a, c, d) for a, _, c, d in predicted]),
         ),
-        followup_slide
-        or (
-            "Keep the release decision reproducible",
-            verdict,
-            "Replay the evidence offline, regenerate the scorecard and review observed limitations before release.",
+        (*followup_slide, ""),
+        (
+            "What this does and does not show",
+            "A release decision I can defend",
+            (
+                "Traffic is simulated and the assistant has no real users. The grader check rests on "
+                f"{trust['n']} labels. Three reference answers I had approved turned out to be wrong, and removing "
+                "them did not change the decision to keep the original prompt."
+            ),
+            "",
         ),
     ]
-    visuals = {
-        1: '<div class="pipeline"><span>Search</span><span>Evidence gate</span>'
-        "<span>Generate</span><span>Evaluate</span></div>",
-        4: bars(
-            [
-                ("Reference", w1["reference"]["refusal"]),
-                ("Shifted traffic", w1["traffic_shift"]["refusal"]),
-            ]
-        ),
-        5: bars(
-            [
-                ("Mixed index", stale_mixed),
-                ("Current-only index", stale_current),
-            ]
-        ),
-    }
     cards = [
-        f"<section><small>LLM EVALUATION IN PRODUCTION</small><h1>{escape(a)}</h1>"
-        f"<strong>{escape(b)}</strong><p>{escape(c)}</p>{visuals.get(i, '')}</section>"
-        for i, (a, b, c) in enumerate(slides)
+        f"<section><small>LLM EVALUATION, STEP BY STEP</small><h1>{escape(a)}</h1>"
+        + (f"<strong>{escape(b)}</strong>" if b else "")
+        + (f"<p>{escape(c)}</p>" if c else "")
+        + f"{visual}</section>"
+        for a, b, c, visual in slides
     ]
     deck = ROOT / "docs/presentation.html"
     deck.write_text(SLIDES + "".join(cards) + "</body></html>\n")
     return verdict
+
+
+def table(head, rows):
+    cells = lambda tag, row: "".join(f"<{tag}>{escape(v)}</{tag}>" for v in row)
+    body = "".join(f"<tr>{cells('td', row)}</tr>" for row in rows)
+    return f"<table><thead><tr>{cells('th', head)}</tr></thead><tbody>{body}</tbody></table>"
 
 
 def bars(rows):
@@ -411,8 +499,9 @@ border-bottom:1px solid #2e4255;break-after:page}
 small{color:#75dec5;font-size:.55em;font-weight:700;letter-spacing:.12em}
 h1{max-width:20ch;font-size:2.05em;line-height:1.06;margin:.6em 0}
 strong{color:#75dec5;font-size:1.35em}p{max-width:51ch;color:#cad6e2}
-.pipeline{display:flex;flex-wrap:wrap;gap:.4em}.pipeline span{padding:.4em .65em;border:1px solid #75dec5;
-border-radius:.4em;font-size:.68em}
+table{border-collapse:collapse;margin-top:1em;font-size:.68em;max-width:1050px}
+th,td{text-align:left;padding:.5em 1.4em .5em 0;border-bottom:1px solid #2e4255}th{color:#75dec5}
+.figure svg{width:min(100%,900px);display:block}
 .bars{display:grid;gap:.5em;width:min(100%,660px);font-size:.72em}
 .bars div{display:grid;grid-template-columns:7.1em 1fr 2.6em;align-items:center;gap:.6em}
 .bars progress{width:100%;height:.7em;accent-color:#75dec5}

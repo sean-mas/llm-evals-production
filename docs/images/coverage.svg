@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title>Required facts covered, scored by exact wording and by meaning</title>
+<rect width="800" height="350" rx="8" fill="#fcfcfb"/>
+<text x="28" y="40" font-size="20" font-weight="700" fill="#0b0b0b">Same answers, different scorer</text>
+<text x="28" y="64" font-size="14" fill="#52514e">Share of required facts found in the assistant’s answers</text>
+<text x="28" y="104" font-size="15" font-weight="600" fill="#0b0b0b">Launch check, 150 questions</text>
+<text x="188" y="134" font-size="14" text-anchor="end" fill="#52514e">Exact wording</text>
+<path d="M200 118h231.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H200z" fill="#a5a49f"/>
+<text x="443.8" y="134" font-size="14" font-weight="700" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="5" paint-order="stroke">47%</text>
+<text x="188" y="162" font-size="14" text-anchor="end" fill="#52514e">By meaning</text>
+<path d="M200 146h414.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H200z" fill="#2a78d6"/>
+<text x="626.3" y="162" font-size="14" font-weight="700" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="5" paint-order="stroke">84%</text>
+<path d="M550.0 110V174" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="550.0" y="104" font-size="13" text-anchor="middle" fill="#52514e">minimum 70%</text>
+<text x="28" y="226" font-size="15" font-weight="600" fill="#0b0b0b">Outdated docs removed, 30 questions</text>
+<text x="188" y="256" font-size="14" text-anchor="end" fill="#52514e">Exact wording</text>
+<path d="M200 240h215.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H200z" fill="#a5a49f"/>
+<text x="427.4" y="256" font-size="14" font-weight="700" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="5" paint-order="stroke">44%</text>
+<text x="188" y="284" font-size="14" text-anchor="end" fill="#52514e">By meaning</text>
+<path d="M200 268h371.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H200z" fill="#2a78d6"/>
+<text x="583.0" y="284" font-size="14" font-weight="700" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="5" paint-order="stroke">75%</text>
+<path d="M525.0 232V296" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="525.0" y="226" font-size="13" text-anchor="middle" fill="#52514e">minimum 65%</text>
+</svg>

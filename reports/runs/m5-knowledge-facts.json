@@ -1,0 +1,705 @@
+{
+ "evaluation": "d66a2304eb9312f1ec1730d1f6b2983e01c734871c0a27e0ec94557de8f9a69b",
+ "scorer": {
+  "model": "groq:qwen/qwen3.8-27b",
+  "request": {
+   "temperature": 0,
+   "max_tokens": 700
+  },
+  "batch_size": 4,
+  "prompt": "3f3ce9f41c178ac5997f2e48c8b8409a7180b85ca759527a0ff84f5e669264e3",
+  "exclusivity_prompt": "d0dd6aef5957a6925487a596a3e86346448810a3d30b55bf6cc9a927754d9434",
+  "validation_set": "a6e489ad159d41e5a10f8d68175b91afde08636b71ec435919934c114caf1b55",
+  "confirmation_set": "7dceb0695197d1e5b9e873a2e9d507ef4f5ebc2b990bae5b24332141469ffe2e",
+  "implementation": "a3caa838aaca4149396ea604d5eee0b9318e4ae42196ac1138a98cecdc0695ce"
+ },
+ "answers_sha256": "62b0c0c21f5417d64fb0963dc4cd62c17b1252e6bd196acbb78c5a91296d43bb",
+ "rows": [
+  {
+   "id": "c-001",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PPP",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly states two dedicated subnets.",
+    "Answer specifies each subnet is at least /28.",
+    "Answer confirms maximum of five endpoints."
+   ]
+  },
+  {
+   "id": "c-002",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "C",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer names Microsoft Cloud for Sovereignty, not Sovereign Cloud."
+   ]
+  },
+  {
+   "id": "c-003",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions PIM for platform team access."
+   ]
+  },
+  {
+   "id": "c-004",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "C",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer provides 'aisa' instead of the required 'ais'."
+   ]
+  },
+  {
+   "id": "c-005",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer explicitly names Azure Verified Modules.",
+    "Answer specifies Platform landing zone Bicep."
+   ]
+  },
+  {
+   "id": "c-006",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer states they are recommended for most enterprises.",
+    "Answer mentions compliance but not 'stay right from the start'."
+   ]
+  },
+  {
+   "id": "c-007",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly names Azure Virtual Network encryption."
+   ]
+  },
+  {
+   "id": "c-008",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly names Microsoft Entra External ID."
+   ]
+  },
+  {
+   "id": "c-009",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer explicitly states deleted subscriptions do not count.",
+    "Answer lists warned and disabled as included in limit."
+   ]
+  },
+  {
+   "id": "c-010",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "C",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer permits Global Administrator, reference excludes it."
+   ]
+  },
+  {
+   "id": "c-011",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PC",
+   "coverage": 0.5,
+   "phrase_coverage": 0.5,
+   "reasons": [
+    "Answer places plan in connectivity subscription.",
+    "Answer specifies Standard plan, reference requires Network Protection."
+   ]
+  },
+  {
+   "id": "c-012",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.5,
+   "reasons": [
+    "Answer recommends OpenID Connect workload identity federation.",
+    "Answer advises against hard-coding, not explicitly client secrets."
+   ]
+  },
+  {
+   "id": "c-013",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer mentions Find an Azure partner page.",
+    "Answer lists Azure Expert MSPs."
+   ]
+  },
+  {
+   "id": "c-014",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly recommends virtual network flow logs."
+   ]
+  },
+  {
+   "id": "c-015",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions MCA invoice section.",
+    "Answer omits deploying example workload architectures."
+   ]
+  },
+  {
+   "id": "c-016",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "MM",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer omits using Azure Pricing Calculator.",
+    "Answer omits checking availability zones."
+   ]
+  },
+  {
+   "id": "c-017",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Foundry Tools is explicitly listed."
+   ]
+  },
+  {
+   "id": "c-018",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "User-assigned managed identity is mentioned.",
+    "Trust relationship with managed identity stated."
+   ]
+  },
+  {
+   "id": "c-019",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Microsoft Sovereign Cloud is identified."
+   ]
+  },
+  {
+   "id": "c-020",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Multiple subscriptions per landing zone confirmed."
+   ]
+  },
+  {
+   "id": "c-021",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "M",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer cites governance guide, not Azure Verified Modules."
+   ]
+  },
+  {
+   "id": "c-022",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "MM",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions VpnGw2 but omits VpnGw1-5 retirement context.",
+    "Answer does not mention the retirement announcement."
+   ]
+  },
+  {
+   "id": "c-023",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "MP",
+   "coverage": 0.5,
+   "phrase_coverage": 0.5,
+   "reasons": [
+    "Answer omits Conditional Access, mentioning only PIM and RBAC.",
+    "Answer explicitly mentions Entra Privileged Identity Management (PIM)."
+   ]
+  },
+  {
+   "id": "c-024",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly recommends enabling virtual network flow logs."
+   ]
+  },
+  {
+   "id": "c-025",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "M",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer omits Microsoft Sentinel"
+   ]
+  },
+  {
+   "id": "c-026",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions native SSH/RDP client"
+   ]
+  },
+  {
+   "id": "c-027",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer states limited to ExpressRoute Direct"
+   ]
+  },
+  {
+   "id": "c-028",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer cites specific business requirement"
+   ]
+  },
+  {
+   "id": "c-029",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer lists Bicep and Terraform.",
+    "Answer omits Azure Verified Modules."
+   ]
+  },
+  {
+   "id": "c-030",
+   "variant": "w2_mixed",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly names Azure Verified Modules."
+   ]
+  },
+  {
+   "id": "c-001",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PPP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.6666666666666666,
+   "reasons": [
+    "Answer explicitly states two dedicated subnets.",
+    "Answer specifies each subnet is at least /28.",
+    "Answer states up to five inbound and outbound endpoints."
+   ]
+  },
+  {
+   "id": "c-002",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer identifies Microsoft Sovereign Cloud as the offering."
+   ]
+  },
+  {
+   "id": "c-003",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions PIM for controlling platform team RBAC."
+   ]
+  },
+  {
+   "id": "c-004",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer provides 'ais' as the abbreviation."
+   ]
+  },
+  {
+   "id": "c-005",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.5,
+   "reasons": [
+    "Answer explicitly names Azure Verified Modules.",
+    "Answer specifies Platform landing zone Bicep."
+   ]
+  },
+  {
+   "id": "c-006",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer states they are recommended for most enterprises.",
+    "Answer implies readiness but does not explicitly state 'stay right from the start'."
+   ]
+  },
+  {
+   "id": "c-007",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly names Azure Virtual Network encryption."
+   ]
+  },
+  {
+   "id": "c-008",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly names Microsoft Entra External ID."
+   ]
+  },
+  {
+   "id": "c-009",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer explicitly states deleted subscriptions do not count.",
+    "Answer lists warned and disabled as counted states."
+   ]
+  },
+  {
+   "id": "c-010",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer identifies Application Administrator as the required role."
+   ]
+  },
+  {
+   "id": "c-011",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.5,
+   "reasons": [
+    "Answer places the plan in the connectivity subscription.",
+    "Answer specifies the Azure DDoS Protection plan."
+   ]
+  },
+  {
+   "id": "c-012",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions OpenID Connect workload identity federation.",
+    "Answer avoids static secrets but does not explicitly ban client secrets."
+   ]
+  },
+  {
+   "id": "c-013",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly names the Find an Azure partner page.",
+    "Answer explicitly lists Azure Expert MSPs as a partner type."
+   ]
+  },
+  {
+   "id": "c-014",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly instructs to enable virtual network flow logs."
+   ]
+  },
+  {
+   "id": "c-015",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions Microsoft Customer Agreement invoice section as an option.",
+    "Answer omits deploying example workload architectures for testing."
+   ]
+  },
+  {
+   "id": "c-016",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "MM",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions cost but does not cite the Azure Pricing Calculator.",
+    "Answer mentions high availability but does not explicitly cite availability zones."
+   ]
+  },
+  {
+   "id": "c-017",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Foundry Tools is explicitly listed."
+   ]
+  },
+  {
+   "id": "c-018",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "User-Assigned Managed Identity is mentioned.",
+    "Configuring trust to managed identity is stated."
+   ]
+  },
+  {
+   "id": "c-019",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Microsoft Sovereign Cloud is identified."
+   ]
+  },
+  {
+   "id": "c-020",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "One or more subscriptions is confirmed."
+   ]
+  },
+  {
+   "id": "c-021",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "M",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer cites governance guide, not Azure Verified Modules."
+   ]
+  },
+  {
+   "id": "c-022",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.5,
+   "reasons": [
+    "Answer explicitly lists VpnGw1-5 as the retiring SKUs.",
+    "Answer mentions retirement but does not cite the announcement."
+   ]
+  },
+  {
+   "id": "c-023",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PP",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly recommends applying Conditional Access policies.",
+    "Answer explicitly recommends enabling Privileged Identity Management."
+   ]
+  },
+  {
+   "id": "c-024",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 1.0,
+   "reasons": [
+    "Answer explicitly states to enable virtual network flow logs."
+   ]
+  },
+  {
+   "id": "c-025",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "M",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions Defender, not Sentinel"
+   ]
+  },
+  {
+   "id": "c-026",
+   "variant": "w2_current_only",
+   "status": "abstained",
+   "codes": "M",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": []
+  },
+  {
+   "id": "c-027",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer states capabilities limited to Direct"
+   ]
+  },
+  {
+   "id": "c-028",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "P",
+   "coverage": 1.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer cites specific requirements as justification"
+   ]
+  },
+  {
+   "id": "c-029",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "PM",
+   "coverage": 0.5,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer lists Bicep and Terraform",
+    "Answer omits Azure Verified Modules"
+   ]
+  },
+  {
+   "id": "c-030",
+   "variant": "w2_current_only",
+   "status": "answered",
+   "codes": "M",
+   "coverage": 0.0,
+   "phrase_coverage": 0.0,
+   "reasons": [
+    "Answer mentions Terraform modules, not Azure Verified Modules"
+   ]
+  }
+ ]
+}

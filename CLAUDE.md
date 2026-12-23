@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Production-style RAG assistant for the Azure landing zone docs, evaluated part by part while docs, users, config, model and grader drift (repo `sean-mas/llm-evals-production`, private until the owner says otherwise). Own package in `src/llm_evals/`. Portfolio project, not a course assignment: it shows how the owner evaluates and troubleshoots production AI systems.
+Production-style RAG assistant for the Azure landing zone docs, evaluated part by part while docs, users, config, model and grader drift (public repo `sean-mas/llm-evals-production`). Own package in `src/llm_evals/`. Portfolio project, not a course assignment: it shows how the owner evaluates and troubleshoots production AI systems.
 
 Precedence: the owner's words in the current session > this file > `~/.claude/CLAUDE.md`.
 
@@ -26,10 +26,11 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | M4 injected fault detection drill | `uv run evals fault-drill` |
 | M5 rerun actual local retrieval variants | `uv run evals scenario-search` |
 | M5 compare citations and answers after the document refresh | `uv run evals scenario-knowledge` |
+| M5 rescore the document refresh answers by meaning (Groq free tier, cached) | `uv run evals scenario-facts` |
 | M5 compare graders on the same answers | `uv run evals scenario-judge-swap` |
 | M5 replay the incident scorecard | `uv run evals scenario-replay` |
 | M5 compare a release candidate to a paired baseline | `uv run evals release-check REFERENCE.json CANDIDATE.json` |
-| M6 regenerate the portfolio write-up and slides | `uv run evals portfolio-report` |
+| M6 regenerate results, slides, the chart and the README results block (then re-export `docs/presentation.pdf`, see runbook) | `uv run evals portfolio-report` |
 | M5 generate the Evidently drift report | `uv run --extra monitoring evals scenario-replay --evidently` |
 | M5 import synthetic traces into local Langfuse | `uv run evals scenario-replay --trace` |
 | Compare candidate version-aware answers | `uv run evals version-compare STEP` |
@@ -90,7 +91,8 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 ## Status
 
 - M0 and M1 merged. Groq gpt-oss-120b answers, Qwen judges. Cloudflare is the backup host.
-- M2 merged via PR #5. Both review rounds saved in `data/golden/human-check.json`. Candidate rows locked.
+- M2 merged. Both review rounds saved in `data/golden/human-check.json`. Candidate rows locked.
 - M3 baseline and claim audit complete. The phrase gate blocked launch. The completed semantic rescore clears the v2 evaluation gate.
 - M4 and M5 replay evidence is recorded. Use `docs/runbook.md` to reproduce it and `docs/results.md` for current results.
+- W2 is rescored by meaning (`m5-knowledge-facts.json`). W4 still uses exact phrases.
 - The version-aware prompt comparison retains the baseline. The paired fact comparison and changed-document claim audit are complete. The overall candidate claim audit is complete.
