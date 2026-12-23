@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
@@ -25,3 +26,8 @@ def snapshots() -> dict:
 def secret_status() -> dict[str, bool]:
     """Which secrets are set, without revealing them."""
     return {name: bool(os.getenv(name)) for name in SECRET_NAMES}
+
+
+def localhost_service(url: str) -> bool:
+    endpoint = urlsplit(url)
+    return endpoint.scheme in {"http", "https"} and endpoint.hostname in {"localhost", "127.0.0.1", "::1"}

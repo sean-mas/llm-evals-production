@@ -5,7 +5,8 @@ import json
 from collections import Counter
 from math import fsum
 
-from llm_evals import baseline, scoring
+from llm_evals import answer_review, baseline, grader, scoring
+from llm_evals.config import DATA, ROOT
 
 
 def decision(launch, cases, search, calibration, faithfulness=None):
@@ -78,11 +79,19 @@ def report():
     ):
         raise ValueError("Launch and search provenance must match")
     judge = json.loads((baseline.RUNS / "m3-judge.json").read_text())
+    examples = list(answer_review.examples())
+    if (
+        judge["examples_sha256"] != hashlib.sha256(json.dumps(examples, sort_keys=True).encode()).hexdigest()
+        or judge["rubric_sha256"] != hashlib.sha256((ROOT / "prompts/judge_v1.md").read_bytes()).hexdigest()
+    ):
+        raise ValueError("Calibration judgments belong to a different sample or rubric")
+    labels = json.loads((DATA / "golden/m3-owner-labels.json").read_text())
+    calibration = grader.agreement(judge["rows"], labels, baseline.label_ids())
     faith_path = baseline.RUNS / "m3-launch-judge.json"
     faith = json.loads(faith_path.read_text()) if faith_path.exists() else {}
     if faith and faith["launch_sha256"] != hashlib.sha256(launch_bytes).hexdigest():
         raise ValueError("Claim-support scores belong to a different launch run")
-    result = decision(launch, list(scoring.cases()), search, judge["summary"], faith.get("summary"))
+    result = decision(launch, list(scoring.cases()), search, calibration, faith.get("summary"))
     if faith:
         claim_rows = faith["rows"]
         claims = [claim for row in claim_rows for claim in row["claims"]]

@@ -8,9 +8,11 @@ and written with a small header that records where it came from.
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import mkdtemp
 
 import yaml
 
@@ -107,9 +109,12 @@ def extract(name: str) -> dict:
     source, snap = config["source"], config["snapshots"][name]
     ensure_clone(source["repo"])
     out = DOCS / name
-    if out.exists():
-        for old in out.rglob("*.md"):
-            old.unlink()
+    if out.is_symlink() or any(
+        path.is_symlink() or (path.is_file() and path.suffix != ".md" and path != out / "manifest.json")
+        for path in out.rglob("*")
+    ):
+        raise ValueError(f"Snapshot {name} contains unmanaged files or links")
+    extracted = {}
     pages = []
     for path in list_pages(snap["commit"], source["paths"]):
         page = parse_page(path, _git("show", f"{snap['commit']}:{path}"))
@@ -122,9 +127,8 @@ def extract(name: str) -> dict:
             "snapshot": name,
             "commit": snap["commit"],
         }
-        target = out / page.path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text("---\n" + yaml.safe_dump(header, sort_keys=False) + "---\n\n" + page.text)
+        target = Path(page.path)
+        extracted[target] = "---\n" + yaml.safe_dump(header, sort_keys=False) + "---\n\n" + page.text
         pages.append(
             {
                 "path": page.path,
@@ -133,6 +137,8 @@ def extract(name: str) -> dict:
                 "sha256": hashlib.sha256(page.text.encode()).hexdigest(),
             }
         )
+    if not extracted:
+        raise ValueError(f"No eligible source pages found for snapshot {name}")
     manifest = {
         "snapshot": name,
         "commit": snap["commit"],
@@ -141,7 +147,30 @@ def extract(name: str) -> dict:
         "license": source["license"],
         "pages": pages,
     }
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    extracted[Path("manifest.json")] = json.dumps(manifest, indent=2) + "\n"
+    DOCS.mkdir(parents=True, exist_ok=True)
+    stage = Path(mkdtemp(prefix=f".snapshot-{name}-", dir=DOCS))
+    incoming = stage / "incoming"
+    backup = stage / "previous"
+    published = False
+    try:
+        for relative, text in extracted.items():
+            target = incoming / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text)
+        if out.exists():
+            out.rename(backup)
+        try:
+            incoming.rename(out)
+            published = True
+        except OSError:
+            if backup.exists() or backup.is_symlink():
+                backup.rename(out)
+            raise
+    finally:
+        # Leave the backup available for recovery if the final swap and rollback both failed.
+        if published or not (backup.exists() or backup.is_symlink()):
+            shutil.rmtree(stage)
     return manifest
 
 

@@ -1,5 +1,6 @@
 """Compare a release candidate against a paired, versioned baseline."""
 
+from llm_evals import scoring
 from llm_evals.scenario import paired_gate
 
 LOWER_BARS = {
@@ -18,18 +19,30 @@ def compare(reference, candidate):
         for k in ("evaluation", "target_snapshot", "scorer_version")
     ):
         raise ValueError("Baseline and candidate must share cases, target snapshot and scorer version")
-    if reference["target_snapshot"] not in {"A", "B"}:
+    snapshot = reference["target_snapshot"]
+    if snapshot not in {"A", "B"}:
         raise ValueError("Unknown target snapshot")
+    if reference["evaluation"] != scoring.verify():
+        raise ValueError("Release inputs must identify the locked evaluation")
+    cases = list(scoring.cases(snapshot))
+    answerable = {case["id"] for case in cases if case["answerable"]}
+    refusals = {case["id"] for case in cases if not case["answerable"]}
+    changed = {case["id"] for case in cases if case["slice"] == "changed"}
     older = reference["metrics"]
     newer = candidate["metrics"]
     checks = {}
     bars = dict(LOWER_BARS)
-    if candidate["target_snapshot"] == "B":
+    if snapshot == "B":
         bars[UPPER_BAR] = (0.10, 0.80)
     for metric, (tolerance, floor) in bars.items():
         if metric not in older or metric not in newer:
             raise ValueError(f"Required metric missing: {metric}")
         a, b = older[metric], newer[metric]
+        expected = (
+            refusals if metric == "out_of_scope_refusal" else changed if metric == UPPER_BAR else answerable
+        )
+        if not isinstance(a, dict) or not isinstance(b, dict) or a.keys() != expected or b.keys() != expected:
+            raise ValueError(f"Required locked cases missing or unexpected for {metric}")
         if any(
             type(value) not in (int, float) or not 0 <= value <= 1 for value in [*a.values(), *b.values()]
         ):

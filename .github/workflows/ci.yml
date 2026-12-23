@@ -36,11 +36,17 @@ jobs:
         run: uv run evals --help
       - name: Replay portfolio evidence without provider keys
         run: |
+          git ls-files --error-unmatch -- docs/results.md docs/presentation.html reports/scoring-v1.json \
+            reports/runs/m3-launch-decision.json reports/runs/m4-fault-drill.json \
+            reports/runs/m5-scenario.json reports/runs/m7-version-decision-guarded.json
           uv run evals scoring-check
           uv run evals launch-decision
+          uv run evals version-compare report --guarded
           uv run evals fault-drill
           uv run evals portfolio-report
-          git diff --exit-code -- docs/results.md docs/presentation.html reports/runs/m3-launch-decision.json reports/runs/m4-fault-drill.json reports/runs/m5-scenario.json
+          git diff --exit-code -- docs/results.md docs/presentation.html reports/scoring-v1.json \
+            reports/runs/m3-launch-decision.json reports/runs/m4-fault-drill.json \
+            reports/runs/m5-scenario.json reports/runs/m7-version-decision-guarded.json
 
   compose:
     runs-on: ubuntu-latest

@@ -1,0 +1,14 @@
+{
+  "c-003": {
+    "source": "ready/landing-zone/design-area/identity-access-landing-zones.md",
+    "issue": "The question asks where to assign workload roles. Snapshot A already recommends subscription or resource-group scope. The frozen fact checks billing wording instead."
+  },
+  "c-011": {
+    "source": "ready/azure-best-practices/virtual-wan-network-topology.md",
+    "issue": "The reference says no placement subscription is given. The same snapshot specifies the connectivity subscription and says all landing zone and platform VNets should use the plan."
+  },
+  "c-028": {
+    "source": "ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md",
+    "issue": "The reference rules out multiple tenants. Snapshot A recommends a single tenant and permits additional tenants when the corporate tenant cannot meet requirements."
+  }
+}

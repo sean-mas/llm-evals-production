@@ -18,22 +18,26 @@
   {
    "id": "c-001",
    "score": 0.0,
-   "codes": "M"
+   "codes": "M",
+   "answer_sha256": "7bd2365ca2b7d56c47f96360e77851bc91f643eeeffc243353dcc99418daf628"
   },
   {
    "id": "c-007",
    "score": 0.0,
-   "codes": "M"
+   "codes": "M",
+   "answer_sha256": "9f53e52bb0b8a5723d0b23e11f8f0f7ca082c37a0decc582557d43bd693c8305"
   },
   {
    "id": "c-011",
    "score": 0.0,
-   "codes": "M"
+   "codes": "M",
+   "answer_sha256": "6008d9906e2c87c3fa440229dcdef1863970e34e5082ce30018da927d3b01bfe"
   },
   {
    "id": "c-029",
    "score": 0.0,
-   "codes": "M"
+   "codes": "M",
+   "answer_sha256": "eee04b3bb1462d9851be52eda6f7475191c440d8009f35b31d1c4c2614dff5d1"
   }
  ]
 }

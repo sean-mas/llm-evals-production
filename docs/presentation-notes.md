@@ -31,3 +31,5 @@ The ranking variant drops the reranker and changes chunk size. Its recall change
 ## 8 · Keep the baseline when the trade-off fails
 
 The guarded prompt recovered some required facts on changed-document questions. Standard coverage and overall claim support fell, so we kept the baseline. The claim audit covers all 138 delivered answers per version. The scorecard also shows the changed-document slice separately. The reviewer can clone the repository, inspect the frozen inputs and regenerate the scorecards with no provider keys. For a live investigation the optional Docker stack exposes the traces and the traffic report helps focus attention. The private release record distinguishes measured runs, synthetic faults and incomplete checks, so a reader can follow the evidence behind each decision.
+
+A final audit found [three reference errors](results.md#reference-quality-audit) in the changed-document questions. Excluding them from both runs still left an uncertain improvement on that slice and the same regression on standard questions. The original measurements remain available.

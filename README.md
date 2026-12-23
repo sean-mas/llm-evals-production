@@ -6,16 +6,25 @@ A production-style RAG assistant evaluated against two pinned versions of Micros
 
 [Launch verdict and six incident results](docs/results.md) · [Presentation](docs/presentation.pdf) · [Speaker notes](docs/presentation-notes.md) · [Reproduction runbook](docs/runbook.md) · [Project status](docs/status.md) · [Pre-registered launch rules](docs/adlc/gate.md)
 
-The same saved answers cleared the validated semantic coverage gate after the phrase scorer had blocked them. The guarded follow-up improved changed-document coverage slightly while reducing standard coverage and support for changed-document claims. The baseline remains selected. See the [full scorecard](docs/results.md).
+## Three decisions the evals changed
+
+| What the eval showed | What I did |
+|---|---|
+| The phrase scorer missed correct paraphrases and blocked the launch check. | Validated a fact-by-fact scorer on separate examples and rescored the same saved answers. Both scorecards remain available. |
+| After a documentation refresh, the assistant cited superseded guidance. | Compared the same questions against mixed and current-only indexes. Removing old pages eliminated stale citations in that run. |
+| A guarded prompt recovered some facts on changed guidance but weakened other answers. | Kept the baseline after comparing both versions on the same questions, with retrieval held fixed. |
+
+Start with [one scored answer and the release decision](docs/runbook.md#walk-through-one-answer), then open the [full scorecard](docs/results.md).
 
 ## Replay the evidence
 
-Python 3.13+ and uv are required. The replay reads committed artifacts and needs no provider keys or Docker.
+Use Python 3.13+ and uv on macOS, Linux or Windows Subsystem for Linux. The replay reads committed artifacts and needs no provider keys or Docker.
 
 ```sh
 uv sync --locked
 uv run evals scoring-check
 uv run evals launch-decision
+uv run evals version-compare report --guarded
 uv run evals fault-drill
 uv run evals scenario-replay
 uv run evals portfolio-report
@@ -67,6 +76,8 @@ Inspired by a landing zone assistant I built at a previous job. This project use
 ## Limitations
 
 - Traffic is a replay with altered proportions. The 20 fault drills are scripted single-fault checks.
+- Human review covers a sample of the dataset and answer verdicts. Full claim-support and fact-coverage scores use a model grader. The small confirmation set gives limited evidence about errors in other domains.
+- A release review found errors in some changed-document references. The baseline decision held in a [sensitivity check](docs/results.md#reference-quality-audit) that excluded those cases from both versions.
 - Page recall can overstate useful evidence. Exact phrase coverage can miss equivalent answers. Model-based coverage can still misread scope or conflicting guidance.
 - Small development slices show direction. They do not support strong claims about production reliability.
 - The two document snapshots are historical. Treat live Azure design decisions as a separate task using up-to-date guidance.

@@ -29,7 +29,7 @@ def _git_sha() -> str:
 
 def run_model(model: str, index: Index, tracer=None) -> dict:
     questions = json.loads(DEV_SET.read_text())["questions"]
-    config = system_config.deep_merge(index.config, {"generator": {"model": model}})
+    config = system_config.deep_merge(index.config, {"generator": {"model": model, "backup": []}})
     assistant = Assistant(config, index, tracer)
     rows = []
     for q in questions:

@@ -16,7 +16,7 @@ from qdrant_client import QdrantClient, models
 from rank_bm25 import BM25Okapi
 
 from llm_evals.chunking import Chunk, chunk_snapshot
-from llm_evals.config import ROOT
+from llm_evals.config import ROOT, localhost_service
 
 STORAGE = ROOT / "storage"
 TOKEN = re.compile(r"[a-z0-9][a-z0-9\-_.]*")
@@ -84,6 +84,8 @@ class SearchResult:
 
 def _client() -> QdrantClient:
     url = os.getenv("QDRANT_URL")
+    if url and not localhost_service(url):
+        raise ValueError("QDRANT_URL must point to the local Docker service")
     return QdrantClient(url=url) if url else QdrantClient(":memory:")
 
 

@@ -1,6 +1,9 @@
 """The docs corpus is clean, pinned and diffable. Runs on the committed corpus; no network."""
 
 import json
+from subprocess import CalledProcessError
+
+import pytest
 
 from llm_evals import snapshots as s
 from llm_evals.config import DOCS, snapshots
@@ -44,3 +47,64 @@ def test_the_real_drift_is_in_the_corpus():
     changes = s.diff(s.load_manifest("A"), s.load_manifest("B"))
     assert "ready/landing-zone/deploy-landing-zones-with-terraform.md" in changes["removed"]
     assert "ready/landing-zone/design-area/azure-billing-microsoft-entra-tenant.md" in changes["added"]
+
+
+def test_extract_leaves_existing_snapshot_intact_if_upstream_blob_is_unavailable(tmp_path, monkeypatch):
+    monkeypatch.setattr(s, "DOCS", tmp_path)
+    monkeypatch.setattr(s, "ensure_clone", lambda repo: None)
+    monkeypatch.setattr(s, "list_pages", lambda commit, roots: ["docs/ready/new.md", "docs/ready/missing.md"])
+
+    def read_blob(command, spec):
+        if spec.endswith("/missing.md"):
+            raise CalledProcessError(1, ["git", command, spec])
+        return "New content. " * 25
+
+    monkeypatch.setattr(s, "_git", read_blob)
+    out = tmp_path / "A"
+    (out / "ready").mkdir(parents=True)
+    original = out / "ready/old.md"
+    original.write_text("Recorded snapshot content.")
+    (out / "manifest.json").write_text("{}")
+
+    with pytest.raises(CalledProcessError):
+        s.extract("A")
+
+    assert original.read_text() == "Recorded snapshot content."
+    assert (out / "manifest.json").read_text() == "{}"
+    assert not (out / "ready/new.md").exists()
+
+
+def test_extract_preserves_existing_snapshot_when_staged_write_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(s, "DOCS", tmp_path)
+    monkeypatch.setattr(s, "ensure_clone", lambda repo: None)
+    monkeypatch.setattr(s, "list_pages", lambda commit, roots: ["docs/ready/page.md"])
+    monkeypatch.setattr(s, "_git", lambda *args: "New content. " * 25)
+    current = tmp_path / "A"
+    current.mkdir()
+    manifest = current / "manifest.json"
+    manifest.write_text("original manifest")
+    write = type(manifest).write_text
+
+    def fail_on_manifest(path, text):
+        if path.name == "manifest.json":
+            raise OSError("simulated full disk")
+        return write(path, text)
+
+    monkeypatch.setattr(type(manifest), "write_text", fail_on_manifest)
+    with pytest.raises(OSError, match="full disk"):
+        s.extract("A")
+    assert manifest.read_text() == "original manifest"
+    assert list(tmp_path.iterdir()) == [current]
+
+
+def test_extract_refuses_to_replace_unmanaged_local_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(s, "DOCS", tmp_path)
+    monkeypatch.setattr(s, "ensure_clone", lambda repo: None)
+    out = tmp_path / "A"
+    out.mkdir()
+    notes = out / "notes.txt"
+    notes.write_text("local work")
+
+    with pytest.raises(ValueError, match="unmanaged files"):
+        s.extract("A")
+    assert notes.read_text() == "local work"

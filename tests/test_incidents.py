@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from llm_evals import faults, release, scenario
+from llm_evals import faults, portfolio, release, scenario, scoring, version_candidate
 
 
 def test_fault_detectors_isolate_single_faults_and_controls():
@@ -16,17 +16,33 @@ def test_fault_detectors_isolate_single_faults_and_controls():
 
 
 def test_release_blocks_regressions_and_stale_citations():
-    metrics = {k: {f"case{i}": 1.0 for i in range(12)} for k in release.LOWER_BARS}
-    metrics["superseded_citations"] = {f"case{i}": 0.0 for i in range(12)}
-    stable = {"evaluation": "frozen", "target_snapshot": "B", "scorer_version": "v2", "metrics": metrics}
+    cases = list(scoring.cases("B"))
+    answerable = {r["id"] for r in cases if r["answerable"]}
+    metrics = {k: dict.fromkeys(answerable, 1.0) for k in release.LOWER_BARS}
+    metrics["out_of_scope_refusal"] = {r["id"]: 1.0 for r in cases if not r["answerable"]}
+    metrics["superseded_citations"] = {r["id"]: 0.0 for r in cases if r["slice"] == "changed"}
+    stable = {
+        "evaluation": scoring.verify(),
+        "target_snapshot": "B",
+        "scorer_version": "v2",
+        "metrics": metrics,
+    }
     assert not release.compare(stable, stable)["blocked"]
     variant = {
         **stable,
-        "metrics": {**metrics, "superseded_citations": dict.fromkeys(metrics["citation_validity"], 0.4)},
+        "metrics": {**metrics, "superseded_citations": dict.fromkeys(metrics["superseded_citations"], 0.4)},
     }
     assert release.compare(stable, variant)["checks"]["superseded_citations"]["blocked"]
     with pytest.raises(ValueError, match="share cases"):
         release.compare(stable, {**variant, "scorer_version": "v1"})
+    subset = {
+        **stable,
+        "metrics": {
+            metric: {next(iter(rows)): next(iter(rows.values()))} for metric, rows in metrics.items()
+        },
+    }
+    with pytest.raises(ValueError, match="locked cases"):
+        release.compare(subset, subset)
 
 
 def test_paired_gate_requires_comparable_cases():
@@ -34,6 +50,11 @@ def test_paired_gate_requires_comparable_cases():
         scenario.paired_gate({"same": 1, "removed": 1}, {"same": 1})
     result = scenario.paired_gate({"a": 1, "b": 1}, {"a": 0, "b": 0})
     assert result["blocked"] and result["interval95"] == [-1, -1]
+
+
+def test_paired_gate_accepts_a_drop_exactly_at_the_tolerance():
+    reference = dict.fromkeys(range(20), 1.0)
+    assert not scenario.paired_gate(reference, {**reference, 0: 0.0}, tolerance=0.05)["blocked"]
 
 
 def test_fact_response_uses_independent_ids_and_controls():
@@ -63,3 +84,25 @@ def test_recorded_semantic_run_uses_same_launch_and_validated_scorer():
     for row in rescore["rows"]:
         if row.get("codes"):
             assert row["coverage"] == row["codes"].count("P") / len(row["codes"])
+
+
+def test_portfolio_recalculates_coverage_and_rejects_invalid_evidence():
+    facts = scenario.read("m3-fact-v2")
+    validation = scenario.read("fact-v2-validation")
+    expected = facts["summary"]["semantic_coverage"]
+    facts["summary"]["semantic_coverage"] = 0.25
+    assert portfolio.verified_semantic_score(facts, validation)["semantic_coverage"] == expected
+    validation["summary"]["passes"] = False
+    with pytest.raises(ValueError, match="validated scorer"):
+        portfolio.verified_semantic_score(facts, validation)
+
+
+def test_candidate_grades_reject_a_changed_answer():
+    run = version_candidate.read(version_candidate.RUN)
+    answers, _ = version_candidate.answers_for(run, guarded=True)
+    known = version_candidate.read(version_candidate.artifact(version_candidate.FACT, guarded=True))["rows"]
+    version_candidate.verify_grade_inputs(known, version_candidate.answer_fingerprints(answers))
+    qid = known[0]["id"]
+    answers[qid] = {**answers[qid], "text": "Different answer"}
+    with pytest.raises(ValueError, match="different answer"):
+        version_candidate.verify_grade_inputs(known, version_candidate.answer_fingerprints(answers))

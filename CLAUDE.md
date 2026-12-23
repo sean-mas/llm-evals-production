@@ -51,9 +51,9 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 
 | Service | Host port | Note |
 |---|---|---|
-| Langfuse UI | 3200 | 3000 is Grafana (course), 3100 is the capstone's Langfuse; login from `.env` (`LANGFUSE_INIT_USER_*`) |
+| Langfuse UI | 3200 | 3000 is Grafana (course), 3100 is the capstone's Langfuse; login from `.env` (`LANGFUSE_INIT_USER_*`); app tracing uses local `LANGFUSE_HOST` |
 | MinIO (Langfuse uploads) | 9190 | |
-| Qdrant | 6333 | `QDRANT_URL` in `.env`; without it the index lives in memory (tests, CI) |
+| Qdrant | 6333 | Local `QDRANT_URL` in `.env`; without it the index lives in memory (tests, CI) |
 | Postgres, ClickHouse, Redis | none | internal Docker network only |
 
 ## When you are...
@@ -76,7 +76,7 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 
 | File | When | What |
 |---|---|---|
-| `ci.yml` | every push to main and every PR | `uv sync --locked`, ruff, pytest, CLI starts, compose file valid |
+| `ci.yml` | every push to main and every PR | Locked install, ruff, pytest, keyless scorecard and release-decision replay, Compose validation |
 | `release-check.yml` | manual candidate check | Pair precomputed metrics, fail on mismatch or measured regression |
 
 Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `timeout-minutes` on every job.

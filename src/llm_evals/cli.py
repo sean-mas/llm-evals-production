@@ -1,6 +1,7 @@
 """Command line: `evals <command>`. Every command is listed in CLAUDE.md (a test checks it)."""
 
 import json
+from subprocess import CalledProcessError
 
 import click
 
@@ -28,9 +29,20 @@ def show_config() -> None:
 def snapshot(names: tuple[str, ...]) -> None:
     """Extract docs snapshots (default: A and B) into data/docs/ and print what changed."""
     names = names or ("A", "B")
+    known = config.snapshots()["snapshots"]
+    unknown = [name for name in names if name not in known]
+    if unknown:
+        raise click.ClickException(f"Unknown snapshot {unknown[0]}")
     manifests = {}
     for name in names:
-        manifests[name] = snaps.extract(name)
+        try:
+            manifests[name] = snaps.extract(name)
+        except CalledProcessError as exc:
+            raise click.ClickException(
+                f"Could not read the upstream files for snapshot {name}. Its checked-in corpus is still usable."
+            ) from exc
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from exc
         words = sum(p["words"] for p in manifests[name]["pages"])
         click.echo(f"snapshot {name}: {len(manifests[name]['pages'])} pages, {words:,} words")
     if {"A", "B"} <= manifests.keys():

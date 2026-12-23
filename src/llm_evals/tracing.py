@@ -7,6 +7,8 @@ import os
 from contextlib import contextmanager
 from typing import Any
 
+from llm_evals.config import localhost_service
+
 
 class _NullObservation:
     def update(self, **_: Any) -> "_NullObservation":
@@ -29,7 +31,10 @@ class Tracer:
         try:
             from langfuse import Langfuse
 
-            client = Langfuse(host=os.getenv("LANGFUSE_HOST", "http://localhost:3200"), timeout=3)
+            url = os.getenv("LANGFUSE_HOST", "http://localhost:3200")
+            if not localhost_service(url):
+                return
+            client = Langfuse(base_url=url, timeout=3)
             if client.auth_check():
                 self.client = client
         except Exception:  # noqa: BLE001 - Langfuse down or misconfigured: run without traces

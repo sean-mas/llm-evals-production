@@ -44,6 +44,16 @@ The changed-document coverage increase was small and its confidence interval inc
 
 [Paired scorecard](../reports/runs/m7-version-decision-guarded.json)
 
+## Reference quality audit
+
+A source recheck found these issues in the frozen changed-document set. The original scores remain.
+
+- `c-003` · The question asks where to assign workload roles. Snapshot A already recommends subscription or resource-group scope. The frozen fact checks billing wording instead. [Snapshot A](../data/docs/A/ready/landing-zone/design-area/identity-access-landing-zones.md)
+- `c-011` · The reference says no placement subscription is given. The same snapshot specifies the connectivity subscription and says all landing zone and platform VNets should use the plan. [Snapshot A](../data/docs/A/ready/azure-best-practices/virtual-wan-network-topology.md)
+- `c-028` · The reference rules out multiple tenants. Snapshot A recommends a single tenant and permits additional tenants when the corporate tenant cannot meet requirements. [Snapshot A](../data/docs/A/ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md)
+
+Excluding these cases on both sides leaves 27 changed questions. Baseline coverage is 74.1% and guarded coverage is 75.9% (paired 95% interval -9.3 to +13.0 percentage points). The increase remains uncertain. The standard-question regression is unaffected. The baseline decision holds. This is a post-hoc sensitivity check. A fresh quality claim for changed guidance needs revised references and a new evaluation version.
+
 ## Evidence
 
 - [Launch rules and original predictions](adlc/gate.md)

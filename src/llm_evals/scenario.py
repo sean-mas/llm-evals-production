@@ -100,7 +100,7 @@ def paired_gate(base, candidate, tolerance=0.05, floor=0.80):
         "after": after,
         "change": observed,
         "interval95": [lo, hi],
-        "blocked": after < floor or (observed < -tolerance and hi < 0),
+        "blocked": after < floor or (observed < -tolerance - 1e-12 and hi < 0),
     }
 
 

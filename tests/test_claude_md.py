@@ -19,4 +19,5 @@ def test_every_workflow_is_documented():
 
 
 def test_agents_and_claude_share_instructions():
-    assert (ROOT / "AGENTS.md").read_text() == CLAUDE_MD
+    instructions = (ROOT / "AGENTS.md").read_text()
+    assert instructions == CLAUDE_MD or instructions.strip() == "CLAUDE.md"

@@ -19,91 +19,106 @@
    "id": "c-001",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "3424ec665efa8ea58cdd05ce0efccc3dda7b6873f506db850b86e7fe26a77121"
   },
   {
    "id": "c-007",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "129871b2ebc2d6ba1ed57b4f78495fb10e5e70e16d6ca486ef2e4cf8b8f87f2c"
   },
   {
    "id": "c-011",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "6f2b5e7ecf66e9eeae21cb79fbf6e7d13723fb963209cf0cd8f2bcbd22bb24ff"
   },
   {
    "id": "c-029",
    "score": 0.0,
    "codes": "C",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "b2094737436d1c38fcb1896ddce4091486a992c556fbc82febba02857b3c7244"
   },
   {
    "id": "n-003",
    "score": 0.0,
    "codes": "MM",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "d1e2e5b92b4efe5eb423e77a7ba6a602528a87ea1653d9a3e6e47fd738673351"
   },
   {
    "id": "n-027",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "f86be55b0638468e58ddd9329c9ec57b1f693170b9ec4303008dcdaaf97379af"
   },
   {
    "id": "n-039",
    "score": 0.0,
    "codes": "MMMM",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "a75752a6d14ec5a4f4b097547e0e3d2577d3ff68d52971b5094c137833deec93"
   },
   {
    "id": "n-045",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "e15057500e7fb9c8a3a39b463d07f485cca386a175ed32ee0c81978f1e8d2715"
   },
   {
    "id": "n-058",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "d68e5e8f4c791a5a239e81b9b5595fbce1ed5434cb8ca7fc4ac6fd792b6629b5"
   },
   {
    "id": "n-070",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "df56e14f0b3a1afba4ac3b919ceb311984154aada47ee0e98b86454d0b35639c"
   },
   {
    "id": "n-087",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "abf08984effcea55ecc35e1ba461c2bcba7f1da008b3f8c96efa7b2d44995454"
   },
   {
    "id": "n-089",
    "score": 0.0,
    "codes": "MMM",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "dba8f59e7a1d1992133113fc2060e4bd20fddea1418e82dd728f13e31c2b6355"
   },
   {
    "id": "n-107",
    "score": 0.0,
    "codes": "MM",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "fe039275fab0ad905ae906c0d5d39fc664d2101d286209c98b88aa0fc53df74c"
   },
   {
    "id": "n-118",
    "score": 0.0,
    "codes": "M",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "0dd52f6f6b55e297d9caedb7cc71cdc016611a3fd0085d341c12b339acbd7531"
   },
   {
    "id": "n-106",
    "score": 1.0,
    "codes": "P",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "239a58091bb4da9fa7dd4caa92e720a8bc47f9eb385d7768b3a951b63fb21dbd"
   },
   {
    "id": "c-002",
@@ -111,7 +126,8 @@
    "reasons": [
     "Answer explicitly names Microsoft Cloud for Sovereignty."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a198626e4447dfb65e5a1380a9a69563f23fbd1a339cad1abb85db8aa2ca5171"
   },
   {
    "id": "c-003",
@@ -119,7 +135,8 @@
    "reasons": [
     "Answer does not mention billing purposes."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "5dcb40f70d96b6a66c022dff4685d68ca182166be78b9fca2ea37b48f85ac6c4"
   },
   {
    "id": "c-004",
@@ -127,7 +144,8 @@
    "reasons": [
     "Answer explicitly states the abbreviation is aisa."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "b356c96b2db896e12159b44e64d3f655f7b326933254bd0ce8bc18b54d0cc5a0"
   },
   {
    "id": "c-005",
@@ -135,7 +153,8 @@
    "reasons": [
     "Answer explicitly names Azure landing zones Bicep implementation."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "1b3668cc19e994c04fb3fa2fb069a8cd2a717ee73e7938039971b72c22c43898"
   },
   {
    "id": "c-006",
@@ -143,7 +162,8 @@
    "reasons": [
     "Answer gives conclusion, not pre-decision review."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "d0c331348a1a3b32ca8a257d76cf7ee0e1959c840c6c66a699c60d4418130b51"
   },
   {
    "id": "c-008",
@@ -151,7 +171,8 @@
    "reasons": [
     "Answer explicitly names Azure AD B2C."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "995f960b2f13871ca0488e7251bf1d7685518cff4c7a6dc25ad2ce031a1ab57b"
   },
   {
    "id": "c-009",
@@ -160,7 +181,8 @@
     "Answer states deleted subscriptions count.",
     "Answer cites the 5,000 subscription cap."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c5dc9055b3140d6ef5de30565590d446d9df71a22f036bb7308c6832364a58c5"
   },
   {
    "id": "c-010",
@@ -168,7 +190,8 @@
    "reasons": [
     "Answer lists Global Administrator as required."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "b4eea76a3e31afdd041db2048f8cac7b3bcb820c2d6d97f4b17e497a9f27b7d6"
   },
   {
    "id": "c-012",
@@ -176,7 +199,8 @@
    "reasons": [
     "Answer explicitly mentions Azure Key Vault."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "430ae1a4a4eb6371165fdaf5b86c0bfedb40dc471ac17cb4bf42d425a9b5c5a6"
   },
   {
    "id": "c-013",
@@ -185,7 +209,8 @@
     "Answer names the Azure Customer Enablement Offers page.",
     "Answer specifies the Cloud Adoption Framework Methodology dropdown."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "694b6165de913f48bc13e367fc29b7342e5e86b4e19c9211a19be0a1e16b5523"
   },
   {
    "id": "c-014",
@@ -193,7 +218,8 @@
    "reasons": [
     "Answer omits Azure Marketplace partner solutions."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "553005ac82eb0abd225bf420cad636a9011b25301fdbc92391a500be82902b2f"
   },
   {
    "id": "c-015",
@@ -201,7 +227,8 @@
    "reasons": [
     "Answer places subscriptions in a separate EA department."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a4aabdce2231fc7f1dad5bf8262ee23e89a24849c5e8f859da489fa304df0107"
   },
   {
    "id": "c-016",
@@ -210,7 +237,8 @@
     "Answer explicitly recommends a recommended region.",
     "Answer does not mention alternate regions."
    ],
-   "score": 0.5
+   "score": 0.5,
+   "answer_sha256": "e9f73b73999f6cd33dfe9df87cc00d7c8e76fa197f093b443f43b5ebfe51018c"
   },
   {
    "id": "c-017",
@@ -218,7 +246,8 @@
    "reasons": [
     "Answer lists Azure Cognitive Services."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "e496f7bbbf48dda5d22ac9382db0fb3880210bfa3415bdae1b8ea6cf7b581371"
   },
   {
    "id": "c-018",
@@ -226,7 +255,8 @@
    "reasons": [
     "Answer states managed identities cannot be used cross-tenant."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "3d4c13e3627a1a344c0843cb0020a4f51ecefa91c29594289510e04f86583166"
   },
   {
    "id": "c-019",
@@ -234,7 +264,8 @@
    "reasons": [
     "Answer identifies Microsoft Cloud for Sovereignty."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "9b534729a202c1d2028d5d1395495f8fd38349608aa1d2ebf883af5d795d4ceb"
   },
   {
    "id": "c-020",
@@ -242,7 +273,8 @@
    "reasons": [
     "Answer confirms subscription is the hosting unit."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "82dc31cea9aa513a560c62efaf50fa03d671652c045d67f22627d961326df7bb"
   },
   {
    "id": "c-021",
@@ -250,7 +282,8 @@
    "reasons": [
     "Answer explicitly references ALZ-Bicep migration guidance."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "8907cb17d90963f1b220e1122c3ef331e670aa2ea865a6d8e51d5c68b0e2d0ba"
   },
   {
    "id": "c-022",
@@ -258,7 +291,8 @@
    "reasons": [
     "Answer omits the 'where available' condition for redundancy."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "e4a943b34e5ff5664e16180ee666c3de1006e97e0b1006f26f26cfede6ddfd32"
   },
   {
    "id": "c-023",
@@ -267,7 +301,8 @@
     "Answer specifies deploying servers in an Identity subscription.",
     "Answer explicitly mentions deploying Microsoft Entra Connect servers."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "8c90a367fe4449763ca084dba59ef3e93c658dd07ff1a3ce0b714330a18bf11e"
   },
   {
    "id": "c-024",
@@ -275,7 +310,8 @@
    "reasons": [
     "Answer explicitly states to enable NSG flow logs."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2f5eab5fab6aa0347c268dbaf19570683e42cb3a0273e225f2c2aa1e687a47ad"
   },
   {
    "id": "c-025",
@@ -283,7 +319,8 @@
    "reasons": [
     "Answer lists centralized logging (Log Analytics) in Management sub."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "0f864a9ce1da368b74595cb7ad1c198da092c981e6045ef3b204295d04c2358b"
   },
   {
    "id": "c-026",
@@ -291,7 +328,8 @@
    "reasons": [
     "Answer states native client capability is currently in preview."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "068cb711288cc69a562f7bd5bb3dd43d1fadab1e292f564159e30f847e504225"
   },
   {
    "id": "c-027",
@@ -299,7 +337,8 @@
    "reasons": [
     "Answer states FastPath works on all ExpressRoute circuits."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "eee214c5f12b66292eb701ece4dd99866edbd34a6dd69a3d17db558b09a7ba38"
   },
   {
    "id": "c-028",
@@ -307,7 +346,8 @@
    "reasons": [
     "Answer allows multiple tenants, contradicting single directory rule."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "6b9d3335d9066ef9028e612a048673143424546282fbe8d79e03ccff44fa6ed5"
   },
   {
    "id": "c-030",
@@ -315,7 +355,8 @@
    "reasons": [
     "Answer explicitly names the Azure landing zone Terraform module."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a1496ca497a2fd1da9112539c5e68b16c50c73000a5b936e69af73be16136b3e"
   },
   {
    "id": "n-001",
@@ -324,7 +365,8 @@
     "Answer identifies cloud platform as a supporting function.",
     "Answer identifies cloud center of excellence as a supporting function."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "fde479293b9b0b56b3e4683c8673ec11479a3434a948fb662ffa189c2aad8931"
   },
   {
    "id": "n-002",
@@ -334,7 +376,8 @@
     "Answer specifies filtering on the Cost Analysis page.",
     "Answer states the method distinguishes training from inferencing costs."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a0d750df9045c115dbfe49e2d5ac3539aef7d513941d6801442a30ecb06d3683"
   },
   {
    "id": "n-004",
@@ -344,7 +387,8 @@
     "Answer lists Cloud Platform.",
     "Answer lists Cloud Center of Excellence."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "3b97a4955445434e425316b5413d309d31513be478d4329609258c350c8caca7"
   },
   {
    "id": "n-005",
@@ -355,7 +399,8 @@
     "Answer mentions technical debt.",
     "Answer mentions community support likelihood."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "6ee4277595d9d9b05bbe473f70555939568387ff8795b4186b4799209592604e"
   },
   {
    "id": "n-006",
@@ -364,7 +409,8 @@
     "Answer states strategic design path.",
     "Answer states target technical state."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "535f42305613ff6e2823d96c42aab0d4a3342de5d283c2c5eef5fbd3c42ba553"
   },
   {
    "id": "n-007",
@@ -374,7 +420,8 @@
     "Answer mentions achieving high resiliency.",
     "Answer mentions optimizing costs."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "1502c910fd29a6722b6f77d6b15bd18c827399af7fb79555ae1f5cae1f2344c9"
   },
   {
    "id": "n-008",
@@ -382,7 +429,8 @@
    "reasons": [
     "Answer explicitly names Azure NAT Gateway."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "6e9be80c00209a839c9330c4e33f3e415863a099e5c1e9fa70e310946f99099a"
   },
   {
    "id": "n-009",
@@ -391,7 +439,8 @@
     "Answer explicitly states trunk-based development model.",
     "Answer specifies committing to a single branch."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "16e4b0c7247079aed06110b77bd2c320364c54d96b2633a63f45b499fe99df72"
   },
   {
    "id": "n-010",
@@ -400,7 +449,8 @@
     "Answer recommends a single Azure subscription.",
     "Answer mentions securing access with Azure RBAC."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "29b0c7efce6b8c77340420fe0fe94ddf0f5c0dd5139ec4b3f11303b6eafa00d1"
   },
   {
    "id": "n-011",
@@ -409,7 +459,8 @@
     "Answer states the tool is enabled via Azure Policy.",
     "Answer names Azure Automanage Machine Configuration."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c78ed4a9d2d7b2c1a5396948cfeed26c6a143807c2d173acc1bdd0137ba75035"
   },
   {
    "id": "n-012",
@@ -418,7 +469,8 @@
     "Answer explicitly lists the deny peering policy.",
     "Answer explicitly lists the deny ExpressRoute/VPN policy."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "81d1488ff83ad517ebab379190a9f337014e8201993eb3ae246e46ff57db85f1"
   },
   {
    "id": "n-013",
@@ -426,7 +478,8 @@
    "reasons": [
     "Answer identifies Microsoft Sentinel as the tool."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c2a4885c7b5f6a2e0cd9953507391be344a0f94cd81455ff469e1e3f3737ca48"
   },
   {
    "id": "n-014",
@@ -436,7 +489,8 @@
     "Answer mentions routing to a SIEM system.",
     "Answer names Microsoft Sentinel as the SIEM."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "fe10beb6e88d339312e8b719bf7efbcf92852867703ae46829a62394147b1981"
   },
   {
    "id": "n-015",
@@ -444,7 +498,8 @@
    "reasons": [
     "Answer states subscription belongs to only one account."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "27f85645e1c45e7227c34b51ae18d2c446362b08e42495f0f71302d01381d2fc"
   },
   {
    "id": "n-016",
@@ -454,7 +509,8 @@
     "Answer lists tech-platform-specific operations as out of scope.",
     "Answer lists individual workload-level operations as out of scope."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "5fe0f5d0f23e137c1367f80aa3f3e304100574c38aca67cd69a398394d6bbb37"
   },
   {
    "id": "n-017",
@@ -463,7 +519,8 @@
     "Answer states source and target groups are locked during move.",
     "Answer prevents add, update, or delete actions on resources."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "1478f67a1f81b61e797b234aa6f399c4ffcf70e7736559052ec29350a043b517"
   },
   {
    "id": "n-018",
@@ -472,7 +529,8 @@
     "Answer recommends using Optimize with recommendations to spot idle resources.",
     "Answer identifies idle and under-used resources to reduce waste."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "bdfee57b936b343f362862c936ba53f0297ae23838ae1f506e6ec7c7cb2c3e27"
   },
   {
    "id": "n-019",
@@ -481,7 +539,8 @@
     "Answer does not mention separation from standard Azure RBAC.",
     "Answer confirms billing roles cannot be assigned at management group scope."
    ],
-   "score": 0.5
+   "score": 0.5,
+   "answer_sha256": "443101ccf77679d83cd063fe66d11a38a8147df11c762cf102ba813d778179ac"
   },
   {
    "id": "n-020",
@@ -489,7 +548,8 @@
    "reasons": [
     "Answer states migration is not required."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "035b437423403b17b4aaf08fb7079f32919c87a9a08b6f8410d2affa96813b75"
   },
   {
    "id": "n-021",
@@ -497,7 +557,8 @@
    "reasons": [
     "Answer states CSP partner fully manages MPA."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2b35c8485ac15dabe0d79620b962e0672c3f269fce7eb989b8b9b65f9caf742a"
   },
   {
    "id": "n-022",
@@ -505,7 +566,8 @@
    "reasons": [
     "Answer advises creating separate connectivity management groups."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "4ebec35bc7680d5498c00bcb51efd56fc9662b6c621eda7345bbf2c171403b64"
   },
   {
    "id": "n-023",
@@ -515,7 +577,8 @@
     "Answer specifies same Microsoft Entra ID tenant.",
     "Answer mentions creating a new management-group hierarchy."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "1d464e9d43a936b709775b3575b1f93f64a399478285c8726b4f53001b110ed9"
   },
   {
    "id": "n-024",
@@ -524,7 +587,8 @@
     "Answer explicitly states spoke virtual network.",
     "Answer omits explicit mention of landing zone."
    ],
-   "score": 0.5
+   "score": 0.5,
+   "answer_sha256": "e71a58a8d79f272764848f1c29e1fa64bc61aa60eb11dc69dc53bedc9a5a5348"
   },
   {
    "id": "n-025",
@@ -533,7 +597,8 @@
     "Answer quotes the exact phrase potential damage or destruction.",
     "Answer quotes the exact phrase human attackers."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c5a1f56a522c4197d817b0e3992f781d3e1668eb20712c43adba48c46ec6cf39"
   },
   {
    "id": "n-026",
@@ -541,7 +606,8 @@
    "reasons": [
     "Answer explicitly advises avoiding overlapping IP address ranges."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "6727449ec081a35f7c48cdf9f43304b43957234b617527d1db6861508f625059"
   },
   {
    "id": "n-028",
@@ -550,7 +616,8 @@
     "Answer defines roles as specifying what a user can do.",
     "Answer defines scope as determining which assets are affected."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c7c2d5e35d30079ee7834cacff8548b755e68d9226691d84d519b63698a6db3a"
   },
   {
    "id": "n-029",
@@ -559,7 +626,8 @@
     "Answer specifies join action on subnet.",
     "Answer specifies private endpoint write access."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "aefc5bcf211a84510359104f4d7b5ade6e29d24d0dafe8e31e69ba892ca1f0f2"
   },
   {
    "id": "n-030",
@@ -568,7 +636,8 @@
     "Answer explicitly treats subscriptions as scale units.",
     "Answer advises adding subscriptions and relocating workloads."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "1ce54b830edb3b26ee6add85908098bb0ddbe9d1a9bedc9c72af86630d6d0916"
   },
   {
    "id": "n-031",
@@ -576,7 +645,8 @@
    "reasons": [
     "Answer states to use the training subnet."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "55ae0e205e5f7b3795edcd38f7b9e32ac5625a7373c571ec85d27bfee0abe0c7"
   },
   {
    "id": "n-032",
@@ -586,7 +656,8 @@
     "Answer instructs to select the Ready box.",
     "Answer instructs to select region from Regions dropdown."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2fd36f45528e7f029fcd56fa19e600a9cea95acb7a5c9f1f72ad52eb024b5cbe"
   },
   {
    "id": "n-033",
@@ -596,7 +667,8 @@
     "Answer explicitly mentions current technical footprint.",
     "Answer explicitly mentions skilling maturity."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a48a9ff82372d7a82cb4eab9e2295c5457c859b942ad00f68380f6bff7211eb5"
   },
   {
    "id": "n-034",
@@ -605,7 +677,8 @@
     "Answer explicitly mentions Git repositories.",
     "Answer explicitly mentions branch policies."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "e36fe688a303e0920c801f8df3bbccc82cdc0aebdb8475b80097cb2e0eaea95b"
   },
   {
    "id": "n-035",
@@ -614,7 +687,8 @@
     "Answer explicitly mentions Azure sandbox subscriptions.",
     "Answer explicitly mentions corporate/primary Entra tenant."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "21848145d9f99435eb8b1d8e8138b5a5a0c9bb47f5f9d4f43c7cf0a530e22cb2"
   },
   {
    "id": "n-036",
@@ -623,7 +697,8 @@
     "Answer explicitly mentions discounted rates.",
     "Answer explicitly mentions isolated sandbox environments."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "b907aed1db2dc60b791490856b67c1a4060783c17a753ae9b1133d33e7379fc9"
   },
   {
    "id": "n-037",
@@ -631,7 +706,8 @@
    "reasons": [
     "Answer explicitly states fewer than 30 tunnels."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "121b3bb8e6982af3c302de4a434ce8f9a3ab33dde172add41538702839a0fb4d"
   },
   {
    "id": "n-038",
@@ -642,7 +718,8 @@
     "Answer lists networking expectations.",
     "Answer lists both criticality and confidentiality classifications."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2541743aa28b35504216477d1d402ac5c0da48be79250c2b517c8c993f1e126d"
   },
   {
    "id": "n-040",
@@ -651,7 +728,8 @@
     "Answer mentions streamlining the role assignment process.",
     "Answer mentions identity lifecycle management."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "4d25e30957a72814c9fba0a0ac85c2b1a5d7b74e709c1ac4b3995440bb3cd46e"
   },
   {
    "id": "n-041",
@@ -660,7 +738,8 @@
     "Answer identifies subscription as a legal agreement.",
     "Answer identifies subscription as a payment agreement."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "18648221cbbc54e1de8241c8aae86035ea885e15b1c2fc666f58428b5986f97a"
   },
   {
    "id": "n-042",
@@ -669,7 +748,8 @@
     "Answer explicitly lists Free edition.",
     "Answer explicitly lists Enhanced security features."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2a2539adf52e7722b7d8c67f81c5a346d5e608743113f2c5aac1ae8bbf6c06a8"
   },
   {
    "id": "n-043",
@@ -679,7 +759,8 @@
     "Answer states overcoming Azure subscription limits.",
     "Answer states separation of concerns."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "0f82ede9481d04ad242272a86ef069db1337957ec60a28f402999ec5aba49990"
   },
   {
    "id": "n-044",
@@ -690,7 +771,8 @@
     "Answer lists foundation implementation.",
     "Answer lists small enterprise implementation."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c705c8971d5db47b00fff0a2aec0503b48953fe2cf771770a074b79fc29776ca"
   },
   {
    "id": "n-046",
@@ -698,7 +780,8 @@
    "reasons": [
     "Answer states traffic is not encrypted by default."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "ca86fa5530a9bd149b5e657f705790516465b4af4908072b822230040a2ed15f"
   },
   {
    "id": "n-047",
@@ -707,7 +790,8 @@
     "Answer explicitly mentions the wiki.",
     "Answer explicitly mentions the script."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "41bf225ccd807b2eb4172b8c8a5611cf6a6413e4e4d159a63f9a412b60de4352"
   },
   {
    "id": "n-048",
@@ -715,7 +799,8 @@
    "reasons": [
     "Hub VNet subscription is not global connectivity."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "f52f220685f90cae4231b1bdafa65c7e7290bf2d58f34c48b6c7a6da056f4b78"
   },
   {
    "id": "n-049",
@@ -723,7 +808,8 @@
    "reasons": [
     "Answer states it is for advanced sovereignty controls."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "f4ae40644ae40fb6303a4396778a78c35998d52e5f009487475bd91696dd6111"
   },
   {
    "id": "n-105",
@@ -731,7 +817,8 @@
    "reasons": [
     "Answer lists both required services."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "c3b61ac639b0f4eea11fe7ad46b51c7e138d543dc6f799058a7c15fb2ce96940"
   },
   {
    "id": "n-108",
@@ -740,7 +827,8 @@
     "Answer explicitly states deep technical knowledge requirement.",
     "Answer mentions passing an intensive auditing process."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "ce42ed36c482aa700ce77a4447aa64d499c49ecc3285e20cb9d4f4ac4caf4e9c"
   },
   {
    "id": "n-109",
@@ -748,7 +836,8 @@
    "reasons": [
     "Answer explicitly names fail-fast and shift-left testing."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "457f9e7624ecb9724695c9e4c74ecfecd3f20808bdcb7bc2c7c2ac461890d2dd"
   },
   {
    "id": "n-110",
@@ -758,7 +847,8 @@
     "Answer states it improves collaboration experience.",
     "Answer states a single brand identity is achieved."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "f02ee1245041e2f1cf85055046d023edcf09215d7a077a066703db5d1a57bcaf"
   },
   {
    "id": "n-112",
@@ -768,7 +858,8 @@
     "Answer explicitly states minimizing downtime.",
     "Answer states facilitating capacity planning."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "f5c5ce1804375e0329bc8286ad44793a9844b9b70da49025cb585a089d56bd50"
   },
   {
    "id": "n-050",
@@ -777,7 +868,8 @@
     "Answer states ExpressRoute is primary.",
     "Answer mentions dual circuits from separate locations."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "71e42f608b4aa1e0509d410d50b252ee8e41438ac72a86b3d7951ca1a2952ec2"
   },
   {
    "id": "n-051",
@@ -787,7 +879,8 @@
     "Answer states resources stay compliant with standards.",
     "Answer says evaluates, not explicitly scans."
    ],
-   "score": 0.6666666666666666
+   "score": 0.6666666666666666,
+   "answer_sha256": "6c484c201850789ee3b47738e366c71b1fabe09d7fa3c9c4930a9125a765c782"
   },
   {
    "id": "n-052",
@@ -796,7 +889,8 @@
     "Answer names Microsoft Entra Connect cloud sync.",
     "Answer mentions secure single sign-on (SSO)."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "7e997a1d04155be758f94b95e3285d40bc71e797196fd15156a7ac1ae778e066"
   },
   {
    "id": "n-053",
@@ -807,7 +901,8 @@
     "Answer lists Microsoft Defender for Cloud.",
     "Answer lists Microsoft Sentinel."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2c67bb12ae31b5e4792e62220fb8098262c047d81cd26e8351700270e38e1cc1"
   },
   {
    "id": "n-054",
@@ -816,7 +911,8 @@
     "Answer explicitly lists network security controls.",
     "Answer explicitly lists Zero Trust access controls."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "23eff39e45c7e39a67394aa918df4e68e0bc004fca2f8b0f4db5c5b33df07e26"
   },
   {
    "id": "n-055",
@@ -827,7 +923,8 @@
     "Answer mentions a security group.",
     "Answer mentions an automated request workflow."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "52862b24c7643edecb0c7a29e75262fdd10b1d9ee3acbb5103c195a68066520c"
   },
   {
    "id": "n-056",
@@ -838,7 +935,8 @@
     "Answer lists resource organization.",
     "Answer lists network topology and connectivity."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "5a706cb3ba38587b4373b386a42c61bdd0e0807c8341584fd7d9d353960d2545"
   },
   {
    "id": "n-057",
@@ -846,7 +944,8 @@
    "reasons": [
     "Answer does not specify the number 500."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "edd03ca93a827778fa83e658d9eaa46bfbf60036d08cc72825843a8f08fb930b"
   },
   {
    "id": "n-059",
@@ -857,7 +956,8 @@
     "Answer lists subscription vending process.",
     "Answer lists workload components deployment."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2bc861fa6536c0ea053b99767ac44ba005efbe35ac683bf88ae8df6d775007d7"
   },
   {
    "id": "n-060",
@@ -868,7 +968,8 @@
     "Answer lists resource groups.",
     "Answer lists resources."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "f87506cb23252040b2dc9c0d61ced69fe2a2b9fe8594c3cf7b5fff6dc094363b"
   },
   {
    "id": "n-061",
@@ -877,7 +978,8 @@
     "Answer advises against sharing identities.",
     "Answer specifies different environments."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "41cc2a8ec6909e95fca6e60b64d951b621e32f62a36fc48a230f59d67127f521"
   },
   {
    "id": "n-113",
@@ -885,7 +987,8 @@
    "reasons": [
     "Answer states write access is needed."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "f82e670d39a38cd8fa0e1d296e7a05138268e20105ffe52c03ec342a50b92586"
   },
   {
    "id": "n-062",
@@ -895,7 +998,8 @@
     "Answer explicitly states increases management overhead.",
     "Answer states absence of centralized configuration."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "40fb31e2203a290b56d5345bd6654c35cbefce9820b8d57c782b91c32329f4ed"
   },
   {
    "id": "n-114",
@@ -905,7 +1009,8 @@
     "Answer confirms spokes can be linked directly.",
     "Answer notes avoiding hub traversal and security review."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "39d90239534638a84137b6e141d2e07471fd88d4f837f9d90939644f7c6910dc"
   },
   {
    "id": "n-115",
@@ -913,7 +1018,8 @@
    "reasons": [
     "Answer places Security group under Platform group."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "55ce5c269c7e20170b1bf00e74e92d1439ba71685a4f54a1b3b40db314bb44c7"
   },
   {
    "id": "n-116",
@@ -921,7 +1027,8 @@
    "reasons": [
     "Answer identifies platform team as responsible."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "20b5d234de83fa950351ba45b16c96aecc6e84aa4a73904f40a7f871055ae1cb"
   },
   {
    "id": "n-063",
@@ -929,7 +1036,8 @@
    "reasons": [
     "Answer states to treat each tenant independently."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "b82b18729ddc62462ccd0e34c977ae3cd900c67e68b47bd677b42cf75f8f5b48"
   },
   {
    "id": "n-064",
@@ -937,7 +1045,8 @@
    "reasons": [
     "Answer cites regulatory compliance as a reason."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "9037bbeb68c6a7aed56a65bbd014ad47862be0ac3f8211f56d13654aa790dd9b"
   },
   {
    "id": "n-117",
@@ -945,7 +1054,8 @@
    "reasons": [
     "Answer describes determining scope, not creating assignments."
    ],
-   "score": 0.0
+   "score": 0.0,
+   "answer_sha256": "95f57f27481440886e4998d8f168036227b7a2458dd554660f1b9829c79279b6"
   },
   {
    "id": "n-119",
@@ -954,7 +1064,8 @@
     "Answer explicitly mentions single point of failure.",
     "Answer mentions vulnerability to peering location outages."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "0da541e8cc6261fc8c6f7f79ff092932f87fafb261345f19e0e5e10af2b3c67e"
   },
   {
    "id": "n-120",
@@ -962,7 +1073,8 @@
    "reasons": [
     "Answer explicitly names Azure Virtual Network Manager."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "e1c0556146233a23f98479522ae7edbbc927fec55e2e3d46c40f0383f9b9e8ec"
   },
   {
    "id": "n-065",
@@ -970,7 +1082,8 @@
    "reasons": [
     "Answer explicitly states Site-to-Site VPN over internet."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "97651f42f476d7ef9a911e740e7a04b162896159d441c62fd9e815311231c728"
   },
   {
    "id": "n-066",
@@ -978,7 +1091,8 @@
    "reasons": [
     "Answer confirms records are automatically removed."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "16c60455546d4994d6b5990984450cb3ffc1d8005d602a626effbfd98dcdfc96"
   },
   {
    "id": "n-067",
@@ -987,7 +1101,8 @@
     "Answer states up to five packet captures.",
     "Answer specifies running captures in parallel."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "03f294bbac1981410b732ad530b0ff63acf50bf5d5d718dab50ed69c47118b33"
   },
   {
    "id": "n-068",
@@ -997,7 +1112,8 @@
     "Answer mentions consistent access management across teams.",
     "Answer states groups reduce configuration errors."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "9fb16c2aa62315acc5c4b948b75b6d8593355bd058dc77447506a7931a6a0039"
   },
   {
    "id": "n-069",
@@ -1006,7 +1122,8 @@
     "Answer specifies hub and spoke scopes.",
     "Answer assigns identical role at different scopes."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "73646cadebd802aee1a08d8f8fd881010d0652be138e49dd5dbe7ca781832707"
   },
   {
    "id": "n-071",
@@ -1015,7 +1132,8 @@
     "Answer states DevOps guides the team.",
     "Answer covers entire Azure Landing Zones lifecycle."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "f2dfb9ee66a552742895d04628d061e48cfc3e1f81a10547bdcb0af288fa74f4"
   },
   {
    "id": "n-072",
@@ -1024,7 +1142,8 @@
     "Answer mentions documentation on GitHub.",
     "Answer lists examples and tutorials."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "034da0f17f70d85515dd947d5f91dfe4bc824076e7882b3b4eac1dc973591c34"
   },
   {
    "id": "n-073",
@@ -1033,7 +1152,8 @@
     "Answer mentions spoke Microsoft Entra tenants.",
     "Answer mentions hub Microsoft Entra tenant."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "e6a88dfe7f9283fdd8a154fa2af4363d491a5d60aaee7c3cad0fca8576f5a0c5"
   },
   {
    "id": "n-074",
@@ -1043,7 +1163,8 @@
     "Answer explicitly mentions global transit connectivity.",
     "Answer explicitly mentions minimizing network management overhead."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "04b75e310c6e18651320212a7eb94d75e9a381acc0d47def2d5533ef7f931eeb"
   },
   {
    "id": "n-075",
@@ -1052,7 +1173,8 @@
     "Answer lists multiple related resources in the example.",
     "Answer explicitly defines a logical grouping."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "2eb001ec509719a4668dc79f4b949627fa746cc21faa9f61b256879794ed0b69"
   },
   {
    "id": "n-076",
@@ -1061,7 +1183,8 @@
     "Answer explicitly mentions PCI-DSS compliance requirements.",
     "Answer mentions PCI management group, not archetype."
    ],
-   "score": 0.5
+   "score": 0.5,
+   "answer_sha256": "78a1306c5bc4f769b573c20e235807e1bd52a684aac356b18050c90ba27da395"
   },
   {
    "id": "n-077",
@@ -1070,13 +1193,15 @@
     "Answer explicitly states they do not span.",
     "Answer explicitly states across virtual networks."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "01080bf19817b79b257a7478434c44c6501d973c627cbf3dd342b88f8eb1fc6d"
   },
   {
    "id": "n-091",
    "score": 0.5,
    "codes": "PM",
-   "baseline_reused": true
+   "baseline_reused": true,
+   "answer_sha256": "b1be8b11cf06d317ce715ac2e7d57581c4094e46882d3fc8b6ba2a1a4ca74731"
   },
   {
    "id": "n-078",
@@ -1085,7 +1210,8 @@
     "Answer explicitly states Connectivity subscription.",
     "Answer explicitly states intermediate root management group."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "903efa36d272b69d1b13222115c960ca6c80e36d2f228f9be67ed3a7a195e4c5"
   },
   {
    "id": "n-079",
@@ -1093,7 +1219,8 @@
    "reasons": [
     "Answer states deploy one workspace for central management."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "ac83b5018744765ab25a53a11d0ccbe761028c9142e60a259a7de26c9b07bd7a"
   },
   {
    "id": "n-080",
@@ -1103,7 +1230,8 @@
     "Answer mentions Projects and guides tab.",
     "Answer mentions Azure Setup Guide."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "5441de32670df11dc8ffab0f0ed6e8e0a000aace08a330cf7c3775a815257b2b"
   },
   {
    "id": "n-081",
@@ -1111,7 +1239,8 @@
    "reasons": [
     "Answer states domain cannot be changed once created."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "deaee335eb445d6eabb0168d1ae5d5bfec8d96493a49db5bcdcf762c6078a29d"
   },
   {
    "id": "n-082",
@@ -1120,7 +1249,8 @@
     "Answer explicitly mentions creating a security perimeter.",
     "Answer explicitly mentions supplying reliable audit logging."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "fbc4ac2dbbc280c5c1c1d3897ae8dd82748c982f958b604673f1fbdcee99dd43"
   },
   {
    "id": "n-083",
@@ -1131,7 +1261,8 @@
     "Answer explicitly mentions stateful policy deployments.",
     "Answer explicitly mentions managing exemptions and documentation."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "88b171f67696a7a5d857c3f15613fcb377a36e95ceb6d4ef44d733ad6d385584"
   },
   {
    "id": "n-084",
@@ -1139,7 +1270,8 @@
    "reasons": [
     "Answer explicitly states the goal is to address better design."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "1194ace06b52d89e1d139f4fd02ad95c7799869b3869815aa75c10b906c359ac"
   },
   {
    "id": "n-085",
@@ -1148,7 +1280,8 @@
     "Answer explicitly mentions including a resource selector.",
     "Answer explicitly cites resourceLocation as the example selector."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "566717a1cfb4fec906131ae9b37be66977081364b2247c4bcd7e61e906a40d81"
   },
   {
    "id": "n-086",
@@ -1158,7 +1291,8 @@
     "Answer states no direct access to domain controllers.",
     "Answer states not responsible for patching."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "886cb0be40c04e119ab2477189293673624c6d35fdfdeb7bd10feeb25f0eceb4"
   },
   {
    "id": "n-088",
@@ -1167,7 +1301,8 @@
     "Answer omits separate permission grants for keys/certs.",
     "Answer explicitly states no granular object-level permissions."
    ],
-   "score": 0.5
+   "score": 0.5,
+   "answer_sha256": "a1b900a46b2f98f6d9d9bbe9f7c0a371c71997cba32ea8681626abd89eae0cff"
   },
   {
    "id": "n-090",
@@ -1175,7 +1310,8 @@
    "reasons": [
     "Answer lists both required SKUs correctly."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "941bce4e905e4b26cefb3235ded6614d7a804b9f20e8e1baa4f6f4a4bbad54be"
   },
   {
    "id": "n-092",
@@ -1184,7 +1320,8 @@
     "Answer mentions establishing reusable templates and libraries.",
     "Answer cites Azure verified modules as an example."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a0c7fffd6249647ac0cbb032ea8c0a7f791bfe25d796be6e88bc2000f3af2789"
   },
   {
    "id": "n-093",
@@ -1192,7 +1329,8 @@
    "reasons": [
     "Answer states companies might be sold in future."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "605184b5a354c0a50aaf373be62e47ec43daee2cd00226d33992fc497a0c88ff"
   },
   {
    "id": "n-094",
@@ -1201,7 +1339,8 @@
     "Answer explicitly mentions repeatable business processes.",
     "Answer explicitly mentions standardized artifacts."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "d37fc2a761cfd9f4ef238230d7a6ee9733214755816d57e3511f8ebe5abffa5b"
   },
   {
    "id": "n-095",
@@ -1210,7 +1349,8 @@
     "Answer places dev/test/prod at the first level.",
     "Answer places geography at the second level."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "0ab1fa389ceed086b3f8c33a51357546a0a499c84af04238206f6af4333b90a5"
   },
   {
    "id": "n-096",
@@ -1220,7 +1360,8 @@
     "Answer covers tools like ARM, Bicep, Terraform.",
     "Answer covers technology choices and implementation details."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "9a74dedfebca7dec9a7738dfb46a2436273d544929eb22a54e889ae119319503"
   },
   {
    "id": "n-097",
@@ -1229,7 +1370,8 @@
     "Answer explicitly mentions scarce compute resources.",
     "Answer explicitly mentions management overhead."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "67065ea3aa5281825d4c4201be28ae252bc79da0d530d1cf5b95450f5a807a28"
   },
   {
    "id": "n-098",
@@ -1237,7 +1379,8 @@
    "reasons": [
     "Answer confirms support for any Azure offer."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "10c5c87524c7820cb6b95e268eaad1e5aa39fc7f7aec77f4dd6f8dad7fe1c4ae"
   },
   {
    "id": "n-099",
@@ -1247,7 +1390,8 @@
     "Answer states hierarchies scale inefficiently.",
     "Answer states hierarchies provide little value."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "3b54866bbbc3bfdfd31ddcc9a7372dd449e979bd42591da587722f15f60dcca2"
   },
   {
    "id": "n-100",
@@ -1256,7 +1400,8 @@
     "Answer specifies using an Azure tag for expiration.",
     "Answer specifies using automation to cancel or delete."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "32db3ed41f638fa47eab4ae56a799e9829d888d4d8139ad57d24a71d3f0b12e7"
   },
   {
    "id": "n-101",
@@ -1265,7 +1410,8 @@
     "Answer explicitly names Microsoft Purview.",
     "Answer lists governance, protection, and risk management."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "a55e372179eaee9e811868f2eba6cf64938980f5addc039c18831ea18e0d88ef"
   },
   {
    "id": "n-102",
@@ -1274,7 +1420,8 @@
     "Answer explicitly mentions least privilege principle.",
     "Answer mentions Microsoft Entra ID for role management."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "6de78b35505253cb64493c923f88c14fd6ff169724e79fdff8aa74ace145c287"
   },
   {
    "id": "n-103",
@@ -1283,7 +1430,8 @@
     "Answer omits Multi-Factor Authentication requirement.",
     "Answer discusses controlling who can create subscriptions."
    ],
-   "score": 0.5
+   "score": 0.5,
+   "answer_sha256": "f7e48cb5c257b1bca8f85ddef5b48740fca46528afea7ede5dd66751f6fea0d9"
   },
   {
    "id": "n-104",
@@ -1294,7 +1442,8 @@
     "Answer states controls do not overlap condition.",
     "Answer states different implementations are equally acceptable."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "5c33112c9c781c6ed1e8e5c791815253ca27cc0bf8f09f9819517a97a279259d"
   },
   {
    "id": "n-111",
@@ -1302,7 +1451,8 @@
    "reasons": [
     "Answer explicitly states establishing subscription vending."
    ],
-   "score": 1.0
+   "score": 1.0,
+   "answer_sha256": "583659fb318aa29cda324603a6affc93e4b7f29b70d525fc2d5294a85d531fa4"
   }
  ]
 }

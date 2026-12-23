@@ -165,3 +165,13 @@ The release decision is final because measured regressions violate the no-harm r
 ## 2026-12-23 · Follow-up · overall claim audit complete
 
 Groq completed the audit on all 138 delivered guarded answers. Overall claim support was 476/490 (97.1%) against the baseline's 502/509 (98.6%). The judge extracted different numbers of claims from the two versions. One inconsistent judge response was retried with a reminder that a passing answer must contain supported claims, and the affected row carries a retry marker. The baseline remains selected. The [case study](../results.md) now includes the full audit.
+
+## 2026-12-23 · Portfolio release review
+
+A fresh checkout reproduced the recorded evaluation, fault drill and final prompt decision without provider keys. CI now also rebuilds the guarded comparison before generating the presentation and scorecard. The runbook follows a recorded paraphrase through both scorers so a reader can check what changed.
+
+Microsoft Learn remains accessible. The original GitHub snapshot source returned 404 during review. Both pinned source trees point to the same license file, which matches the Creative Commons Attribution 4.0 text retained in public source mirrors. A failed upstream read now leaves the checked-in corpus intact. A regression test covers a partial read failure.
+
+The independent review reproduced the saved results and identified incomplete-input paths in the release checks. The paired gate now requires every locked ID for each metric. The portfolio rebuild derives coverage from the saved fact rows and checks their baseline and scorer provenance. A second source audit found three invalid changed-document references. The [sensitivity check](../results.md#reference-quality-audit) preserves the original set and recomputes both arms with the same exclusions. The baseline decision holds.
+
+The follow-up review checked failure paths and evidence identity. The release check now derives judge agreement from the owner labels and stored judgments. Candidate grades carry fingerprints of the effective answer and cited passages. Fingerprints were added to the original committed grades using the recorded responses and unchanged corpus. No grades or answers were replaced. Snapshot refreshes also refuse to replace a directory containing unmanaged files or links.

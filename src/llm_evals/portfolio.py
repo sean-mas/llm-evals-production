@@ -1,10 +1,60 @@
 """Build the portfolio report and presentation directly from recorded results."""
 
+import json
 from html import escape
 from statistics import mean
 
-from llm_evals import scenario
-from llm_evals.config import ROOT
+from llm_evals import fact_eval, launch_report, scenario, scoring
+from llm_evals.config import DATA, ROOT
+
+
+def verified_semantic_score(facts, validation):
+    runs = ROOT / "reports/runs"
+    baseline_path = runs / "m3-launch.json"
+    if (
+        facts["launch_sha256"] != fact_eval.sha(baseline_path)
+        or facts["validation_sha256"] != fact_eval.sha(runs / "fact-v2-validation.json")
+        or facts["scorer"] != validation["scorer"]
+        or facts["scorer"] != fact_eval.settings()
+        or not validation["summary"]["passes"]
+    ):
+        raise ValueError("Semantic results must match the recorded baseline and validated scorer")
+    if "summary" not in facts:
+        return None
+    baseline = {row["id"]: row for row in scenario.read("m3-launch")["rows"]}
+    cases = {case["id"]: case for case in scoring.cases()}
+    rows = {row["id"]: row for row in facts["rows"]}
+    if rows.keys() != cases.keys() or len(rows) != len(facts["rows"]):
+        raise ValueError("Semantic results must cover every locked question exactly once")
+    for qid, row in rows.items():
+        case = cases[qid]
+        original = baseline[qid]
+        codes = row["codes"]
+        count = len(case.get("key_facts", []))
+        expected = codes.count("P") / count if case["answerable"] and count else None
+        if (
+            len(codes) != count
+            or set(codes) - set("PMC")
+            or row["coverage"] != expected
+            or (original["answer"]["status"] != "answered" and "P" in codes)
+            or row["old_coverage"] != original["coverage"]
+            or row["slice"] != case["slice"]
+            or row["status"] != original["answer"]["status"]
+        ):
+            raise ValueError(f"Inconsistent semantic result for {qid}")
+    selected = [row for row in rows.values() if row["coverage"] is not None]
+    coverage = mean(row["coverage"] for row in selected)
+    return {
+        "completed": len(rows),
+        "semantic_coverage": coverage,
+        "phrase_coverage": mean(row["old_coverage"] for row in selected),
+        "coverage_bar": 0.70,
+        "coverage_pass": coverage >= 0.70,
+        "by_slice": {
+            name: mean(row["coverage"] for row in selected if row["slice"] == name)
+            for name in ("normal", "changed")
+        },
+    }
 
 
 def guarded_followup():
@@ -86,10 +136,50 @@ def guarded_followup():
     return lines, slide
 
 
+def reference_sensitivity(facts):
+    flagged = json.loads((DATA / "golden/reference-audit.json").read_text())
+    changed = {row["id"]: row["coverage"] for row in facts["rows"] if row["slice"] == "changed"}
+    guarded = {row["id"]: row["score"] for row in scenario.read("m7-version-facts-guarded")["rows"]}
+    ids = changed.keys() - flagged.keys()
+    measured = scenario.paired_gate(
+        {key: changed[key] for key in ids}, {key: guarded[key] for key in ids}, floor=0.0
+    )
+    lo, hi = measured["interval95"]
+    direction = "increase" if measured["change"] > 0 else "decrease"
+    interpretation = (
+        f"The {direction} remains uncertain."
+        if lo <= 0 <= hi and measured["change"]
+        else "The comparison recorded no difference."
+        if measured["change"] == 0
+        else f"The interval excludes zero for this {direction}."
+    )
+    return [
+        "## Reference quality audit",
+        "",
+        "A source recheck found these issues in the frozen changed-document set. The original scores remain.",
+        "",
+        *[
+            f"- `{qid}` · {note['issue']} [Snapshot A](../data/docs/A/{note['source']})"
+            for qid, note in flagged.items()
+        ],
+        "",
+        (
+            f"Excluding these cases on both sides leaves {measured['n']} changed questions. "
+            f"Baseline coverage is {measured['before']:.1%} and guarded coverage is {measured['after']:.1%} "
+            f"(paired 95% interval {lo * 100:+.1f} to {hi * 100:+.1f} percentage points). "
+            f"{interpretation} The standard-question regression is unaffected. "
+            "The baseline decision holds. This is a post-hoc sensitivity check. "
+            "A fresh quality claim for changed guidance needs revised references and a new evaluation version."
+        ),
+        "",
+    ]
+
+
 def build():
-    launch = scenario.read("m3-launch-decision")
+    launch = launch_report.report()
     facts = scenario.read("m3-fact-v2")
-    semantic = facts.get("summary")
+    validation_run = scenario.read("fact-v2-validation")
+    semantic = verified_semantic_score(facts, validation_run)
     answerable = [r for r in facts["rows"] if r["slice"] != "out_of_scope"]
     scored = [r for r in answerable if "coverage" in r]
     if semantic is None:
@@ -112,7 +202,7 @@ def build():
     semantic_text = "Pending" if pending else f"{semantic['semantic_coverage']:.1%}"
     report = scenario.run()
     matrix = scenario.read("m4-fault-drill")
-    validation = scenario.read("fact-v2-validation")["summary"]
+    validation = validation_run["summary"]
     confirmation_path = ROOT / "reports/runs/fact-v2-unseen.json"
     confirmation = scenario.read("fact-v2-unseen") if confirmation_path.exists() else {}
     if confirmation and confirmation["scorer"] != facts["scorer"]:
@@ -218,6 +308,7 @@ def build():
         ),
         "",
         *followup_lines,
+        *(reference_sensitivity(facts) if followup_lines and not pending else []),
         "## Evidence",
         "",
         "- [Launch rules and original predictions](adlc/gate.md)",

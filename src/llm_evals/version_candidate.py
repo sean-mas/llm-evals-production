@@ -1,5 +1,6 @@
 """Paired v1/v2 prompt comparison on fixed launch retrieval."""
 
+import hashlib
 import json
 from collections import Counter
 from math import fsum
@@ -155,6 +156,26 @@ def artifact(path, guarded):
     return path.with_name(path.stem + "-guarded" + path.suffix) if guarded else path
 
 
+def answer_fingerprints(answers):
+    chunks = {chunk.id: chunk.text for chunk in chunk_snapshot("A")}
+    fingerprints = {}
+    for qid, answer in answers.items():
+        evidence = {
+            source["id"]: chunks[source["id"]]
+            for source in answer["sources"]
+            if source["n"] in answer["cited"]
+        }
+        record = json.dumps({"answer": answer, "cited_evidence": evidence}, sort_keys=True)
+        fingerprints[qid] = hashlib.sha256(record.encode()).hexdigest()
+    return fingerprints
+
+
+def verify_grade_inputs(rows, fingerprints):
+    for row in rows:
+        if row["id"] not in fingerprints or row.get("answer_sha256") != fingerprints[row["id"]]:
+            raise ValueError(f"Grade belongs to a different answer or evidence: {row['id']}")
+
+
 def semantic(guarded=False):
     run = read(RUN)
     launch = read(baseline.RUNS / "m3-fact-v2.json")
@@ -177,6 +198,8 @@ def semantic(guarded=False):
         },
     )
     source, reused = answers_for(run, guarded)
+    fingerprints = answer_fingerprints(source)
+    verify_grade_inputs(out["rows"], fingerprints)
     original = {r["id"]: r for r in launch["rows"]}
     known = {r["id"] for r in out["rows"]}
     todo = []
@@ -187,10 +210,23 @@ def semantic(guarded=False):
         if qid in reused:
             prior = original[qid]
             out["rows"].append(
-                {"id": qid, "score": prior["coverage"], "codes": prior["codes"], "baseline_reused": True}
+                {
+                    "id": qid,
+                    "score": prior["coverage"],
+                    "codes": prior["codes"],
+                    "baseline_reused": True,
+                    "answer_sha256": fingerprints[qid],
+                }
             )
         elif answer["status"] != "answered":
-            out["rows"].append({"id": qid, "score": 0.0, "codes": "M" * len(c["key_facts"])})
+            out["rows"].append(
+                {
+                    "id": qid,
+                    "score": 0.0,
+                    "codes": "M" * len(c["key_facts"]),
+                    "answer_sha256": fingerprints[qid],
+                }
+            )
         else:
             todo.append(
                 {
@@ -204,6 +240,7 @@ def semantic(guarded=False):
     baseline.write(path, out)
     for r in fact_eval.evaluate(todo, claim_config()["model"]):
         r["score"] = r["codes"].count("P") / len(r["codes"])
+        r["answer_sha256"] = fingerprints[r["id"]]
         out["rows"].append(r)
         baseline.write(path, out)
         print("facts", len(out["rows"]), r["id"], flush=True)
@@ -228,13 +265,15 @@ def claims(guarded=False):
     chunks = {c.id: c.text for c in chunk_snapshot("A")}
     cases = {c["id"]: c for c in scoring.cases()}
     source, reused = answers_for(run, guarded)
+    fingerprints = answer_fingerprints(source)
+    verify_grade_inputs(out["rows"], fingerprints)
     previous = {r["id"]: r for r in read(baseline.RUNS / "m3-launch-judge.json")["rows"]}
     for qid, answer in source.items():
         c = cases[qid]
         if qid in known or not c["answerable"] or answer["status"] != "answered":
             continue
         if qid in reused:
-            out["rows"].append({**previous[qid], "baseline_reused": True})
+            out["rows"].append({**previous[qid], "baseline_reused": True, "answer_sha256": fingerprints[qid]})
             baseline.write(path, out)
             continue
         payload = {
@@ -259,22 +298,45 @@ def claims(guarded=False):
             )
             judgment = grader.judge_example(qid, payload, cfg, rubric + reminder, llm)
             judgment["consistency_retry"] = True
-        out["rows"].append(judgment)
+        out["rows"].append({**judgment, "answer_sha256": fingerprints[qid]})
         baseline.write(path, out)
         print("claims", len(out["rows"]), qid, flush=True)
     return {"scored": len(out["rows"])}
 
 
 def report(guarded=False):
-    old = read(baseline.RUNS / "m3-launch.json")
+    launch_path = baseline.RUNS / "m3-launch.json"
+    old = read(launch_path)
     previous = read(baseline.RUNS / "m3-fact-v2.json")
     run = read(RUN)
+    if (
+        run["evaluation"] != old["evaluation"]
+        or run["evaluation"] != scoring.verify()
+        or run["search_sha256"] != old["search_sha256"]
+        or run["search_sha256"] != fact_eval.sha(baseline.SEARCH)
+        or run["prompt_sha256"] != fact_eval.sha(ROOT / "prompts/answer_v2.md")
+        or previous["launch_sha256"] != fact_eval.sha(launch_path)
+        or previous["validation_sha256"] != fact_eval.sha(fact_eval.VALIDATED)
+    ):
+        raise ValueError("Guarded comparison inputs do not match the recorded experiment")
     cases = {r["id"]: r for r in scoring.cases()}
     facts_path = artifact(FACT, guarded)
-    facts = {r["id"]: r["score"] for r in read(facts_path)["rows"]} if facts_path.exists() else {}
+    provenance = {key: run[key] for key in ("evaluation", "prompt_sha256")}
+    fact_run = progress(facts_path, {**provenance, "scorer": previous["scorer"]})
+    facts = {}
+    for row in fact_run["rows"]:
+        qid, codes = row["id"], row["codes"]
+        count = len(cases[qid].get("key_facts", [])) if qid in cases else 0
+        if qid in facts or not count or len(codes) != count or set(codes) - set("PMC"):
+            raise ValueError(f"Invalid candidate fact grade for {qid}")
+        facts[qid] = codes.count("P") / count
+        if row["score"] != facts[qid]:
+            raise ValueError(f"Inconsistent candidate fact grade for {qid}")
     old_facts = {r["id"]: r["coverage"] for r in previous["rows"] if r["coverage"] is not None}
     old_answers = {r["id"]: r["answer"] for r in old["rows"]}
     answers, reused = answers_for(run, guarded)
+    fingerprints = answer_fingerprints(answers)
+    verify_grade_inputs(fact_run["rows"], fingerprints)
     paired = {}
     for name in ("changed", "normal", "all_answerable"):
         ids = {
@@ -319,11 +381,20 @@ def report(guarded=False):
             for v, rs in (("before", old_answers), ("after", answers))
         }
     claims_path = artifact(CLAIMS, guarded)
-    support = read(claims_path)["rows"] if claims_path.exists() else []
+    support = progress(
+        claims_path,
+        {**provenance, "judge": claim_config(), "rubric": fact_eval.sha(ROOT / "prompts/judge_v1.md")},
+    )["rows"]
+    verify_grade_inputs(support, fingerprints)
     delivered = {k for k, a in answers.items() if a["status"] == "answered" and cases[k]["answerable"]}
     all_claims = [c for r in support for c in r["claims"]]
-    complete_claims = cases.keys() == answers.keys() and delivered == {r["id"] for r in support}
+    scored_claims = {r["id"] for r in support}
+    if len(scored_claims) != len(support) or not scored_claims <= delivered:
+        raise ValueError("Unexpected or duplicate candidate claim grades")
+    complete_claims = cases.keys() == answers.keys() and delivered == scored_claims
     previous_claim_run = read(baseline.RUNS / "m3-launch-judge.json")
+    if previous_claim_run["launch_sha256"] != fact_eval.sha(launch_path):
+        raise ValueError("Baseline claims belong to a different launch run")
     old_claims = previous_claim_run["summary"]["faithfulness"]
     changed = {k for k, c in cases.items() if c["slice"] == "changed"}
     original_rows = {r["id"]: r for r in old["rows"]}

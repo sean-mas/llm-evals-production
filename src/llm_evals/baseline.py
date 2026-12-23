@@ -147,6 +147,13 @@ def answers(full=False):
         existing = {row["id"]: row for row in saved["rows"]}
         if not existing.keys() <= cases.keys():
             raise ValueError("Saved answers include unexpected questions")
+        if path.exists() and saved["complete"]:
+            if existing.keys() != cases.keys() or len(existing) != len(saved["rows"]):
+                raise ValueError("Completed baseline must cover every locked question exactly once")
+            if "summary" not in saved:
+                saved["summary"] = launch_metrics(saved["rows"], cases, search_run["summary"])
+                write(path, saved)
+            return saved["summary"]
         run["rows"] = list(existing.values())
         ids = sorted(ids, key=lambda qid: cases[qid]["answerable"])
     else:
