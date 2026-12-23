@@ -25,7 +25,7 @@ def guarded_followup():
     claim_before = before["supported"] / before["total"]
     claim_after = after["supported"] / after["total"]
     audit_detail = (
-        f"Overall claim support was {audit['before']:.1%} → {audit['after']:.1%}."
+        f"The completed audit covered all {audit['scored']} delivered answers."
         if audit["after"] is not None
         else (
             f"The overall claim audit reached {audit['scored']}/{audit['expected_for_recorded_answers']} "
@@ -57,6 +57,11 @@ def guarded_followup():
         ),
         f"| Out-of-scope refusal | {run['policy']['refusal']['before']:.0%} | {run['policy']['refusal']['after']:.0%} |",
         f"| Valid citation IDs | {run['policy']['citation']['before']:.0%} | {run['policy']['citation']['after']:.0%} |",
+        *(
+            [f"| Overall claim support | {audit['before']:.1%} | {audit['after']:.1%} |"]
+            if audit["after"] is not None
+            else []
+        ),
         "",
         "The changed-document coverage increase was small and its confidence interval included zero. "
         "Standard coverage and changed-document claim support fell, so the baseline remains the selected version. "
@@ -70,8 +75,12 @@ def guarded_followup():
         "Baseline retained",
         (
             f"Changed-document coverage rose to {coverage['changed']['after']:.1%}. "
-            f"Standard coverage fell to {coverage['normal']['after']:.1%} and support on changed documents "
-            f"fell to {claim_after:.1%}."
+            f"Standard coverage fell to {coverage['normal']['after']:.1%}. "
+            + (
+                f"Overall claim support fell from {audit['before']:.1%} to {audit['after']:.1%}."
+                if audit["after"] is not None
+                else f"Claim support on changed documents fell to {claim_after:.1%}."
+            )
         ),
     )
     return lines, slide

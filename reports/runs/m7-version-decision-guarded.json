@@ -66,10 +66,10 @@
  },
  "citation_rejections": [],
  "claim_support": {
-  "scored": 47,
+  "scored": 138,
   "expected_for_recorded_answers": 138,
   "before": 0.9862475442043221,
-  "after": null,
+  "after": 0.9714285714285714,
   "changed": {
    "answers": 28,
    "before": {
@@ -87,7 +87,7 @@
   "groq:openai/gpt-oss-120b": 113,
   "local gate": 32
  },
- "audit_complete": false,
+ "audit_complete": true,
  "adoption_checks": {
   "refusal_preserved": true,
   "citation_preserved": true,
@@ -95,6 +95,7 @@
   "changed_improved": true,
   "normal_preserved": false,
   "overall_preserved": false,
+  "claims_preserved": false,
   "changed_claims_preserved": false
  },
  "adoption": "hold"

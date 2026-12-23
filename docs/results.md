@@ -38,8 +38,9 @@ The guarded prompt was evaluated on the same 180 questions with fixed retrieval.
 | Claim support on 28 changed-document answers | 96.1% (98/102) | 92.5% (98/106) |
 | Out-of-scope refusal | 100% | 100% |
 | Valid citation IDs | 100% | 100% |
+| Overall claim support | 98.6% | 97.1% |
 
-The changed-document coverage increase was small and its confidence interval included zero. Standard coverage and changed-document claim support fell, so the baseline remains the selected version. The overall claim audit reached 47/138 delivered answers before the free-tier quota blocked it. The changed-document claim audit is complete.
+The changed-document coverage increase was small and its confidence interval included zero. Standard coverage and changed-document claim support fell, so the baseline remains the selected version. The completed audit covered all 138 delivered answers.
 
 [Paired scorecard](../reports/runs/m7-version-decision-guarded.json)
 

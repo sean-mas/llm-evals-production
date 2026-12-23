@@ -161,3 +161,7 @@ The original prompt candidate generated for all 30 changed cases. It recovered a
 The guarded comparison completed all 180 responses and 150 fact grades. Changed-document semantic coverage moved from 66.7% to 68.3%, and its paired confidence interval included zero. Standard coverage fell from 87.9% to 86.4%. Claim support on the same 28 delivered changed-document answers fell from 98/102 to 98/106. Refusal, answer rate, citation validity and frozen retrieval were preserved.
 
 The release decision is final because measured regressions violate the no-harm requirement. The overall claim-support audit reached 47 of 138 delivered answers and is separate from the release decision. Retrying Groq hit its quota limit. The default prompt configuration remains v1. The [paired scorecard](../../reports/runs/m7-version-decision-guarded.json) records the full response run, complete fact comparison, complete changed-document claim comparison, and explicitly partial overall claim audit.
+
+## 2026-12-23 · Follow-up · overall claim audit complete
+
+Groq completed the audit on all 138 delivered guarded answers. Overall claim support was 476/490 (97.1%) against the baseline's 502/509 (98.6%). The judge extracted different numbers of claims from the two versions. One inconsistent judge response was retried with a reminder that a passing answer must contain supported claims, and the affected row carries a retry marker. The baseline remains selected. The [case study](../results.md) now includes the full audit.

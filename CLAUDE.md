@@ -93,4 +93,4 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 - M2 merged via PR #5. Both review rounds saved in `data/golden/human-check.json`. Candidate rows locked.
 - M3 baseline and claim audit complete. The phrase gate blocked launch. The completed semantic rescore clears the v2 evaluation gate.
 - M4 and M5 replay evidence is recorded. Use `docs/runbook.md` to reproduce it and `docs/results.md` for current results.
-- The version-aware prompt comparison retains the baseline. The paired fact comparison and changed-document claim audit are complete. The overall candidate claim audit is quota-limited.
+- The version-aware prompt comparison retains the baseline. The paired fact comparison and changed-document claim audit are complete. The overall candidate claim audit is complete.

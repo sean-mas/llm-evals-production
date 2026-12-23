@@ -246,7 +246,20 @@ def claims(guarded=False):
             },
             "status": answer["status"],
         }
-        out["rows"].append(grader.judge_example(qid, payload, cfg, prompt.read_text(), llm))
+        rubric = prompt.read_text()
+        try:
+            judgment = grader.judge_example(qid, payload, cfg, rubric, llm)
+        except ValueError as exc:
+            if str(exc) != "Pass requires supported claims":
+                raise
+            # Repair an inconsistent response under the existing rubric.
+            reminder = (
+                "\nReturn the individual factual claims, including unsupported claims. "
+                "A pass requires at least one claim, and every claim must be supported."
+            )
+            judgment = grader.judge_example(qid, payload, cfg, rubric + reminder, llm)
+            judgment["consistency_retry"] = True
+        out["rows"].append(judgment)
         baseline.write(path, out)
         print("claims", len(out["rows"]), qid, flush=True)
     return {"scored": len(out["rows"])}
