@@ -1,0 +1,3978 @@
+{
+ "evaluation": "d66a2304eb9312f1ec1730d1f6b2983e01c734871c0a27e0ec94557de8f9a69b",
+ "launch_sha256": "994cea8482868759411dab2adfa9bd5bb7a062bf8fbfa793cbe6926448b7a842",
+ "config": {
+  "name": "v2-second-look",
+  "docs": {
+   "snapshots": [
+    "A"
+   ],
+   "current": "A"
+  },
+  "chunking": {
+   "max_words": 300,
+   "min_words": 25
+  },
+  "embedder": {
+   "model": "BAAI/bge-small-en-v1.5"
+  },
+  "search": {
+   "keyword": true,
+   "vector": true,
+   "candidates": 20,
+   "rrf_k": 60
+  },
+  "reranker": {
+   "enabled": true,
+   "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+   "top_n": 5
+  },
+  "gate": {
+   "min_score": 0.0,
+   "second_look": {
+    "min_score": -1000.0,
+    "prompt": "answer_v3"
+   }
+  },
+  "prompt": {
+   "version": "answer_v1"
+  },
+  "generator": {
+   "model": "groq:openai/gpt-oss-120b",
+   "backup": [
+    "cloudflare:@cf/openai/gpt-oss-120b"
+   ],
+   "temperature": 0,
+   "max_tokens": 600
+  },
+  "citations": {
+   "strict": true
+  }
+ },
+ "rows": [
+  {
+   "id": "n-045",
+   "answerable": true,
+   "answer": {
+    "question": "Why should we keep daily web and email tasks away from admin accounts?",
+    "status": "answered",
+    "text": "Keep daily web browsing and email activities on separate, non‑administrative accounts because those activities are common attack vectors; if such an account is compromised it is far less likely to lead to a security breach when it does not hold administrative privileges【S1】. Separating admin credentials from routine tasks limits the exposure of privileged permissions and helps protect Azure resources【S1】.",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#7",
+      "title": "Landing zone identity and access management",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-landing-zones",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/multi-tenant/overview.md#4",
+      "title": "Azure landing zones and multiple Microsoft Entra tenants",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/multi-tenant/overview",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/considerations/security-considerations-tools.md#2",
+      "title": "Role-based access control for DevOps tools",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/security-considerations-tools",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#7",
+      "title": "Considerations and recommendations for multi-tenant Azure landing zone scenarios",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/multi-tenant/considerations-recommendations",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/considerations/fundamental-concepts.md#4",
+      "title": "Azure fundamental concepts",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/fundamental-concepts",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#7",
+       "title": "Landing zone identity and access management",
+       "section": "Landing zone identity and access management > Design recommendations > General recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 1,
+       "rerank_score": -1.674
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/multi-tenant/overview.md#4",
+       "title": "Azure landing zones and multiple Microsoft Entra tenants",
+       "section": "Azure landing zones and multiple Microsoft Entra tenants > Why a single Microsoft Entra tenant is sufficient > Complexities with multiple Microsoft Entra tenants",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -9.458
+      },
+      {
+       "id": "A:ready/considerations/security-considerations-tools.md#2",
+       "title": "Role-based access control for DevOps tools",
+       "section": "Role-based access control for DevOps tools > General Design Considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 17,
+       "vector_rank": 4,
+       "rerank_score": -9.856
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#7",
+       "title": "Considerations and recommendations for multi-tenant Azure landing zone scenarios",
+       "section": "Considerations and recommendations for multi-tenant Azure landing zone scenarios > Considerations and recommendations for Azure landing zones in multi-tenant scenarios > Recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": null,
+       "rerank_score": -10.223
+      },
+      {
+       "id": "A:ready/considerations/fundamental-concepts.md#4",
+       "title": "Azure fundamental concepts",
+       "section": "Azure fundamental concepts > Azure administrative roles",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 8,
+       "rerank_score": -10.377
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -1.674,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "Keep daily web browsing and email activities on separate, non‑administrative accounts because those activities are common attack vectors; if such an account is compromised it is far less likely to lead to a security breach when it does not hold administrative privileges【S1】. Separating admin credentials from routine tasks limits the exposure of privileged permissions and helps protect Azure resources【S1】.",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 2074,
+     "completion_tokens": 267,
+     "latency_s": 5.582,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 5.751,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-070",
+   "answerable": true,
+   "answer": {
+    "question": "What should we use as our primary units of management?",
+    "status": "answered",
+    "text": "Use **subscriptions** as the primary units of management — they are the core management and scale boundary rather than resource groups【S1】.  This aligns with guidance to treat subscriptions as the unit of management that matches business needs and priorities【S2】.",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/subscription-vending.md#0",
+      "title": "Subscription vending",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/subscription-vending",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#8",
+      "title": "Subscription considerations and recommendations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/brownfield-considerations.md#1",
+      "title": "Brownfield landing zone considerations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/brownfield-considerations",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#0",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/track-costs.md#5",
+      "title": "Track costs across business units, environments, or projects",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/track-costs",
+      "current": true
+     }
+    ],
+    "cited": [
+     1,
+     2
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/subscription-vending.md#0",
+       "title": "Subscription vending",
+       "section": "Subscription vending",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": null,
+       "rerank_score": -4.467
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#8",
+       "title": "Subscription considerations and recommendations",
+       "section": "Subscription considerations and recommendations > Subscription recommendations > Organization and governance recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 10,
+       "rerank_score": -4.64
+      },
+      {
+       "id": "A:ready/landing-zone/brownfield-considerations.md#1",
+       "title": "Brownfield landing zone considerations",
+       "section": "Brownfield landing zone considerations > Resource organization",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 7,
+       "rerank_score": -5.169
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#0",
+       "title": "Management groups",
+       "section": "Management groups",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 8,
+       "rerank_score": -6.394
+      },
+      {
+       "id": "A:ready/azure-best-practices/track-costs.md#5",
+       "title": "Track costs across business units, environments, or projects",
+       "section": "Track costs across business units, environments, or projects > Provide the right level of cost access > Roles",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 12,
+       "vector_rank": 15,
+       "rerank_score": -7.23
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -4.467,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "Use **subscriptions** as the primary units of management — they are the core management and scale boundary rather than resource groups【S1】.  This aligns with guidance to treat subscriptions as the unit of management that matches business needs and priorities【S2】.",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1338,
+     "completion_tokens": 174,
+     "latency_s": 2.102,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.204,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-001",
+   "answerable": false,
+   "answer": {
+    "question": "What is the exact hourly price of a Standard_D4s_v3 virtual machine in the East US region?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#21",
+      "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/optimize-ai-machine-learning-cost",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+      "title": "Organize and set up Azure Machine Learning environments",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-resource-organization",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#2",
+      "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/optimize-ai-machine-learning-cost",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/resource-tagging.md#2",
+      "title": "Define your tagging strategy",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-tagging",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#4",
+      "title": "Subscription considerations and recommendations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#21",
+       "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+       "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Plan, manage and share budgets, cost, and quota > Infrastructure cost optimization considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 5,
+       "rerank_score": -8.015
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+       "title": "Organize and set up Azure Machine Learning environments",
+       "section": "Organize and set up Azure Machine Learning environments > Regions and resource setup",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -9.181
+      },
+      {
+       "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#2",
+       "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+       "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Optimize compute to meet workload requirements > Determine the compute size for training",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 2,
+       "rerank_score": -9.342
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-tagging.md#2",
+       "title": "Define your tagging strategy",
+       "section": "Define your tagging strategy > Other common tagging examples",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": null,
+       "rerank_score": -9.873
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#4",
+       "title": "Subscription considerations and recommendations",
+       "section": "Subscription considerations and recommendations > Subscription considerations > Quota and capacity design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 20,
+       "vector_rank": 12,
+       "rerank_score": -10.26
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -8.015,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1963,
+     "completion_tokens": 99,
+     "latency_s": 1.377,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 1.484,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-003",
+   "answerable": false,
+   "answer": {
+    "question": "What is the exact maximum number of management groups allowed under the root tenant in our specific corporate directory?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/isv-landing-zone.md#11",
+      "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/isv-landing-zone",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#5",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#1",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/isv-landing-zone.md#12",
+      "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/isv-landing-zone",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+       "title": "Management groups",
+       "section": "Management groups > Management group recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 2,
+       "rerank_score": -0.052
+      },
+      {
+       "id": "A:ready/landing-zone/isv-landing-zone.md#11",
+       "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+       "section": "Independent software vendor (ISV) considerations for Azure landing zones > Management groups > Top-level management group",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 3,
+       "rerank_score": -0.287
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#5",
+       "title": "Management groups",
+       "section": "Management groups > Management groups in the Azure landing zone accelerator and ALZ-Bicep repository",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": 6,
+       "rerank_score": -0.581
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#1",
+       "title": "Management groups",
+       "section": "Management groups > Management group design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 1,
+       "rerank_score": -1.961
+      },
+      {
+       "id": "A:ready/landing-zone/isv-landing-zone.md#12",
+       "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+       "section": "Independent software vendor (ISV) considerations for Azure landing zones > Management groups > Top-level management group",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 18,
+       "rerank_score": -2.867
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -0.052,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 2085,
+     "completion_tokens": 163,
+     "latency_s": 3.918,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 4.036,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-004",
+   "answerable": false,
+   "answer": {
+    "question": "Can you provide the C# code snippet to upload a blob to Azure Storage using the Azure.Storage.Blobs SDK?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#13",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-setup-guide/regions.md#17",
+      "title": "Select Azure regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-setup-guide/regions",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#19",
+      "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/optimize-ai-machine-learning-cost",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/governance.md#5",
+      "title": "Azure governance design area",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/governance",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-setup-guide/regions.md#18",
+      "title": "Select Azure regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-setup-guide/regions",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#13",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Application owner experience",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": 18,
+       "rerank_score": -1.162
+      },
+      {
+       "id": "A:ready/azure-setup-guide/regions.md#17",
+       "title": "Select Azure regions",
+       "section": "Select Azure regions > High availability and disaster recovery across regions > Use GRS in paired regions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -2.499
+      },
+      {
+       "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#19",
+       "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+       "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Plan, manage and share budgets, cost, and quota > Manage data retention",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 1,
+       "rerank_score": -2.815
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/governance.md#5",
+       "title": "Azure governance design area",
+       "section": "Design area: Azure governance > Azure governance considerations > Cost management considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": 17,
+       "rerank_score": -3.584
+      },
+      {
+       "id": "A:ready/azure-setup-guide/regions.md#18",
+       "title": "Select Azure regions",
+       "section": "Select Azure regions > High availability and disaster recovery across regions > Deploy to regions without a pair",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": null,
+       "rerank_score": -3.9
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -1.162,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1959,
+     "completion_tokens": 157,
+     "latency_s": 2.466,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.58,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-005",
+   "answerable": false,
+   "answer": {
+    "question": "What is the company policy for claiming mileage reimbursement on our monthly travel expenses?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/governance.md#5",
+      "title": "Azure governance design area",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/governance",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#16",
+      "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/optimize-ai-machine-learning-cost",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#7",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#5",
+      "title": "Resource naming and tagging decision guide",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming-and-tagging-decision-guide",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/tailoring-alz.md#1",
+      "title": "Tailor the Azure landing zone architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/tailoring-alz",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/governance.md#5",
+       "title": "Azure governance design area",
+       "section": "Design area: Azure governance > Azure governance considerations > Cost management considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": 5,
+       "rerank_score": -10.684
+      },
+      {
+       "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#16",
+       "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+       "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Plan, manage and share budgets, cost, and quota > Govern and restrict compute usage by policy",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 3,
+       "rerank_score": -11.136
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#7",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Configuration required by the platform team > Policy definitions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": null,
+       "rerank_score": -11.187
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#5",
+       "title": "Resource naming and tagging decision guide",
+       "section": "Resource naming and tagging decision guide > Resource tagging patterns",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -11.222
+      },
+      {
+       "id": "A:ready/landing-zone/tailoring-alz.md#1",
+       "title": "Tailor the Azure landing zone architecture",
+       "section": "Tailor the Azure landing zone architecture to meet requirements > What is a landing zone archetype in Azure landing zones?",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": null,
+       "rerank_score": -11.225
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -10.684,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1918,
+     "completion_tokens": 154,
+     "latency_s": 1.456,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 1.561,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-006",
+   "answerable": false,
+   "answer": {
+    "question": "Which third-party firewall vendor does our company mandate for our perimeter network design?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/perimeter-networks.md#0",
+      "title": "Perimeter networks",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/perimeter-networks",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/perimeter-networks.md#4",
+      "title": "Perimeter networks",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/perimeter-networks",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/perimeter-networks.md#1",
+      "title": "Perimeter networks",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/perimeter-networks",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/perimeter-networks.md#5",
+      "title": "Perimeter networks",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/perimeter-networks",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#2",
+      "title": "Plan for inbound and outbound internet connectivity",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/perimeter-networks.md#0",
+       "title": "Perimeter networks",
+       "section": "Perimeter networks",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 2,
+       "rerank_score": -0.211
+      },
+      {
+       "id": "A:ready/azure-best-practices/perimeter-networks.md#4",
+       "title": "Perimeter networks",
+       "section": "Perimeter networks > Azure Firewall",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": 3,
+       "rerank_score": -1.083
+      },
+      {
+       "id": "A:ready/azure-best-practices/perimeter-networks.md#1",
+       "title": "Perimeter networks",
+       "section": "Perimeter networks > Perimeter network topology",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": 1,
+       "rerank_score": -1.337
+      },
+      {
+       "id": "A:ready/azure-best-practices/perimeter-networks.md#5",
+       "title": "Perimeter networks",
+       "section": "Perimeter networks > Network virtual appliances",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 4,
+       "rerank_score": -1.467
+      },
+      {
+       "id": "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#2",
+       "title": "Plan for inbound and outbound internet connectivity",
+       "section": "Plan for inbound and outbound internet connectivity > Design recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 14,
+       "vector_rank": 11,
+       "rerank_score": -1.751
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -0.211,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1521,
+     "completion_tokens": 153,
+     "latency_s": 1.389,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 1.505,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-008",
+   "answerable": false,
+   "answer": {
+    "question": "How do I write a Python function to parse JSON logs and output a Pandas dataframe?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#11",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#9",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/management-platform.md#1",
+      "title": "Inventory and visibility considerations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-platform",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/enterprise-scale/dine-guidance.md#9",
+      "title": "Adopt policy-driven guardrails",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/dine-guidance",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#16",
+      "title": "Machine learning operations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-mlops",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#11",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Configuration required by the platform team > Policy definitions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 5,
+       "rerank_score": -8.47
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#9",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Configuration required by the platform team > Policy definitions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 7,
+       "rerank_score": -8.558
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/management-platform.md#1",
+       "title": "Inventory and visibility considerations",
+       "section": "Inventory and visibility considerations > Basic inventory considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 19,
+       "vector_rank": 4,
+       "rerank_score": -9.867
+      },
+      {
+       "id": "A:ready/enterprise-scale/dine-guidance.md#9",
+       "title": "Adopt policy-driven guardrails",
+       "section": "Adopt policy-driven guardrails > Why use DINE and Modify policies? > Phase 2: Enable DINE and Modify policies on a specific policy or reduced scope",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": null,
+       "rerank_score": -10.355
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#16",
+       "title": "Machine learning operations",
+       "section": "Machine learning operations > Best practices from Azure Machine Learning > Technology",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 3,
+       "rerank_score": -10.532
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -8.47,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 3158,
+     "completion_tokens": 157,
+     "latency_s": 5.968,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 6.092,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-009",
+   "answerable": false,
+   "answer": {
+    "question": "How many subscriptions did our enterprise create during the Q3 cloud migration phase?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/initial-subscriptions.md#3",
+      "title": "Create your initial Azure subscriptions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/initial-subscriptions",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/scale-subscriptions.md#3",
+      "title": "Create additional subscriptions to scale your Azure environment",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/scale-subscriptions",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/suggested-skills.md#2",
+      "title": "Skills readiness path during the readiness phase of a migration journey",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/suggested-skills",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/enterprise-scale/faq.md#11",
+      "title": "Azure landing zone frequently asked questions (FAQ)",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/faq",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/align-scenario-regional-org.md#3",
+      "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/align-scenario-regional-org",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/initial-subscriptions.md#3",
+       "title": "Create your initial Azure subscriptions",
+       "section": "Create your initial Azure subscriptions > Shared services subscriptions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 1,
+       "rerank_score": -2.247
+      },
+      {
+       "id": "A:ready/azure-best-practices/scale-subscriptions.md#3",
+       "title": "Create additional subscriptions to scale your Azure environment",
+       "section": "Create additional subscriptions to scale your Azure environment > Business priorities",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 12,
+       "vector_rank": 2,
+       "rerank_score": -2.714
+      },
+      {
+       "id": "A:ready/suggested-skills.md#2",
+       "title": "Skills readiness path during the readiness phase of a migration journey",
+       "section": "Skills readiness path during the readiness phase of a migration journey > Environmental (technical) readiness learning paths",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -4.037
+      },
+      {
+       "id": "A:ready/enterprise-scale/faq.md#11",
+       "title": "Azure landing zone frequently asked questions (FAQ)",
+       "section": "Azure landing zone frequently asked questions (FAQ) > Should we create a new Azure Subscription every time or should we reuse Azure Subscriptions? > Why should I consider reusing subscriptions?",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 18,
+       "vector_rank": 3,
+       "rerank_score": -4.455
+      },
+      {
+       "id": "A:ready/landing-zone/align-scenario-regional-org.md#3",
+       "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+       "section": "Scenario: Transition a regional organization environment to the Azure landing zone conceptual architecture > Transition to the Azure landing zone conceptual architecture",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 10,
+       "vector_rank": null,
+       "rerank_score": -5.162
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -2.247,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1244,
+     "completion_tokens": 147,
+     "latency_s": 2.188,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.299,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-010",
+   "answerable": false,
+   "answer": {
+    "question": "What are the exact passing score and section weights for the AZ-305 exam?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/plan-for-ip-addressing.md#6",
+      "title": "Plan for IP addressing",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-ip-addressing",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/security-zero-trust.md#6",
+      "title": "Incorporate Zero Trust practices in your landing zone",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/security-zero-trust",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-setup-guide/monitoring-reporting.md#4",
+      "title": "Monitoring and reporting in Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-setup-guide/monitoring-reporting",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/tailoring-alz.md#0",
+      "title": "Tailor the Azure landing zone architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/tailoring-alz",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/considerations/devops-principles-and-practices.md#6",
+      "title": "DevOps considerations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/devops-principles-and-practices",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/plan-for-ip-addressing.md#6",
+       "title": "Plan for IP addressing",
+       "section": "Plan for IP addressing > IP Address Management (IPAM) tools",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 10,
+       "vector_rank": null,
+       "rerank_score": -11.234
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/security-zero-trust.md#6",
+       "title": "Incorporate Zero Trust practices in your landing zone",
+       "section": "Incorporate Zero Trust practices in your landing zone > Secure data",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 10,
+       "rerank_score": -11.238
+      },
+      {
+       "id": "A:ready/azure-setup-guide/monitoring-reporting.md#4",
+       "title": "Monitoring and reporting in Azure",
+       "section": "Monitoring and reporting in Azure > Microsoft Defender for Cloud",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -11.245
+      },
+      {
+       "id": "A:ready/landing-zone/tailoring-alz.md#0",
+       "title": "Tailor the Azure landing zone architecture",
+       "section": "Tailor the Azure landing zone architecture to meet requirements",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -11.263
+      },
+      {
+       "id": "A:ready/considerations/devops-principles-and-practices.md#6",
+       "title": "DevOps considerations",
+       "section": "DevOps considerations > DevOps recommendations > Implement desired DevOps metrics",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -11.271
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -11.234,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1803,
+     "completion_tokens": 142,
+     "latency_s": 2.091,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.221,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-011",
+   "answerable": false,
+   "answer": {
+    "question": "What are the steps to set up a local printer network in our corporate headquarters office?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/traditional-azure-networking-topology.md#4",
+      "title": "Traditional Azure networking topology",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/traditional-azure-networking-topology",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/considerations/regions.md#7",
+      "title": "Landing zone regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/regions",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/considerations/regions.md#5",
+      "title": "Landing zone regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/regions",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+      "title": "Organize and set up Azure Machine Learning environments",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-resource-organization",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/connectivity-to-azure.md#1",
+      "title": "Connectivity to Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/connectivity-to-azure",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/traditional-azure-networking-topology.md#4",
+       "title": "Traditional Azure networking topology",
+       "section": "Traditional Azure networking topology > Design recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 7,
+       "rerank_score": -7.372
+      },
+      {
+       "id": "A:ready/considerations/regions.md#7",
+       "title": "Landing zone regions",
+       "section": "Landing zone regions > Add a new region to an existing landing zone > High-level approach",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 5,
+       "rerank_score": -8.631
+      },
+      {
+       "id": "A:ready/considerations/regions.md#5",
+       "title": "Landing zone regions",
+       "section": "Landing zone regions > Add a new region to an existing landing zone > High-level approach",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 6,
+       "rerank_score": -9.457
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+       "title": "Organize and set up Azure Machine Learning environments",
+       "section": "Organize and set up Azure Machine Learning environments > Regions and resource setup",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": null,
+       "rerank_score": -10.161
+      },
+      {
+       "id": "A:ready/azure-best-practices/connectivity-to-azure.md#1",
+       "title": "Connectivity to Azure",
+       "section": "Connectivity to Azure",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -10.173
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -7.372,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1891,
+     "completion_tokens": 124,
+     "latency_s": 1.953,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.072,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-012",
+   "answerable": false,
+   "answer": {
+    "question": "What is the exact naming convention string our CEO approved for all production resource groups?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/resource-naming.md#0",
+      "title": "Define your naming convention",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/resource-naming.md#2",
+      "title": "Define your naming convention",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/resource-naming.md#8",
+      "title": "Define your naming convention",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/resource-naming.md#4",
+      "title": "Define your naming convention",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/resource-naming.md#13",
+      "title": "Define your naming convention",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/resource-naming.md#0",
+       "title": "Define your naming convention",
+       "section": "Define your naming convention",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": 5,
+       "rerank_score": -2.51
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-naming.md#2",
+       "title": "Define your naming convention",
+       "section": "Define your naming convention > Recommended naming components",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 2,
+       "rerank_score": -2.869
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-naming.md#8",
+       "title": "Define your naming convention",
+       "section": "Define your naming convention > Naming considerations > Example names: General",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 8,
+       "rerank_score": -3.015
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-naming.md#4",
+       "title": "Define your naming convention",
+       "section": "Define your naming convention > Naming considerations > Scope",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 14,
+       "rerank_score": -3.626
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-naming.md#13",
+       "title": "Define your naming convention",
+       "section": "Define your naming convention > Naming considerations > Example names: AI and machine learning",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 13,
+       "rerank_score": -4.832
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -2.51,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1641,
+     "completion_tokens": 179,
+     "latency_s": 2.713,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.827,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-013",
+   "answerable": false,
+   "answer": {
+    "question": "How do I configure an Azure Kubernetes Service (AKS) cluster autoscaler using the Azure CLI?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#3",
+      "title": "Machine learning enterprise security",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-enterprise-security",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#16",
+      "title": "Machine learning operations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-mlops",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#4",
+      "title": "Machine learning enterprise security",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-enterprise-security",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+      "title": "Organize and set up Azure Machine Learning environments",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-resource-organization",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#3",
+      "title": "Establish common subscription vending product lines",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/subscription-vending-product-lines",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#3",
+       "title": "Machine learning enterprise security",
+       "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (Azure Virtual Network) > Virtual network and private endpoint design",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 6,
+       "rerank_score": -0.154
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#16",
+       "title": "Machine learning operations",
+       "section": "Machine learning operations > Best practices from Azure Machine Learning > Technology",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": null,
+       "rerank_score": -0.421
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#4",
+       "title": "Machine learning enterprise security",
+       "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (Azure Virtual Network) > Virtual network and private endpoint design",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -0.508
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#6",
+       "title": "Organize and set up Azure Machine Learning environments",
+       "section": "Organize and set up Azure Machine Learning environments > Regions and resource setup",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 15,
+       "vector_rank": 9,
+       "rerank_score": -0.758
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#3",
+       "title": "Establish common subscription vending product lines",
+       "section": "Establish common subscription vending product lines > Design common product lines for subscription vending",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": null,
+       "rerank_score": -0.764
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -0.154,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1979,
+     "completion_tokens": 81,
+     "latency_s": 2.152,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.288,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-015",
+   "answerable": false,
+   "answer": {
+    "question": "Which specific ServiceNow ticket number corresponds to our connectivity request for the new hub-and-spoke VNet?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/hub-spoke-network-topology.md#1",
+      "title": "Hub-and-spoke network topology",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/hub-spoke-network-topology",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/hub-spoke-network-topology.md#5",
+      "title": "Hub-and-spoke network topology",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/hub-spoke-network-topology",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/considerations/regions.md#5",
+      "title": "Landing zone regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/regions",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Introduction",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 4,
+       "rerank_score": -2.663
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Private Link and DNS integration in hub and spoke network architectures",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 12,
+       "vector_rank": null,
+       "rerank_score": -3.547
+      },
+      {
+       "id": "A:ready/azure-best-practices/hub-spoke-network-topology.md#1",
+       "title": "Hub-and-spoke network topology",
+       "section": "Hub-and-spoke network topology > Overview",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 1,
+       "rerank_score": -4.646
+      },
+      {
+       "id": "A:ready/azure-best-practices/hub-spoke-network-topology.md#5",
+       "title": "Hub-and-spoke network topology",
+       "section": "Hub-and-spoke network topology > Interconnection between spokes",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 2,
+       "rerank_score": -4.777
+      },
+      {
+       "id": "A:ready/considerations/regions.md#5",
+       "title": "Landing zone regions",
+       "section": "Landing zone regions > Add a new region to an existing landing zone > High-level approach",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 10,
+       "vector_rank": null,
+       "rerank_score": -5.124
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -2.663,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 2051,
+     "completion_tokens": 121,
+     "latency_s": 2.455,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.569,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-016",
+   "answerable": false,
+   "answer": {
+    "question": "What is the SLA percentage for Azure SQL Database single databases?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/resource-abbreviations.md#5",
+      "title": "Abbreviation recommendations for Azure resources",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/service-enablement-framework.md#5",
+      "title": "Service enablement framework",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/service-enablement-framework",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-setup-guide/regions.md#15",
+      "title": "Select Azure regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-setup-guide/regions",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/considerations/roles.md#3",
+      "title": "Recommended Azure role-based access control",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/roles",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/resource-naming.md#11",
+      "title": "Define your naming convention",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/resource-abbreviations.md#5",
+       "title": "Abbreviation recommendations for Azure resources",
+       "section": "Abbreviation recommendations for Azure resources > Databases",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 4,
+       "rerank_score": -4.503
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/service-enablement-framework.md#5",
+       "title": "Service enablement framework",
+       "section": "Service enablement framework > Azure service compliance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 1,
+       "rerank_score": -4.523
+      },
+      {
+       "id": "A:ready/azure-setup-guide/regions.md#15",
+       "title": "Select Azure regions",
+       "section": "Select Azure regions > High availability and disaster recovery across regions > Understand Azure service resiliency features",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 8,
+       "rerank_score": -5.839
+      },
+      {
+       "id": "A:ready/considerations/roles.md#3",
+       "title": "Recommended Azure role-based access control",
+       "section": "Azure role-based access control > Use custom roles",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": null,
+       "rerank_score": -6.715
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-naming.md#11",
+       "title": "Define your naming convention",
+       "section": "Define your naming convention > Naming considerations > Example names: Databases",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -6.8
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -4.503,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1323,
+     "completion_tokens": 94,
+     "latency_s": 1.95,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.064,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-017",
+   "answerable": false,
+   "answer": {
+    "question": "What is the optimal soil temperature for planting tomatoes in hardiness zone 6?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/considerations/environments.md#1",
+      "title": "Environments",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/environments",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/considerations/landing-zone-operations.md#2",
+      "title": "Improve Azure landing zone operations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/landing-zone-operations",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/network-topology-and-connectivity.md#1",
+      "title": "Overview of network topology and connectivity for Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/network-topology-and-connectivity",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/platform-automation-devops.md#4",
+      "title": "Platform automation and DevOps design area",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/platform-automation-devops",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#12",
+      "title": "Deploy Azure landing zones by using Terraform",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/deploy-landing-zones-with-terraform",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/considerations/environments.md#1",
+       "title": "Environments",
+       "section": "Environments > Design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 9,
+       "rerank_score": -11.117
+      },
+      {
+       "id": "A:ready/considerations/landing-zone-operations.md#2",
+       "title": "Improve Azure landing zone operations",
+       "section": "Improve landing zone operations > Prerequisite: Establish a management baseline",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 7,
+       "rerank_score": -11.14
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/network-topology-and-connectivity.md#1",
+       "title": "Overview of network topology and connectivity for Azure",
+       "section": "Network topology and connectivity > Design area overview",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": null,
+       "rerank_score": -11.153
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/platform-automation-devops.md#4",
+       "title": "Platform automation and DevOps design area",
+       "section": "Platform automation and DevOps > Platform automation > Development strategy",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 8,
+       "rerank_score": -11.163
+      },
+      {
+       "id": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#12",
+       "title": "Deploy Azure landing zones by using Terraform",
+       "section": "Azure landing zones Terraform module > Simple example",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 1,
+       "rerank_score": -11.164
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -11.117,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1491,
+     "completion_tokens": 165,
+     "latency_s": 1.854,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 1.987,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-018",
+   "answerable": false,
+   "answer": {
+    "question": "What is the exact budget limit assigned to the 'Marketing-Prod' subscription in our enterprise agreement?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#2",
+      "title": "Azure Enterprise Agreement enrollment design area guidance",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/azure-billing-enterprise-agreement",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#3",
+      "title": "Azure Enterprise Agreement enrollment design area guidance",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/azure-billing-enterprise-agreement",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#0",
+      "title": "Azure Enterprise Agreement enrollment design area guidance",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/azure-billing-enterprise-agreement",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#1",
+      "title": "Azure Enterprise Agreement enrollment design area guidance",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/azure-billing-enterprise-agreement",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#1",
+      "title": "Subscription considerations and recommendations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#2",
+       "title": "Azure Enterprise Agreement enrollment design area guidance",
+       "section": "Plan for Enterprise Agreement enrollment > Design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 11,
+       "rerank_score": -3.759
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#3",
+       "title": "Azure Enterprise Agreement enrollment design area guidance",
+       "section": "Plan for Enterprise Agreement enrollment > Design recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": 19,
+       "rerank_score": -3.885
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#0",
+       "title": "Azure Enterprise Agreement enrollment design area guidance",
+       "section": "Plan for Enterprise Agreement enrollment",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 18,
+       "rerank_score": -4.603
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#1",
+       "title": "Azure Enterprise Agreement enrollment design area guidance",
+       "section": "Plan for Enterprise Agreement enrollment > How an Enterprise Agreement enrollment relates to Microsoft Entra ID and Azure RBAC",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -5.475
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#1",
+       "title": "Subscription considerations and recommendations",
+       "section": "Subscription considerations and recommendations > Subscription considerations > Organization and governance design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 12,
+       "vector_rank": 10,
+       "rerank_score": -6.565
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -3.759,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1828,
+     "completion_tokens": 146,
+     "latency_s": 1.949,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.058,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-020",
+   "answerable": false,
+   "answer": {
+    "question": "How do I troubleshoot an SSL certificate error in Nginx on an Ubuntu server?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#3",
+      "title": "Plan for traffic inspection",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-traffic-inspection",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/service-enablement-framework.md#1",
+      "title": "Service enablement framework",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/service-enablement-framework",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/encryption-and-keys.md#1",
+      "title": "Encryption and key management in Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/encryption-and-keys",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/encryption-and-keys.md#2",
+      "title": "Encryption and key management in Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/encryption-and-keys",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/considerations/security-considerations-overview.md#6",
+      "title": "DevOps security considerations overview",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/security-considerations-overview",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#3",
+       "title": "Plan for traffic inspection",
+       "section": "Plan for traffic inspection > Other platforms",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": null,
+       "rerank_score": -9.635
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/service-enablement-framework.md#1",
+       "title": "Service enablement framework",
+       "section": "Service enablement framework > Security",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": 17,
+       "rerank_score": -10.098
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/encryption-and-keys.md#1",
+       "title": "Encryption and key management in Azure",
+       "section": "Encryption and key management in Azure > Design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -10.196
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/encryption-and-keys.md#2",
+       "title": "Encryption and key management in Azure",
+       "section": "Encryption and key management in Azure > Design recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -10.317
+      },
+      {
+       "id": "A:ready/considerations/security-considerations-overview.md#6",
+       "title": "DevOps security considerations overview",
+       "section": "Security considerations for DevOps platforms > Use a secret store",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 2,
+       "rerank_score": -10.594
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -9.635,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1678,
+     "completion_tokens": 159,
+     "latency_s": 2.375,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.494,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-021",
+   "answerable": false,
+   "answer": {
+    "question": "Which specific employee in our IT department is designated as the owner of the root management group?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/isv-landing-zone.md#11",
+      "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/isv-landing-zone",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#5",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#7",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+      "title": "Azure Virtual Network Manager in Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/azure-virtual-network-manager",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/isv-landing-zone.md#11",
+       "title": "Independent software vendor (ISV) considerations for Azure landing zones",
+       "section": "Independent software vendor (ISV) considerations for Azure landing zones > Management groups > Top-level management group",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 1,
+       "rerank_score": -3.237
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#5",
+       "title": "Management groups",
+       "section": "Management groups > Management groups in the Azure landing zone accelerator and ALZ-Bicep repository",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 12,
+       "vector_rank": 2,
+       "rerank_score": -3.238
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+       "title": "Management groups",
+       "section": "Management groups > Management group recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 15,
+       "vector_rank": 7,
+       "rerank_score": -4.156
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#7",
+       "title": "Management groups",
+       "section": "Management groups > Permissions for the Azure landing zone accelerator",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 13,
+       "vector_rank": 3,
+       "rerank_score": -5.147
+      },
+      {
+       "id": "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+       "title": "Azure Virtual Network Manager in Azure landing zones",
+       "section": "Azure Virtual Network Manager in Azure landing zones > Design recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 12,
+       "rerank_score": -5.272
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -3.237,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 2234,
+     "completion_tokens": 130,
+     "latency_s": 3.24,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 3.357,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-022",
+   "answerable": false,
+   "answer": {
+    "question": "Why is my Azure Function timing out after 5 minutes on the consumption plan?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/enterprise-scale/transition.md#5",
+      "title": "",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/transition",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/partner-landing-zone.md#1",
+      "title": "Get help building a landing zone",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/partner-landing-zone",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/plan-for-ip-addressing.md#0",
+      "title": "Plan for IP addressing",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-ip-addressing",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/governance.md#5",
+      "title": "Azure governance design area",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/governance",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/enterprise-scale/dine-guidance.md#3",
+      "title": "Adopt policy-driven guardrails",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/dine-guidance",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/enterprise-scale/transition.md#5",
+       "title": "",
+       "section": "Transition an existing Azure environment to the Azure landing zone conceptual architecture > Move subscriptions > Policies",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": 5,
+       "rerank_score": -7.246
+      },
+      {
+       "id": "A:ready/landing-zone/partner-landing-zone.md#1",
+       "title": "Get help building a landing zone",
+       "section": "How to get help building a landing zone > Option 1 - Azure Migrate and Modernize > How to find an Azure Migrate and Modernize partner",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -8.004
+      },
+      {
+       "id": "A:ready/azure-best-practices/plan-for-ip-addressing.md#0",
+       "title": "Plan for IP addressing",
+       "section": "Plan for IP addressing",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": null,
+       "rerank_score": -8.208
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/governance.md#5",
+       "title": "Azure governance design area",
+       "section": "Design area: Azure governance > Azure governance considerations > Cost management considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 1,
+       "rerank_score": -8.771
+      },
+      {
+       "id": "A:ready/enterprise-scale/dine-guidance.md#3",
+       "title": "Adopt policy-driven guardrails",
+       "section": "Adopt policy-driven guardrails > Why use DINE and Modify policies?",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": null,
+       "rerank_score": -8.951
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -7.246,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1767,
+     "completion_tokens": 89,
+     "latency_s": 1.68,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 1.788,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-023",
+   "answerable": false,
+   "answer": {
+    "question": "What are the key themes and characters analyzed in Shakespeare's Hamlet?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/landing-zone-journey.md#2",
+      "title": "Journey toward the target architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/landing-zone-journey",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/suggested-skills.md#0",
+      "title": "Skills readiness path during the readiness phase of a migration journey",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/suggested-skills",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/encryption-and-keys.md#0",
+      "title": "Encryption and key management in Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/encryption-and-keys",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#18",
+      "title": "Machine learning operations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-mlops",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/index.md#5",
+      "title": "What is an Azure landing zone?",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/landing-zone-journey.md#2",
+       "title": "Journey toward the target architecture",
+       "section": "Journey toward the target architecture > On-ramps",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -10.853
+      },
+      {
+       "id": "A:ready/suggested-skills.md#0",
+       "title": "Skills readiness path during the readiness phase of a migration journey",
+       "section": "Skills readiness path during the readiness phase of a migration journey",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 3,
+       "rerank_score": -10.939
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/encryption-and-keys.md#0",
+       "title": "Encryption and key management in Azure",
+       "section": "Encryption and key management in Azure",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": null,
+       "rerank_score": -10.98
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#18",
+       "title": "Machine learning operations",
+       "section": "Machine learning operations > AI factory for organization machine learning operations > Standardize on repeatable architectural patterns",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 8,
+       "rerank_score": -11.0
+      },
+      {
+       "id": "A:ready/landing-zone/index.md#5",
+       "title": "What is an Azure landing zone?",
+       "section": "What is an Azure landing zone? > Azure landing zone accelerators > Platform landing zone accelerator",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": null,
+       "rerank_score": -11.001
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -10.853,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1243,
+     "completion_tokens": 90,
+     "latency_s": 1.947,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.051,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-026",
+   "answerable": false,
+   "answer": {
+    "question": "How do I reset the root password on a physical Cisco network switch?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+      "title": "Define network encryption requirements",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/define-network-encryption-requirements",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+      "title": "Azure Virtual Network Manager in Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/azure-virtual-network-manager",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#4",
+      "title": "Landing zone identity and access management",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-landing-zones",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/perimeter-networks.md#0",
+      "title": "Perimeter networks",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/perimeter-networks",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#7",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/define-network-encryption-requirements.md#0",
+       "title": "Define network encryption requirements",
+       "section": "Define network encryption requirements",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": 6,
+       "rerank_score": -9.785
+      },
+      {
+       "id": "A:ready/azure-best-practices/azure-virtual-network-manager.md#4",
+       "title": "Azure Virtual Network Manager in Azure landing zones",
+       "section": "Azure Virtual Network Manager in Azure landing zones > Design recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 3,
+       "rerank_score": -10.193
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#4",
+       "title": "Landing zone identity and access management",
+       "section": "Landing zone identity and access management > Design considerations > RBAC",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": null,
+       "rerank_score": -10.286
+      },
+      {
+       "id": "A:ready/azure-best-practices/perimeter-networks.md#0",
+       "title": "Perimeter networks",
+       "section": "Perimeter networks",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": null,
+       "rerank_score": -10.706
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#7",
+       "title": "Management groups",
+       "section": "Management groups > Permissions for the Azure landing zone accelerator",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": null,
+       "rerank_score": -10.935
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -9.785,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1889,
+     "completion_tokens": 116,
+     "latency_s": 2.41,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.512,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-027",
+   "answerable": false,
+   "answer": {
+    "question": "Which specific custom Azure Policy definition ID did our security team deploy last Tuesday?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/update-custom-policies.md#5",
+      "title": "Update Azure landing zone custom policies",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/update-custom-policies",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/control-mapping/security-control-mapping.md#8",
+      "title": "Security control mapping with Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/control-mapping/security-control-mapping",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#8",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/control-mapping/security-control-mapping.md#9",
+      "title": "Security control mapping with Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/control-mapping/security-control-mapping",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/update-custom-policies.md#2",
+      "title": "Update Azure landing zone custom policies",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/update-custom-policies",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/update-custom-policies.md#5",
+       "title": "Update Azure landing zone custom policies",
+       "section": "Update Azure landing zone custom policies > Update steps for Azure landing zone environments > Apply updates",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": null,
+       "rerank_score": -0.403
+      },
+      {
+       "id": "A:ready/control-mapping/security-control-mapping.md#8",
+       "title": "Security control mapping with Azure landing zones",
+       "section": "Security control mapping with Azure landing zones > Control mapping steps > Implementation policy guidance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": 18,
+       "rerank_score": -0.462
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#8",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Configuration required by the platform team > Policy definitions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 14,
+       "vector_rank": 7,
+       "rerank_score": -0.718
+      },
+      {
+       "id": "A:ready/control-mapping/security-control-mapping.md#9",
+       "title": "Security control mapping with Azure landing zones",
+       "section": "Security control mapping with Azure landing zones > Control mapping steps > Implement custom policies when not using an Azure landing zones implementation",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 4,
+       "rerank_score": -0.883
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/update-custom-policies.md#2",
+       "title": "Update Azure landing zone custom policies",
+       "section": "Update Azure landing zone custom policies > Update steps for Azure landing zone environments > Apply updates",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 1,
+       "rerank_score": -1.239
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -0.403,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1781,
+     "completion_tokens": 142,
+     "latency_s": 2.111,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.215,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-028",
+   "answerable": false,
+   "answer": {
+    "question": "What is the maximum file size I can upload to an Azure File Share?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-setup-guide/regions.md#6",
+      "title": "Select Azure regions",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-setup-guide/regions",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/resource-abbreviations.md#12",
+      "title": "Abbreviation recommendations for Azure resources",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#7",
+      "title": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/management-application-environments.md#9",
+      "title": "Manage application development environments in Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-application-environments",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#1",
+      "title": "Plan for traffic inspection",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-traffic-inspection",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-setup-guide/regions.md#6",
+       "title": "Select Azure regions",
+       "section": "Select Azure regions > Consider region service availability and capacity",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 7,
+       "rerank_score": -6.041
+      },
+      {
+       "id": "A:ready/azure-best-practices/resource-abbreviations.md#12",
+       "title": "Abbreviation recommendations for Azure resources",
+       "section": "Abbreviation recommendations for Azure resources > Storage",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -6.309
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#7",
+       "title": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones",
+       "section": "Hybrid identity with Active Directory and Microsoft Entra ID in Azure landing zones > Microsoft Entra ID, Domain Services, and AD DS > Microsoft Entra ID and AD DS recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 7,
+       "vector_rank": null,
+       "rerank_score": -7.163
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/management-application-environments.md#9",
+       "title": "Manage application development environments in Azure landing zones",
+       "section": "Manage application development environments in Azure landing zones > Environments, subscriptions, and management groups > Scenario: Virtual machine (VM) based workloads",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": null,
+       "rerank_score": -7.222
+      },
+      {
+       "id": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#1",
+       "title": "Plan for traffic inspection",
+       "section": "Plan for traffic inspection > Design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": null,
+       "rerank_score": -7.461
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -6.041,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1532,
+     "completion_tokens": 77,
+     "latency_s": 2.467,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.586,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "o-029",
+   "answerable": false,
+   "answer": {
+    "question": "What is the recommended diet for training a marathon runner?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#3",
+      "title": "Machine learning enterprise security",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-enterprise-security",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#2",
+      "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/optimize-ai-machine-learning-cost",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#2",
+      "title": "Machine learning enterprise security",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-enterprise-security",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/considerations/devops-teams-topologies.md#6",
+      "title": "DevOps teams topologies",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/devops-teams-topologies",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#12",
+      "title": "Machine learning enterprise security",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-enterprise-security",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#3",
+       "title": "Machine learning enterprise security",
+       "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (Azure Virtual Network) > Virtual network and private endpoint design",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": null,
+       "rerank_score": -10.999
+      },
+      {
+       "id": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#2",
+       "title": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale",
+       "section": "Manage budgets, costs, and quota for Azure Machine Learning at organizational scale > Optimize compute to meet workload requirements > Determine the compute size for training",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 3,
+       "rerank_score": -11.052
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#2",
+       "title": "Machine learning enterprise security",
+       "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (Azure Virtual Network)",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -11.073
+      },
+      {
+       "id": "A:ready/considerations/devops-teams-topologies.md#6",
+       "title": "DevOps teams topologies",
+       "section": "DevOps teams topologies > Design recommendations > Define functions for enabling teams",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -11.092
+      },
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#12",
+       "title": "Machine learning enterprise security",
+       "section": "Azure Machine Learning best practices for enterprise security > Central Docker image management",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": null,
+       "rerank_score": -11.129
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -10.999,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1645,
+     "completion_tokens": 119,
+     "latency_s": 4.557,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 4.673,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-027",
+   "answerable": true,
+   "answer": {
+    "question": "which environment dev approach is suggested first?",
+    "status": "answered",
+    "text": "Start with the Azure landing‑zone accelerator – it’s the recommended first approach because it provides the quickest way to achieve a scaled‑out, mature environment before any customization [S2].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/align-scenario-regional-org.md#0",
+      "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/align-scenario-regional-org",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/implementation-options.md#1",
+      "title": "Landing zone implementation options",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/implementation-options",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/align-scenario-regional-org.md#1",
+      "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/align-scenario-regional-org",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/enterprise-scale/dine-guidance.md#4",
+      "title": "Adopt policy-driven guardrails",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/dine-guidance",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/considerations/environments.md#0",
+      "title": "Environments",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/environments",
+      "current": true
+     }
+    ],
+    "cited": [
+     2
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/align-scenario-regional-org.md#0",
+       "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+       "section": "Scenario: Transition a regional organization environment to the Azure landing zone conceptual architecture",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -0.672
+      },
+      {
+       "id": "A:ready/landing-zone/implementation-options.md#1",
+       "title": "Landing zone implementation options",
+       "section": "Landing zone implementation options > Environment development approaches",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 3,
+       "rerank_score": -1.225
+      },
+      {
+       "id": "A:ready/landing-zone/align-scenario-regional-org.md#1",
+       "title": "Scenario- Transition a regional organization environment to the Azure landing zone conceptual architecture",
+       "section": "Scenario: Transition a regional organization environment to the Azure landing zone conceptual architecture > Current state",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -2.246
+      },
+      {
+       "id": "A:ready/enterprise-scale/dine-guidance.md#4",
+       "title": "Adopt policy-driven guardrails",
+       "section": "Adopt policy-driven guardrails > Why use DINE and Modify policies? > Approach overview",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": null,
+       "rerank_score": -2.465
+      },
+      {
+       "id": "A:ready/considerations/environments.md#0",
+       "title": "Environments",
+       "section": "Environments",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": 5,
+       "rerank_score": -2.69
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -0.672,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "Start with the Azure landing‑zone accelerator – it’s the recommended first approach because it provides the quickest way to achieve a scaled‑out, mature environment before any customization [S2].",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1929,
+     "completion_tokens": 170,
+     "latency_s": 3.746,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 3.852,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-039",
+   "answerable": true,
+   "answer": {
+    "question": "Which components have predefined alerts?",
+    "status": "answered",
+    "text": "The predefined alerts cover these Azure components:\n\n- Azure ExpressRoute  \n- Azure Firewall  \n- Azure Virtual Network  \n- Azure Virtual WAN  \n- Azure Monitor Log Analytics workspace  \n- Azure Private DNS zone  \n- Azure Key Vault  \n- Azure Virtual Machine  \n- Azure Storage account  \n\n[S2]",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/management-monitor.md#3",
+      "title": "Monitor Azure platform landing zone components",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-monitor",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/design-area/management-monitor.md#1",
+      "title": "Monitor Azure platform landing zone components",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-monitor",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/management-monitor.md#2",
+      "title": "Monitor Azure platform landing zone components",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-monitor",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/management-monitor.md#7",
+      "title": "Monitor Azure platform landing zone components",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-monitor",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/security.md#7",
+      "title": "Security design in Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/security",
+      "current": true
+     }
+    ],
+    "cited": [
+     2
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/management-monitor.md#3",
+       "title": "Monitor Azure platform landing zone components",
+       "section": "Monitor Azure platform landing zone components > Azure landing zone monitoring guidance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 2,
+       "rerank_score": -1.336
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/management-monitor.md#1",
+       "title": "Monitor Azure platform landing zone components",
+       "section": "Monitor Azure platform landing zone components > Azure landing zone monitoring guidance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": 1,
+       "rerank_score": -2.69
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/management-monitor.md#2",
+       "title": "Monitor Azure platform landing zone components",
+       "section": "Monitor Azure platform landing zone components > Azure landing zone monitoring guidance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": 3,
+       "rerank_score": -3.57
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/management-monitor.md#7",
+       "title": "Monitor Azure platform landing zone components",
+       "section": "Monitor Azure platform landing zone components > Test the framework",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 5,
+       "vector_rank": 4,
+       "rerank_score": -6.124
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/security.md#7",
+       "title": "Security design in Azure",
+       "section": "Design area: Security > Security design considerations > Security operations design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 11,
+       "vector_rank": 6,
+       "rerank_score": -6.731
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -1.336,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "The predefined alerts cover these Azure components:\n\n- Azure ExpressRoute  \n- Azure Firewall  \n- Azure Virtual Network  \n- Azure Virtual WAN  \n- Azure Monitor Log Analytics workspace  \n- Azure Private DNS zone  \n- Azure Key Vault  \n- Azure Virtual Machine  \n- Azure Storage account  \n\n[S2]",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1683,
+     "completion_tokens": 200,
+     "latency_s": 2.757,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.862,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-058",
+   "answerable": true,
+   "answer": {
+    "question": "where should we put policy definitions?",
+    "status": "answered",
+    "text": "Place Azure Policy definitions at the top‑level (root) management group so they can be inherited by lower scopes. [S5]",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/enterprise-scale/dine-guidance.md#5",
+      "title": "Adopt policy-driven guardrails",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/enterprise-scale/dine-guidance",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#8",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#8",
+      "title": "Limit cross-tenant private endpoint connections in Azure",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/control-mapping/security-control-mapping.md#8",
+      "title": "Security control mapping with Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/control-mapping/security-control-mapping",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/governance.md#11",
+      "title": "Azure governance design area",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/governance",
+      "current": true
+     }
+    ],
+    "cited": [
+     5
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/enterprise-scale/dine-guidance.md#5",
+       "title": "Adopt policy-driven guardrails",
+       "section": "Adopt policy-driven guardrails > Why use DINE and Modify policies? > Phase 1: Disable DINE and Modify policies automated actions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 4,
+       "rerank_score": -2.871
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#8",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Configuration required by the platform team > Policy definitions",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -3.238
+      },
+      {
+       "id": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#8",
+       "title": "Limit cross-tenant private endpoint connections in Azure",
+       "section": "Limit cross-tenant private endpoint connections in Azure > Deny connections from private endpoints created in other tenants > Considerations for scenario two",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": null,
+       "rerank_score": -4.124
+      },
+      {
+       "id": "A:ready/control-mapping/security-control-mapping.md#8",
+       "title": "Security control mapping with Azure landing zones",
+       "section": "Security control mapping with Azure landing zones > Control mapping steps > Implementation policy guidance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": null,
+       "rerank_score": -5.415
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/governance.md#11",
+       "title": "Azure governance design area",
+       "section": "Design area: Azure governance > Azure governance recommendations > Deployment acceleration recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 14,
+       "vector_rank": 1,
+       "rerank_score": -5.79
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -2.871,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "Place Azure Policy definitions at the top‑level (root) management group so they can be inherited by lower scopes. [S5]",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 2182,
+     "completion_tokens": 163,
+     "latency_s": 2.45,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.583,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-087",
+   "answerable": true,
+   "answer": {
+    "question": "Where can we get the diagram to edit for our requirements?",
+    "status": "abstained",
+    "text": "NOT IN THE DOCS",
+    "reason": "model: not in the docs",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/tailoring-alz.md#7",
+      "title": "Tailor the Azure landing zone architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/tailoring-alz",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/tailoring-alz.md#4",
+      "title": "Tailor the Azure landing zone architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/tailoring-alz",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/landing-zone-multinational.md#6",
+      "title": "Modify an Azure landing zone architecture to meet requirements across multiple locations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/landing-zone-multinational",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#11",
+      "title": "Deploy Azure landing zones by using Terraform",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/deploy-landing-zones-with-terraform",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/tailoring-alz.md#6",
+      "title": "Tailor the Azure landing zone architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/tailoring-alz",
+      "current": true
+     }
+    ],
+    "cited": [],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/tailoring-alz.md#7",
+       "title": "Tailor the Azure landing zone architecture",
+       "section": "Tailor the Azure landing zone architecture to meet requirements > Points to consider",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 1,
+       "rerank_score": -4.404
+      },
+      {
+       "id": "A:ready/landing-zone/tailoring-alz.md#4",
+       "title": "Tailor the Azure landing zone architecture",
+       "section": "Tailor the Azure landing zone architecture to meet requirements > Scenarios where tailoring might be required",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": 14,
+       "rerank_score": -5.297
+      },
+      {
+       "id": "A:ready/landing-zone/landing-zone-multinational.md#6",
+       "title": "Modify an Azure landing zone architecture to meet requirements across multiple locations",
+       "section": "Modify an Azure landing zone architecture to meet requirements across multiple locations > Scenarios that require modification > Microsoft Entra tenants",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 8,
+       "rerank_score": -7.109
+      },
+      {
+       "id": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#11",
+       "title": "Deploy Azure landing zones by using Terraform",
+       "section": "Azure landing zones Terraform module > Getting started",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": null,
+       "rerank_score": -8.175
+      },
+      {
+       "id": "A:ready/landing-zone/tailoring-alz.md#6",
+       "title": "Tailor the Azure landing zone architecture",
+       "section": "Tailor the Azure landing zone architecture to meet requirements > Scenarios where tailoring might be required > Tailor platform landing zone archetypes",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 4,
+       "rerank_score": -9.255
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -4.404,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "NOT IN THE DOCS",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1339,
+     "completion_tokens": 128,
+     "latency_s": 1.86,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 1.978,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-089",
+   "answerable": true,
+   "answer": {
+    "question": "What problems can config drift cause?",
+    "status": "answered",
+    "text": "Configuration drift can lead to data loss, slower deployments, and outright failures [S1]. It creates technical debt that requires remediation and can increase the time spent fixing issues [S3]. Drift also raises the risk of outages and security vulnerabilities because resources no longer match the intended, compliant state [S2][S5]. Keeping environments consistent and up‑to‑date helps avoid these problems [S1][S3].",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/considerations/environments.md#1",
+      "title": "Environments",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/environments",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/considerations/landing-zone-operations.md#4",
+      "title": "Improve Azure landing zone operations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/landing-zone-operations",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#1",
+      "title": "Keep your Azure landing zone up to date",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/considerations/automation.md#1",
+      "title": "Automation",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/considerations/automation",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/management-operational-compliance.md#1",
+      "title": "Operational compliance considerations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-operational-compliance",
+      "current": true
+     }
+    ],
+    "cited": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/considerations/environments.md#1",
+       "title": "Environments",
+       "section": "Environments > Design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 6,
+       "vector_rank": 5,
+       "rerank_score": -7.528
+      },
+      {
+       "id": "A:ready/considerations/landing-zone-operations.md#4",
+       "title": "Improve Azure landing zone operations",
+       "section": "Improve landing zone operations > Prerequisite: Establish a management baseline > 2. Operational compliance",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 12,
+       "vector_rank": 16,
+       "rerank_score": -8.213
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/keep-azure-landing-zone-up-to-date.md#1",
+       "title": "Keep your Azure landing zone up to date",
+       "section": "Keep your Azure landing zone up to date > Why update your Azure landing zones?",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 10,
+       "vector_rank": 2,
+       "rerank_score": -8.306
+      },
+      {
+       "id": "A:ready/considerations/automation.md#1",
+       "title": "Automation",
+       "section": "Automation > Platform automation considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": null,
+       "rerank_score": -8.432
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/management-operational-compliance.md#1",
+       "title": "Operational compliance considerations",
+       "section": "Operational compliance considerations > Monitor for configuration drift",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 2,
+       "vector_rank": 1,
+       "rerank_score": -8.743
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -7.528,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "Configuration drift can lead to data loss, slower deployments, and outright failures [S1]. It creates technical debt that requires remediation and can increase the time spent fixing issues [S3]. Drift also raises the risk of outages and security vulnerabilities because resources no longer match the intended, compliant state [S2][S5]. Keeping environments consistent and up‑to‑date helps avoid these problems [S1][S3].",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 2561,
+     "completion_tokens": 221,
+     "latency_s": 3.697,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 3.809,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-107",
+   "answerable": true,
+   "answer": {
+    "question": "What are the operating modes for an ML managed vnet?",
+    "status": "answered",
+    "text": "The Azure Machine Learning managed virtual network can be configured in two operating modes:\n\n- **Allow internet outbound** – permits outbound traffic to internet resources such as public package repositories. [S1]  \n- **Allow only approved outbound** – restricts outbound traffic to the minimum required for the workspace, allowing access only to specific resources via service endpoints, service tags, or fully qualified domain names. [S1]",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#1",
+      "title": "Machine learning enterprise security",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/ai-machine-learning-enterprise-security",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/brownfield-considerations.md#4",
+      "title": "Brownfield landing zone considerations",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/brownfield-considerations",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/azure-best-practices/virtual-wan-network-topology.md#1",
+      "title": "Virtual WAN network topology",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/virtual-wan-network-topology",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+      "title": "Private Link and DNS integration at scale",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/private-link-and-dns-integration-at-scale",
+      "current": true
+     }
+    ],
+    "cited": [
+     1
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/azure-best-practices/ai-machine-learning-enterprise-security.md#1",
+       "title": "Machine learning enterprise security",
+       "section": "Azure Machine Learning best practices for enterprise security > Recommended network security architecture (managed network)",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 1,
+       "vector_rank": 1,
+       "rerank_score": -2.952
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#2",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Private Link and DNS integration in hub and spoke network architectures",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": null,
+       "rerank_score": -6.136
+      },
+      {
+       "id": "A:ready/landing-zone/brownfield-considerations.md#4",
+       "title": "Brownfield landing zone considerations",
+       "section": "Brownfield landing zone considerations > Networking",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 9,
+       "vector_rank": null,
+       "rerank_score": -6.324
+      },
+      {
+       "id": "A:ready/azure-best-practices/virtual-wan-network-topology.md#1",
+       "title": "Virtual WAN network topology",
+       "section": "Virtual WAN network topology > Virtual WAN network design considerations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 7,
+       "rerank_score": -6.665
+      },
+      {
+       "id": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#0",
+       "title": "Private Link and DNS integration at scale",
+       "section": "Private Link and DNS integration at scale > Introduction",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 10,
+       "vector_rank": null,
+       "rerank_score": -7.342
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -2.952,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "The Azure Machine Learning managed virtual network can be configured in two operating modes:\n\n- **Allow internet outbound** – permits outbound traffic to internet resources such as public package repositories. [S1]  \n- **Allow only approved outbound** – restricts outbound traffic to the minimum required for the workspace, allowing access only to specific resources via service endpoints, service tags, or fully qualified domain names. [S1]",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1946,
+     "completion_tokens": 169,
+     "latency_s": 2.541,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 2.66,
+    "trace_id": null
+   }
+  },
+  {
+   "id": "n-118",
+   "answerable": true,
+   "answer": {
+    "question": "where do I add the confidential management groups?",
+    "status": "answered",
+    "text": "Add the confidential management groups as child groups under the **Landing Zones** management group in your hierarchy. For example, the sovereign landing zone places the *Confidential corp* and *Confidential online* groups directly beneath the **Landing zones** management group【S3】.",
+    "reason": "ok",
+    "sources": [
+     {
+      "n": 1,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#6",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 2,
+      "id": "A:ready/landing-zone/tailoring-alz.md#5",
+      "title": "Tailor the Azure landing zone architecture",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/tailoring-alz",
+      "current": true
+     },
+     {
+      "n": 3,
+      "id": "A:ready/landing-zone/sovereign-landing-zone.md#4",
+      "title": "Sovereignty considerations for Azure landing zones",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/sovereign-landing-zone",
+      "current": true
+     },
+     {
+      "n": 4,
+      "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+      "title": "Management groups",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+      "current": true
+     },
+     {
+      "n": 5,
+      "id": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#8",
+      "title": "Landing zone identity and access management",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/design-area/identity-access-landing-zones",
+      "current": true
+     }
+    ],
+    "cited": [
+     3
+    ],
+    "retrieval": {
+     "candidates": 5,
+     "reranked": true,
+     "hits": [
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#6",
+       "title": "Management groups",
+       "section": "Management groups > Management groups in the Azure landing zone accelerator and ALZ-Bicep repository",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 8,
+       "vector_rank": 6,
+       "rerank_score": -0.044
+      },
+      {
+       "id": "A:ready/landing-zone/tailoring-alz.md#5",
+       "title": "Tailor the Azure landing zone architecture",
+       "section": "Tailor the Azure landing zone architecture to meet requirements > Scenarios where tailoring might be required > Tailor application landing zone archetypes",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 4,
+       "vector_rank": null,
+       "rerank_score": -0.431
+      },
+      {
+       "id": "A:ready/landing-zone/sovereign-landing-zone.md#4",
+       "title": "Sovereignty considerations for Azure landing zones",
+       "section": "Sovereignty considerations for Azure landing zones > Sovereign landing zone design areas > Resource organization",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 3,
+       "vector_rank": null,
+       "rerank_score": -0.717
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+       "title": "Management groups",
+       "section": "Management groups > Management group recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": null,
+       "vector_rank": 1,
+       "rerank_score": -3.829
+      },
+      {
+       "id": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#8",
+       "title": "Landing zone identity and access management",
+       "section": "Landing zone identity and access management > Design recommendations > General recommendations",
+       "snapshot": "A",
+       "current": true,
+       "keyword_rank": 17,
+       "vector_rank": 3,
+       "rerank_score": -3.859
+      }
+     ],
+     "notes": [],
+     "gate": {
+      "top_score": -0.044,
+      "threshold": 0.0,
+      "second_look": "answer_v3"
+     }
+    },
+    "generator": {
+     "text": "Add the confidential management groups as child groups under the **Landing Zones** management group in your hierarchy. For example, the sovereign landing zone places the *Confidential corp* and *Confidential online* groups directly beneath the **Landing zones** management group【S3】.",
+     "model": "@cf/openai/gpt-oss-120b",
+     "prompt_tokens": 1814,
+     "completion_tokens": 183,
+     "latency_s": 2.83,
+     "cached": false,
+     "served_by": "cloudflare:@cf/openai/gpt-oss-120b"
+    },
+    "config": "686962acc154",
+    "latency_s": 3.153,
+    "trace_id": null
+   }
+  }
+ ]
+}

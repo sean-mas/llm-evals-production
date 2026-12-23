@@ -168,7 +168,11 @@
     "latency_s": 0.788,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states managing/securing internal line-of-business apps."
+   ]
   },
   {
    "id": "t-02",
@@ -292,7 +296,48 @@
     "latency_s": 8.866,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states padding makes names easier to read and sort."
+   ],
+   "claims": [
+    {
+     "text": "Zero-padding makes resource names easier to read and sort when tracked in inventory systems such as a CMDB, IT-asset-management or accounting tools.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The padded numbers align with the interfaces those systems use for managing assets.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Zero-padding provides a consistent approach to inventory numbering across a large portfolio of resources.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "In infrastructure-as-code scenarios, padding can require extra script logic to strip or convert the numbers.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This extra logic can slow development and execution.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-03",
@@ -416,7 +461,41 @@
     "latency_s": 14.023,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer confirms padding complicates IaC workflows iterating on numbers."
+   ],
+   "claims": [
+    {
+     "text": "Using padded numbers can complicate infrastructure-as-code workflows because scripts that iterate over resources often expect non-padded numeric identifiers.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scripts must strip the padding and convert it back to a real number.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This process adds development effort.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "This process can slow execution time.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-04",
@@ -540,7 +619,11 @@
     "latency_s": 15.95,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "C",
+   "reasons": [
+    "Answer places Bastion in hub, reference says single spoke."
+   ]
   },
   {
    "id": "t-05",
@@ -664,7 +747,11 @@
     "latency_s": 12.767,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states machines can be preempted when higher priority workloads need resources."
+   ]
   },
   {
    "id": "t-06",
@@ -789,7 +876,41 @@
     "latency_s": 11.04,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states engineer builds pipelines, sets up drift monitoring and retraining workflows."
+   ],
+   "claims": [
+    {
+     "text": "A machine-learning engineer builds and operates robust ML pipelines, sets up drift monitoring and retraining workflows, and creates monitoring dashboards",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "They are responsible for industrializing ML solutions, taking models from development through to production",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The engineer collaborates closely with data engineers, architects, security, and operations to ensure required controls are in place",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "As a technical specialist, they perform end-to-end experimentation and support the broader data-science team",
+     "sources": [
+      "S3"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-07",
@@ -913,7 +1034,11 @@
     "latency_s": 10.965,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states the agreement does not expire."
+   ]
   },
   {
    "id": "t-08",
@@ -1163,7 +1288,11 @@
     "latency_s": 10.07,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer specifies use for those planning to manage environment through Azure portal."
+   ]
   },
   {
    "id": "t-10",
@@ -1288,7 +1417,11 @@
     "latency_s": 10.236,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly states tenant scope permission."
+   ]
   },
   {
    "id": "t-11",
@@ -1413,7 +1546,12 @@
     "latency_s": 12.072,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "PP",
+   "reasons": [
+    "Answer states it avoids affecting application teams.",
+    "Answer states compliance of subscriptions can be assessed."
+   ]
   },
   {
    "id": "t-12",
@@ -1537,7 +1675,20 @@
     "latency_s": 9.948,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer identifies adding destination region as first step."
+   ],
+   "claims": [
+    {
+     "text": "Adding the destination region as an additional region to your landing zone is the first step before deploying any regional components or migrating workloads.",
+     "sources": [
+      "S4"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-13",
@@ -1661,7 +1812,12 @@
     "latency_s": 10.989,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "PP",
+   "reasons": [
+    "Answer specifies Basic access level is sufficient.",
+    "Answer specifies Contributor security group membership."
+   ]
   },
   {
    "id": "t-14",
@@ -1786,7 +1942,11 @@
     "latency_s": 11.02,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "M",
+   "reasons": [
+    "Answer describes design principles, not specific behaviors."
+   ]
   },
   {
    "id": "t-15",
@@ -1911,7 +2071,11 @@
     "latency_s": 19.166,
     "trace_id": null
    },
-   "page_found": false
+   "page_found": false,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly mentions using Azure Governance Visualizer and TenantSummary."
+   ]
   },
   {
    "id": "t-16",
@@ -2037,7 +2201,11 @@
     "latency_s": 13.039,
     "trace_id": null
    },
-   "page_found": false
+   "page_found": false,
+   "codes": "P",
+   "reasons": [
+    "Answer states Identity subscription in platform management group."
+   ]
   },
   {
    "id": "t-17",
@@ -2283,7 +2451,20 @@
     "latency_s": 12.897,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states one action group for each subscription."
+   ],
+   "claims": [
+    {
+     "text": "At minimum, you should create one action group for each subscription in your landing zone",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-19",
@@ -2407,7 +2588,20 @@
     "latency_s": 13.017,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly includes email notification channel."
+   ],
+   "claims": [
+    {
+     "text": "The minimum required for alert notifications is to include an email notification channel in an action group for each subscription",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-20",
@@ -2532,7 +2726,11 @@
     "latency_s": 15.45,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer lists Azure DevOps Services and GitHub."
+   ]
   },
   {
    "id": "t-21",
@@ -2656,7 +2854,27 @@
     "latency_s": 20.887,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states single canary is sufficient due to identical deployments."
+   ],
+   "claims": [
+    {
+     "text": "A single canary deployment is usually sufficient for an MSP that uses a deployment-stamps pattern across many similar Microsoft Entra tenants.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Each landing-zone deployment is essentially identical in this pattern.",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-22",
@@ -2781,7 +2999,11 @@
     "latency_s": 7.945,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer mentions identity resources aligning with identity and access management."
+   ]
   },
   {
    "id": "t-23",
@@ -2905,7 +3127,27 @@
     "latency_s": 16.751,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer lists the exact services mentioned."
+   ],
+   "claims": [
+    {
+     "text": "Store the tenant-mapping table in a data service such as Azure Cosmos DB or Azure Table storage",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The pipeline can read it during execution",
+     "sources": [
+      "S1"
+     ],
+     "supported": true
+    }
+   ]
   },
   {
    "id": "t-24",
@@ -3029,7 +3271,12 @@
     "latency_s": 14.069,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "PP",
+   "reasons": [
+    "Answer states Entra roles grant rights to tenant-wide services.",
+    "Answer states Azure RBAC roles grant permissions on Azure resources."
+   ]
   },
   {
    "id": "t-25",
@@ -3153,7 +3400,12 @@
     "latency_s": 14.206,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "MM",
+   "reasons": [
+    "Answer mentions administrators but does not name the Owner role.",
+    "Answer mentions administrators but does not name the User Access Administrator role."
+   ]
   },
   {
    "id": "t-26",
@@ -3277,7 +3529,11 @@
     "latency_s": 10.96,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "C",
+   "reasons": [
+    "Answer describes adding a region, not deploying the accelerator in parallel."
+   ]
   },
   {
    "id": "t-27",
@@ -3401,7 +3657,11 @@
     "latency_s": 9.856,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "answer explicitly states it is free"
+   ]
   },
   {
    "id": "t-28",
@@ -3526,7 +3786,12 @@
     "latency_s": 12.054,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "PP",
+   "reasons": [
+    "answer lists reliability as a category",
+    "answer lists security as a category"
+   ]
   },
   {
    "id": "t-29",
@@ -3775,7 +4040,11 @@
     "latency_s": 16.834,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "answer mentions Azure Service Health alerts"
+   ]
   },
   {
    "id": "t-31",
@@ -3899,7 +4168,11 @@
     "latency_s": 5.149,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "answer matches blocklist and closure condition"
+   ]
   },
   {
    "id": "t-32",
@@ -4024,7 +4297,11 @@
     "latency_s": 4.188,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer confirms no workload deployment, only supporting resources."
+   ]
   },
   {
    "id": "t-33",
@@ -4149,7 +4426,11 @@
     "latency_s": 7.332,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer describes single workspace deployment to one environment."
+   ]
   },
   {
    "id": "t-34",
@@ -4274,7 +4555,12 @@
     "latency_s": 3.46,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "PP",
+   "reasons": [
+    "Answer explicitly lists PCI, ISO, and SOC compliance checks.",
+    "Answer explicitly mentions reviewing SLAs for availability."
+   ]
   },
   {
    "id": "t-35",
@@ -4399,7 +4685,11 @@
     "latency_s": 5.56,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states hub is bound to subscription limits like peerings."
+   ]
   },
   {
    "id": "t-36",
@@ -4524,7 +4814,11 @@
     "latency_s": 5.98,
     "trace_id": null
    },
-   "page_found": false
+   "page_found": false,
+   "codes": "P",
+   "reasons": [
+    "Answer confirms inheritance from higher levels."
+   ]
   },
   {
    "id": "t-37",
@@ -4770,7 +5064,11 @@
     "latency_s": 3.168,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly names centralized operations team."
+   ]
   },
   {
    "id": "t-39",
@@ -4894,7 +5192,11 @@
     "latency_s": 1.988,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states parameters cannot be deleted."
+   ]
   },
   {
    "id": "t-40",
@@ -5019,7 +5321,11 @@
     "latency_s": 2.675,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "M",
+   "reasons": [
+    "Answer mentions extension but omits client."
+   ]
   },
   {
    "id": "t-41",
@@ -5143,7 +5449,11 @@
     "latency_s": 3.435,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer identifies account administrator as payer."
+   ]
   },
   {
    "id": "t-42",
@@ -5268,7 +5578,11 @@
     "latency_s": 3.076,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly lists Pay-As-You-Go Dev/Test."
+   ]
   },
   {
    "id": "t-43",
@@ -5392,7 +5706,11 @@
     "latency_s": 4.015,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer confirms connection to mirror/TAP for ICS/SCADA."
+   ]
   },
   {
    "id": "t-44",
@@ -5517,7 +5835,11 @@
     "latency_s": 4.885,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states RBAC is recommended for data plane."
+   ]
   },
   {
    "id": "t-45",
@@ -5642,7 +5964,11 @@
     "latency_s": 8.746,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly enables soft delete and purge protection."
+   ]
   },
   {
    "id": "t-46",
@@ -5766,7 +6092,11 @@
     "latency_s": 7.721,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states metrics are well-suited for alerts and quick detection."
+   ]
   },
   {
    "id": "t-47",
@@ -5890,7 +6220,11 @@
     "latency_s": 4.601,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer confirms it is not too late and suggests adoption."
+   ]
   },
   {
    "id": "t-48",
@@ -6014,7 +6348,11 @@
     "latency_s": 2.895,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states it may not integrate well with third-party tools."
+   ]
   },
   {
    "id": "t-49",
@@ -6139,7 +6477,11 @@
     "latency_s": 9.908,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "C",
+   "reasons": [
+    "Answer cites cloud governance, not finance/management/app teams"
+   ]
   },
   {
    "id": "t-50",
@@ -6263,7 +6605,11 @@
     "latency_s": 6.133,
     "trace_id": null
    },
-   "page_found": false
+   "page_found": false,
+   "codes": "P",
+   "reasons": [
+    "Answer states VNet cannot span multiple subscriptions"
+   ]
   },
   {
    "id": "t-51",
@@ -6389,7 +6735,11 @@
     "latency_s": 7.859,
     "trace_id": null
    },
-   "page_found": false
+   "page_found": false,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly recommends VNet peering for linking"
+   ]
   },
   {
    "id": "t-52",
@@ -6513,7 +6863,11 @@
     "latency_s": 3.119,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer lists batch jobs and dev/test as suitable"
+   ]
   },
   {
    "id": "t-53",
@@ -6637,7 +6991,11 @@
     "latency_s": 3.394,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer identifies Classification as the tag type."
+   ]
   },
   {
    "id": "t-54",
@@ -6761,7 +7119,11 @@
     "latency_s": 7.97,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly enforces DLP and access controls for BYOD."
+   ]
   },
   {
    "id": "t-55",
@@ -6885,7 +7247,11 @@
     "latency_s": 4.187,
     "trace_id": null
    },
-   "page_found": false
+   "page_found": false,
+   "codes": "P",
+   "reasons": [
+    "Answer mandates separate service principals for test and prod."
+   ]
   },
   {
    "id": "t-56",
@@ -7009,7 +7375,11 @@
     "latency_s": 3.322,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer describes using pre-deployment checks to preview changes."
+   ]
   },
   {
    "id": "t-57",
@@ -7134,7 +7504,11 @@
     "latency_s": 8.458,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer explicitly lists RTO and RPO requirements."
+   ]
   },
   {
    "id": "t-58",
@@ -7258,7 +7632,11 @@
     "latency_s": 4.575,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states no native VPN or ExpressRoute connectivity."
+   ]
   },
   {
    "id": "t-59",
@@ -7384,7 +7762,11 @@
     "latency_s": 2.915,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer states Microsoft handles maintenance and upgrades."
+   ]
   },
   {
    "id": "t-60",
@@ -7509,7 +7891,11 @@
     "latency_s": 5.307,
     "trace_id": null
    },
-   "page_found": true
+   "page_found": true,
+   "codes": "P",
+   "reasons": [
+    "Answer cites security guardrails and hardware/tool control."
+   ]
   },
   {
    "id": "tx-01",

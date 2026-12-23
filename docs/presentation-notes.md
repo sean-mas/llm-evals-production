@@ -34,10 +34,16 @@ I used two real versions of the documentation. With both in the search index, mo
 
 Writing predictions down stops me from explaining results after the fact. I expected cheaper search to be blocked, and it held up better than I thought. I expected a different grader to be more generous, and the averages did not move, although individual verdicts did. The cheaper model result comes from an earlier comparison, so that prediction was partly informed.
 
-## 9 · I rejected my own improvement
+## 9 · My launch questions were too tidy
 
-I wrote a new prompt to improve answers about changed documentation. The gain was small and uncertain, and other answers got slightly worse. My launch rules alone would have allowed it. For an optional change I asked for more: a clear gain and no losses. That stricter rule came later and I say so in the results.
+A wrong refusal means the assistant says “not in the docs” when the answer is there. My launch questions were well written, so this looked like a small problem. Then I tested short, casual questions, the way busy people type. The assistant refused about a third of them. The lesson: test questions should sound like real users.
 
-## 10 · What this does and does not show
+## 10 · I tried two fixes and shipped neither
 
-Traffic is simulated and there are no real users. The grader check is small. A later audit found [three wrong reference answers](results.md#reference-quality-audit) that I had approved. Removing them did not change the decision to keep the original prompt. Next I would label more bad answers and use the meaning-based scorer for the cheaper model too.
+Before running anything I wrote down my limit: a fix may answer at most one more off-topic question than before. Fix one let weaker search results through. Fix two gave those cases to the model with a stricter prompt. Both answered far more real questions. Both also started answering things they should refuse. Asked when our Microsoft contract runs out, the second fix answered with general guidance about a different agreement. A confident wrong answer is worse than a refusal, so I kept the old version.
+
+If someone asks whether the limit was too strict: maybe. That is a product decision, and I would change it before the next test, never after seeing the result.
+
+## 11 · What I can’t claim yet
+
+Three honest gaps. Traffic is simulated. My labels contain only three bad answers, so the grader check is thin. And the wrong refusals are measured but not fixed. My next try would add a separate step that asks “is this about our documentation at all?” before answering, tested on new questions. I also rejected an earlier prompt change, and an audit found [three wrong reference answers](results.md#reference-quality-audit) I had approved. Both are in the results.

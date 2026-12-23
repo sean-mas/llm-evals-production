@@ -55,3 +55,11 @@ Status: committed before any search or model run on the fresh questions.
 **Proof.** [60 answerable and 38 off-topic questions](../../data/dev/refusal-fresh.json), written by a separate Claude agent that saw only documentation passages, not this fix. Two of its 40 off-topic questions repeated tuning questions and were removed before any run. Run once.
 
 **Passing.** The same five checks as attempt 1, unchanged, with the fresh set in place of the unseen test. If any fails, the assistant stays as it is and the result is published anyway. There is no third attempt on these questions.
+
+# Attempt 2 result: rejected
+
+Check 3 failed again. The second look answered nearly every real question, but it answered 6 of 38 off-topic questions where the assistant had answered none. At least 80% were still refused, so the launch minimum alone would have allowed it. The stricter limit of one more did not.
+
+The launch questions were answered before this result was reviewed. Fact coverage and claim support were not graded, because the free daily grader quota ran out and no score could turn a failed check into a pass. The assistant stays as it is. A third attempt needs new questions and its own rule.
+
+The order of rule, choice and test is visible in the commits of the pull request that added this file.

@@ -113,6 +113,7 @@ def grade_facts(cases, answers):
 
 
 def grade_claims(cases, answers):
+    """Claim verdicts one at a time, so a quota stop keeps what is already graded."""
     import yaml
 
     from llm_evals import grader, llm
@@ -121,7 +122,6 @@ def grade_claims(cases, answers):
     cfg = yaml.safe_load((ROOT / "config/evals.yaml").read_text())["judge"]
     prompt = (ROOT / "prompts/judge_v1.md").read_text()
     chunks = {c.id: c.text for c in chunk_snapshot("A")}
-    out = {}
     for c in cases:
         a = answers[c["id"]]
         example = {
@@ -131,9 +131,7 @@ def grade_claims(cases, answers):
             "citations": {f"S{s['n']}": chunks[s["id"]] for s in a["sources"] if s["n"] in a["cited"]},
             "status": a["status"],
         }
-        out[c["id"]] = grader.judge_example(c["id"], example, cfg, prompt, llm)
-        print("claims", c["id"], flush=True)
-    return out
+        yield c["id"], grader.judge_example(c["id"], example, cfg, prompt, llm)["claims"]
 
 
 def grade(run, cases, path, t):
@@ -141,15 +139,13 @@ def grade(run, cases, path, t):
     rows = {r["id"]: r for r in run["rows"]}
     answers = {k: r["answer"] for k, r in rows.items()}
     todo = [c for c in cases if c["answerable"] and delivered(rows[c["id"]], t)]
-    facts = grade_facts(todo, answers)
-    claims = grade_claims([c for c in todo if not delivered(rows[c["id"]], 0.0)], answers)
-    for r in run["rows"]:
-        if r["id"] in facts:
-            r["codes"], r["reasons"] = facts[r["id"]]["codes"], facts[r["id"]]["reasons"]
-        if r["id"] in claims:
-            r["claims"] = claims[r["id"]]["claims"]
-    run["graded"] = True
+    for qid, facts in grade_facts(todo, answers).items():
+        rows[qid]["codes"], rows[qid]["reasons"] = facts["codes"], facts["reasons"]
     baseline.write(path, run)
+    for qid, claims in grade_claims([c for c in todo if not delivered(rows[c["id"]], 0.0)], answers):
+        rows[qid]["claims"] = claims
+        baseline.write(path, run)
+        print("claims", qid, flush=True)
 
 
 def test():
@@ -166,6 +162,15 @@ def score(row, facts, t):
     return row["codes"].count("P") / len(facts) if delivered(row, t) else 0.0
 
 
+def ungraded(rows, t):
+    """Answers that still need a fact grade, and newly released answers that still need a claim grade."""
+    shown = [r for r in rows if r["answerable"] and delivered(r, t)]
+    return (
+        sum("codes" not in r for r in shown),
+        sum("claims" not in r for r in shown if not delivered(r, 0.0)),
+    )
+
+
 def support(rows):
     claims = [c for r in rows for c in r.get("claims", [])]
     return {"supported": sum(c["supported"] for c in claims), "claims": len(claims)}
@@ -176,6 +181,7 @@ def unseen_result(name, t):
     if run["fixture_sha256"] != fact_eval.sha(FIXTURES[name]) or {r["id"] for r in run["rows"]} != set(cases):
         raise ValueError("Answers must cover the committed questions")
     ans = [r for r in run["rows"] if r["answerable"]]
+    facts_open, claims_open = ungraded(ans, t)
     off = [r for r in run["rows"] if not r["answerable"]]
 
     def side(fn):
@@ -183,9 +189,11 @@ def unseen_result(name, t):
 
     return {
         "answered": scenario.paired_gate(*side(delivered), floor=0.0),
-        "coverage": scenario.paired_gate(
-            *side(lambda r, x: score(r, cases[r["id"]]["key_facts"], x)), floor=0.0
-        ),
+        "coverage": None
+        if facts_open
+        else scenario.paired_gate(*side(lambda r, x: score(r, cases[r["id"]]["key_facts"], x)), floor=0.0),
+        "facts_ungraded": facts_open,
+        "claims_ungraded": claims_open,
         "off_topic": {
             "n": len(off),
             "before": sum(delivered(r, 0.0) for r in off),
@@ -234,6 +242,18 @@ def launch_result():
     }
 
 
+def launch_answers():
+    """What the second look did to the launch questions the threshold had stopped, before any grading."""
+    rows = read(run_path("launch"))["rows"]
+    real, off = [r for r in rows if r["answerable"]], [r for r in rows if not r["answerable"]]
+    return {
+        "real_stopped": len(real),
+        "real_now_answered": sum(r["answer"]["status"] == "answered" for r in real),
+        "off_topic_stopped": len(off),
+        "off_topic_now_answered": sum(r["answer"]["status"] == "answered" for r in off),
+    }
+
+
 def rate(claims):
     return claims["supported"] / claims["claims"] if claims["claims"] else 0.0
 
@@ -245,15 +265,22 @@ def refused(off):
 def unseen_checks(r):
     return {
         "fewer_wrong_refusals": r["answered"]["interval95"][0] > 0,
-        "more_facts_covered": r["coverage"]["interval95"][0] > 0,
+        "more_facts_covered": None if r["facts_ungraded"] else r["coverage"]["interval95"][0] > 0,
         "off_topic_still_refused": r["off_topic"]["after"] <= r["off_topic"]["before"] + 1
         and refused(r["off_topic"]) >= 0.80,
-        "new_answers_supported": rate(r["new_claims"]) >= 0.85,
+        "new_answers_supported": None if r["claims_ungraded"] else rate(r["new_claims"]) >= 0.85,
     }
 
 
 def launch_holds(r):
     return r["coverage"]["change"] >= 0 and refused(r["off_topic"]) >= 0.80 and rate(r["claims"]) >= 0.85
+
+
+def decide(checks):
+    """One failed check rejects. A check that was never measured cannot approve anything."""
+    if False in checks.values():
+        return "reject"
+    return "pending" if None in checks.values() else "adopt"
 
 
 def report():
@@ -269,19 +296,16 @@ def report():
         if choose(sweep(tuned["rows"])) != tuned["chosen"]:
             raise ValueError("The chosen setting does not follow from the tuning answers")
         part = result[key] = {"sweep": tuned["sweep"], "chosen": tuned["chosen"]}
-        if run_path(name).exists() and read(run_path(name)).get("graded"):
+        if run_path(name).exists():
             part["unseen"] = unseen_result(name, threshold(tuning))
             part["checks"] = unseen_checks(part["unseen"])
-            if (
-                key == "second_look"
-                and run_path("launch").exists()
-                and read(run_path("launch")).get("graded")
-            ):
-                part["launch"] = launch_result()
-                part["checks"]["launch_set_holds"] = launch_holds(part["launch"])
-            passed = all(part["checks"].values())
-            complete = "launch_set_holds" in part["checks"]
-            part["decision"] = "reject" if not passed else "adopt" if complete else "launch check missing"
+            part["checks"]["launch_set_holds"] = None
+            if key == "second_look" and run_path("launch").exists():
+                part["launch_answers"] = launch_answers()
+                if not any(ungraded(read(run_path("launch"))["rows"], threshold(tuning))):
+                    part["launch"] = launch_result()
+                    part["checks"]["launch_set_holds"] = launch_holds(part["launch"])
+            part["decision"] = decide(part["checks"])
     baseline.write(REPORT, result)
     return result
 

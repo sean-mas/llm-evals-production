@@ -53,7 +53,28 @@ I labelled 20 answers without seeing the automatic scores, then compared. Agreem
 
 The bad answers it let through are the number to watch. With only 3 bad answers in the sample, this is a minimum check. More labelled failures would make it stronger. My [AI judges study](https://github.com/sean-mas/llm-judge-reliability) shows how misleading raw agreement can be on harder material.
 
-## Follow-up · Keep the baseline
+## Fixing wrong refusals
+
+The assistant refused 12 of 150 answerable launch questions. On fresh, casually worded questions it refused 20 of 60. The launch questions were tidier than real ones and hid most of the problem.
+
+I wrote the [rule](adlc/refusal-fix.md) first, tuned on practice questions and tested each fix once on questions it had not been tuned on. A fix could answer at most one more off-topic question than before.
+
+| Fix | Real questions answered | Off-topic wrongly answered | Decision |
+|---|---:|---:|---|
+| Looser threshold | 34 → 56 of 60 | 1 → 5 of 30 | Reject |
+| Second look | 40 → 59 of 60 | 0 → 6 of 38 | Reject |
+
+**Looser threshold** lets weaker search results through to the model. Fact coverage rose from 48% to 83%. **Second look** keeps the threshold and sends weak results to the model with a stricter prompt. The two test sets differ, so compare each fix with its own starting point.
+
+The second look still answered a question about this company’s own contract with general guidance. That is the kind of confident wrong answer the check exists to stop.
+
+On the launch set, the second look answered 8 of 9 stopped questions and 0 of 23 stopped off-topic ones. With the launch set alone, I would have missed the side effect.
+
+Not measured: fact coverage and claim support for the second look, and part of the claim support for the looser threshold. The free daily grader quota ran out. Both fixes had already failed a required check, so those scores could not change either decision. The questions were written by Claude and not reviewed by me.
+
+[Decision record](../reports/runs/m8-refusal-decision.json)
+
+## Follow-up · New prompt for changed documents, rejected
 
 The guarded prompt was evaluated on the same 180 questions with fixed retrieval. It kept baseline refusals and reused baseline answers when a proposed replacement failed validation.
 
@@ -92,5 +113,6 @@ Excluding these cases on both sides leaves 27 changed questions. Baseline covera
 - [Untouched confirmation](../reports/runs/fact-v2-unseen.json)
 - [Incident measurements](../reports/runs/m5-scenario.json)
 - [Meaning-based rescore after the document refresh](../reports/runs/m5-knowledge-facts.json)
+- [Wrong-refusal fixes](../reports/runs/m8-refusal-decision.json)
 - [Fault drill](../reports/runs/m4-fault-drill.json)
 - [Evidently measurements](../reports/runs/m5-evidently.json)

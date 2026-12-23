@@ -34,6 +34,7 @@ Precedence: the owner's words in the current session > this file > `~/.claude/CL
 | M5 generate the Evidently drift report | `uv run --extra monitoring evals scenario-replay --evidently` |
 | M5 import synthetic traces into local Langfuse | `uv run evals scenario-replay --trace` |
 | Compare candidate version-aware answers | `uv run evals version-compare STEP` |
+| M8 wrong-refusal fixes, steps `practice`, `test`, `second_tune`, `fresh`, `launch`; `report` rebuilds both decisions offline | `uv run evals refusal-fix STEP` |
 | M3 launch decision from recorded results | `uv run evals launch-decision` |
 | M3 resumable full launch baseline | `uv run evals baseline-launch` |
 | M3 standalone review, copy verdicts into chat | `uv run evals answer-review` |
@@ -96,3 +97,4 @@ Conventions: `checkout@v6`, `setup-uv@v7` with uv 0.13.5, `permissions` and `tim
 - M4 and M5 replay evidence is recorded. Use `docs/runbook.md` to reproduce it and `docs/results.md` for current results.
 - W2 is rescored by meaning (`m5-knowledge-facts.json`). W4 still uses exact phrases.
 - The version-aware prompt comparison retains the baseline. The paired fact comparison and changed-document claim audit are complete. The overall candidate claim audit is complete.
+- M8 wrong refusals: two fixes tested on unseen questions and rejected by the rule in `docs/adlc/refusal-fix.md`. Production is unchanged. `gate.second_look` exists in the code and is off.
