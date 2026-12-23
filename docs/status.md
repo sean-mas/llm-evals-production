@@ -11,9 +11,11 @@ The completed baseline, six incident exercises and presentation are complete. Th
 | M5 · Drift and release checks | Complete | A launch check plus five simulated changes, local traces, Evidently traffic comparison, and the paired release workflow. The [incident results](results.md) distinguish replay and actual experiments. |
 | M6 · Portfolio packaging | Ready | [Presentation](presentation.pdf), [speaker notes](presentation-notes.md), [runbook](runbook.md), and a clean, keyless checkout verification. |
 | Follow-up · Changed-document answers | Baseline retained | All 180 responses and 150 fact grades completed. Standard coverage and changed-document claim support fell. The overall claim audit is complete across all 138 delivered answers. |
+| M8 · Wrong refusals | Two fixes rejected | Both answered more real questions and too many off-topic ones on unseen questions. See the [rule](adlc/refusal-fix.md) and [results](results.md#fixing-wrong-refusals). |
 
 ## What remains
 
+- Fix wrong refusals on short, casual questions with a new approach, new questions and a new rule.
 - Resolve the remaining version-sensitive errors. A source-selection or reference issue can remain even when the answer prompt improves.
 - A public portfolio listing or live deployment would be a separate decision. Current traces and traffic are local or simulated.
 

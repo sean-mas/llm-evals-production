@@ -1,0 +1,764 @@
+{
+ "purpose": "Unseen test set: run once, after the threshold is chosen. Short, casually worded questions written by Claude from randomly drawn snapshot A passages that no launch question uses. Written before any search or model run on them. Not reviewed by the owner.",
+ "snapshot": "A",
+ "questions": [
+  {
+   "id": "t-01",
+   "question": "What's the corp group for?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/network-topology-and-connectivity.md#3",
+   "key_facts": [
+    "managing and securing internal resources such as line-of-business applications"
+   ],
+   "reference_answer": "Managing and securing internal resources such as line-of-business applications."
+  },
+  {
+   "id": "t-02",
+   "question": "why zero-pad resource names?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-naming.md#7",
+   "key_facts": [
+    "padding improves readability and sorting of assets"
+   ],
+   "reference_answer": "Padding improves readability and sorting of assets."
+  },
+  {
+   "id": "t-03",
+   "question": "any downside to padded numbers?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-naming.md#7",
+   "key_facts": [
+    "padding can be a problem in infrastructure-as-code approaches that iterate on non-padded numbers"
+   ],
+   "reference_answer": "Padding can be a problem in infrastructure-as-code approaches that iterate on non-padded numbers."
+  },
+  {
+   "id": "t-04",
+   "question": "do we need a bastion in every spoke?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#3",
+   "key_facts": [
+    "a centralized Azure Bastion instance in a single spoke can be used in Virtual WAN"
+   ],
+   "reference_answer": "A centralized Azure Bastion instance in a single spoke can be used in Virtual WAN."
+  },
+  {
+   "id": "t-05",
+   "question": "catch with low priority compute?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/optimize-ai-machine-learning-cost.md#11",
+   "key_facts": [
+    "the machines can be preempted when higher priority demand comes in"
+   ],
+   "reference_answer": "The machines can be preempted when higher priority demand comes in."
+  },
+  {
+   "id": "t-06",
+   "question": "what does an ML engineer do?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#21",
+   "key_facts": [
+    "creates and runs machine learning pipelines, drift monitoring and retraining workflows"
+   ],
+   "reference_answer": "Creates and runs machine learning pipelines, drift monitoring and retraining workflows."
+  },
+  {
+   "id": "t-07",
+   "question": "does the customer agreement expire?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#0",
+   "key_facts": [
+    "the agreement does not expire"
+   ],
+   "reference_answer": "The agreement does not expire."
+  },
+  {
+   "id": "t-08",
+   "question": "What makes up the MCA hierarchy?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/azure-billing-microsoft-customer-agreement.md#0",
+   "key_facts": [
+    "billing profiles",
+    "invoice sections",
+    "subscriptions"
+   ],
+   "reference_answer": "Billing profiles. Invoice sections. Subscriptions."
+  },
+  {
+   "id": "t-09",
+   "question": "who should use the portal accelerator?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/index.md#5",
+   "key_facts": [
+    "organizations that plan to manage their environment with the Azure portal"
+   ],
+   "reference_answer": "Organizations that plan to manage their environment with the Azure portal."
+  },
+  {
+   "id": "t-10",
+   "question": "what permission do I need to deploy the accelerator?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/index.md#5",
+   "key_facts": [
+    "permission to create resources at the tenant (/) scope"
+   ],
+   "reference_answer": "Permission to create resources at the tenant (/) scope."
+  },
+  {
+   "id": "t-11",
+   "question": "why start policies in audit only?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/align-approach-duplicate-brownfield-audit-only.md#0",
+   "key_facts": [
+    "it avoids affecting the application teams",
+    "compliance of the subscriptions can be assessed"
+   ],
+   "reference_answer": "It avoids affecting the application teams. Compliance of the subscriptions can be assessed."
+  },
+  {
+   "id": "t-12",
+   "question": "we're moving regions, what comes first?",
+   "answerable": true,
+   "source": "A:ready/considerations/regions.md#10",
+   "key_facts": [
+    "add the destination region to the landing zone"
+   ],
+   "reference_answer": "Add the destination region to the landing zone."
+  },
+  {
+   "id": "t-13",
+   "question": "what devops access level is enough for platform people?",
+   "answerable": true,
+   "source": "A:ready/considerations/security-considerations-tools.md#3",
+   "key_facts": [
+    "the Basic access level",
+    "the Contributor default security group"
+   ],
+   "reference_answer": "The Basic access level. The Contributor default security group."
+  },
+  {
+   "id": "t-14",
+   "question": "What does assume breach mean for us?",
+   "answerable": true,
+   "source": "A:ready/considerations/landing-zone-security.md#4",
+   "key_facts": [
+    "practice pragmatic security behaviors to prevent attacks, limit damage and recover quickly"
+   ],
+   "reference_answer": "Practice pragmatic security behaviors to prevent attacks, limit damage and recover quickly."
+  },
+  {
+   "id": "t-15",
+   "question": "how do I see where a policy is assigned?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/migrate-azure-landing-zone-policies.md#2",
+   "key_facts": [
+    "with Azure Governance Visualizer, check the TenantSummary"
+   ],
+   "reference_answer": "With Azure Governance Visualizer, check the TenantSummary."
+  },
+  {
+   "id": "t-16",
+   "question": "where do domain controllers go?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#9",
+   "key_facts": [
+    "in a dedicated identity subscription in the Platform management group"
+   ],
+   "reference_answer": "In a dedicated identity subscription in the Platform management group."
+  },
+  {
+   "id": "t-17",
+   "question": "where should automation runbooks live?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#9",
+   "key_facts": [
+    "in a dedicated management subscription in the Platform management group"
+   ],
+   "reference_answer": "In a dedicated management subscription in the Platform management group."
+  },
+  {
+   "id": "t-18",
+   "question": "How many action groups do we need?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-monitor.md#2",
+   "key_facts": [
+    "at least one action group for each subscription"
+   ],
+   "reference_answer": "At least one action group for each subscription."
+  },
+  {
+   "id": "t-19",
+   "question": "what's the minimum for alert notifications?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-monitor.md#2",
+   "key_facts": [
+    "an email notification channel"
+   ],
+   "reference_answer": "An email notification channel."
+  },
+  {
+   "id": "t-20",
+   "question": "tools for platform automation?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/platform-automation-devops.md#2",
+   "key_facts": [
+    "Azure DevOps Services or GitHub"
+   ],
+   "reference_answer": "Azure DevOps Services or GitHub."
+  },
+  {
+   "id": "t-21",
+   "question": "we're an MSP with lots of similar tenants, how many canaries?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/canary.md#1",
+   "key_facts": [
+    "a single canary deployment might be enough because the deployments are the same"
+   ],
+   "reference_answer": "A single canary deployment might be enough because the deployments are the same."
+  },
+  {
+   "id": "t-22",
+   "question": "what does the terraform module deploy for identity?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#4",
+   "key_facts": [
+    "identity resources, which align with identity and access management"
+   ],
+   "reference_answer": "Identity resources, which align with identity and access management."
+  },
+  {
+   "id": "t-23",
+   "question": "where do we keep the tenant mapping table?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/automation.md#4",
+   "key_facts": [
+    "in services such as Azure Cosmos DB or Azure Table storage"
+   ],
+   "reference_answer": "In services such as Azure Cosmos DB or Azure Table storage."
+  },
+  {
+   "id": "t-24",
+   "question": "entra roles vs azure roles?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#4",
+   "key_facts": [
+    "Microsoft Entra ID roles control administrative privileges to tenant-wide services",
+    "Azure RBAC roles control administrative privileges to Azure resources"
+   ],
+   "reference_answer": "Microsoft Entra ID roles control administrative privileges to tenant-wide services. Azure RBAC roles control administrative privileges to Azure resources."
+  },
+  {
+   "id": "t-25",
+   "question": "Who can change role assignments?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#4",
+   "key_facts": [
+    "the Owner role",
+    "the User Access Administrator role"
+   ],
+   "reference_answer": "The Owner role. The User Access Administrator role."
+  },
+  {
+   "id": "t-26",
+   "question": "we're organised by region today, how do we move over?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/align-scenario-regional-org.md#2",
+   "key_facts": [
+    "deploy the Azure landing zone accelerator into the same tenant in parallel with the current environment"
+   ],
+   "reference_answer": "Deploy the Azure landing zone accelerator into the same tenant in parallel with the current environment."
+  },
+  {
+   "id": "t-27",
+   "question": "does advisor cost anything?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/monitoring-reporting.md#3",
+   "key_facts": [
+    "Azure Advisor is free"
+   ],
+   "reference_answer": "Azure Advisor is free."
+  },
+  {
+   "id": "t-28",
+   "question": "what kind of advice does advisor give?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/monitoring-reporting.md#3",
+   "key_facts": [
+    "reliability recommendations",
+    "security recommendations"
+   ],
+   "reference_answer": "Reliability recommendations. Security recommendations."
+  },
+  {
+   "id": "t-29",
+   "question": "planning over 1000 apps, anything to do early?",
+   "answerable": true,
+   "source": "A:ready/considerations/index.md#2",
+   "key_facts": [
+    "consider the operations, governance and security expansions early"
+   ],
+   "reference_answer": "Consider the operations, governance and security expansions early."
+  },
+  {
+   "id": "t-30",
+   "question": "how will I hear about features being retired?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/staying-current.md#1",
+   "key_facts": [
+    "Azure Service Health alerts"
+   ],
+   "reference_answer": "Azure Service Health alerts."
+  },
+  {
+   "id": "t-31",
+   "question": "What happens to a service with too many gaps?",
+   "answerable": true,
+   "source": "A:ready/control-mapping/security-control-mapping.md#6",
+   "key_facts": [
+    "it is placed on a blocklist and cannot be used until the gaps are closed"
+   ],
+   "reference_answer": "It is placed on a blocklist and cannot be used until the gaps are closed."
+  },
+  {
+   "id": "t-32",
+   "question": "do DINE policies deploy workloads?",
+   "answerable": true,
+   "source": "A:ready/enterprise-scale/dine-guidance.md#2",
+   "key_facts": [
+    "no workload resources are deployed by DINE policies, just supporting resources or settings"
+   ],
+   "reference_answer": "No workload resources are deployed by DINE policies, just supporting resources or settings."
+  },
+  {
+   "id": "t-33",
+   "question": "what if I only want one ML workspace?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/ai-machine-learning-resource-organization.md#3",
+   "key_facts": [
+    "with a single environment workspace deployment, Azure Machine Learning deploys to one environment"
+   ],
+   "reference_answer": "With a single environment workspace deployment, Azure Machine Learning deploys to one environment."
+  },
+  {
+   "id": "t-34",
+   "question": "What should we check on compliance before allowing a service?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/service-enablement-framework.md#5",
+   "key_facts": [
+    "whether the service is PCI, ISO or SOC compliant",
+    "the SLA for availability"
+   ],
+   "reference_answer": "Whether the service is PCI, ISO or SOC compliant. The SLA for availability."
+  },
+  {
+   "id": "t-35",
+   "question": "what limits a single hub?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/hub-spoke-network-topology.md#3",
+   "key_facts": [
+    "the hub is bound to a subscription that has limits, such as the maximum number of virtual network peerings"
+   ],
+   "reference_answer": "The hub is bound to a subscription that has limits, such as the maximum number of virtual network peerings."
+  },
+  {
+   "id": "t-36",
+   "question": "do policies pass down to resource groups?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/organize-resources.md#2",
+   "key_facts": [
+    "lower levels inherit settings from higher levels"
+   ],
+   "reference_answer": "Lower levels inherit settings from higher levels."
+  },
+  {
+   "id": "t-37",
+   "question": "how do I force everything into certain regions?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/organize-resources.md#2",
+   "key_facts": [
+    "apply a policy to the subscription that specifies the allowed regions"
+   ],
+   "reference_answer": "Apply a policy to the subscription that specifies the allowed regions."
+  },
+  {
+   "id": "t-38",
+   "question": "who runs shared stuff like SAP?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management.md#4",
+   "key_facts": [
+    "centralized operations teams"
+   ],
+   "reference_answer": "Centralized operations teams."
+  },
+  {
+   "id": "t-39",
+   "question": "can I remove a parameter from an initiative?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/update-custom-policies.md#4",
+   "key_facts": [
+    "initiative parameters cannot be deleted from a custom policy initiative"
+   ],
+   "reference_answer": "Initiative parameters cannot be deleted from a custom policy initiative."
+  },
+  {
+   "id": "t-40",
+   "question": "how can azure policy look inside a VM?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-operational-compliance.md#1",
+   "key_facts": [
+    "through the Azure Automanage Machine Configuration extension and client"
+   ],
+   "reference_answer": "Through the Azure Automanage Machine Configuration extension and client."
+  },
+  {
+   "id": "t-41",
+   "question": "who pays for a new subscription by default?",
+   "answerable": true,
+   "source": "A:ready/considerations/fundamental-concepts.md#3",
+   "key_facts": [
+    "the account administrator, the person whose email address was given when it was created"
+   ],
+   "reference_answer": "The account administrator, the person whose email address was given when it was created."
+  },
+  {
+   "id": "t-42",
+   "question": "What offer suits test workloads?",
+   "answerable": true,
+   "source": "A:ready/considerations/fundamental-concepts.md#3",
+   "key_facts": [
+    "Pay-As-You-Go Dev/Test"
+   ],
+   "reference_answer": "Pay-As-You-Go Dev/Test."
+  },
+  {
+   "id": "t-43",
+   "question": "can defender watch factory equipment?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-traffic-inspection.md#3",
+   "key_facts": [
+    "Microsoft Defender for IoT can connect to a mirror on a switch or a TAP for ICS or SCADA data"
+   ],
+   "reference_answer": "Microsoft Defender for IoT can connect to a mirror on a switch or a TAP for ICS or SCADA data."
+  },
+  {
+   "id": "t-44",
+   "question": "rbac or access policies for key vault?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/encryption-and-keys.md#2",
+   "key_facts": [
+    "Azure RBAC is the recommended authorization system for the Key Vault data plane"
+   ],
+   "reference_answer": "Azure RBAC is the recommended authorization system for the Key Vault data plane."
+  },
+  {
+   "id": "t-45",
+   "question": "how do we stop keys being lost for good?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/encryption-and-keys.md#2",
+   "key_facts": [
+    "enable the soft delete and purge policies on Key Vault"
+   ],
+   "reference_answer": "Enable the soft delete and purge policies on Key Vault."
+  },
+  {
+   "id": "t-46",
+   "question": "metrics or logs for quick alerts?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-workloads.md#1",
+   "key_facts": [
+    "Azure Monitor Metrics suits alerts and detecting issues quickly"
+   ],
+   "reference_answer": "Azure Monitor Metrics suits alerts and detecting issues quickly."
+  },
+  {
+   "id": "t-47",
+   "question": "already on azure, too late for management groups?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/brownfield-considerations.md#1",
+   "key_facts": [
+    "it is never too late, and management groups should be considered"
+   ],
+   "reference_answer": "It is never too late, and management groups should be considered."
+  },
+  {
+   "id": "t-48",
+   "question": "downside of an all-in-one toolchain?",
+   "answerable": true,
+   "source": "A:ready/considerations/devops-toolchain.md#1",
+   "key_facts": [
+    "it might not integrate with other third-party tools"
+   ],
+   "reference_answer": "It might not integrate with other third-party tools."
+  },
+  {
+   "id": "t-49",
+   "question": "who normally does cost management?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/manage-costs.md#0",
+   "key_facts": [
+    "finance, management and application teams"
+   ],
+   "reference_answer": "Finance, management and application teams."
+  },
+  {
+   "id": "t-50",
+   "question": "can one vnet span two subscriptions?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/traditional-azure-networking-topology.md#1",
+   "key_facts": [
+    "virtual networks cannot traverse subscription boundaries"
+   ],
+   "reference_answer": "Virtual networks cannot traverse subscription boundaries."
+  },
+  {
+   "id": "t-51",
+   "question": "preferred way to link vnets?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/traditional-azure-networking-topology.md#1",
+   "key_facts": [
+    "virtual network peering"
+   ],
+   "reference_answer": "Virtual network peering."
+  },
+  {
+   "id": "t-52",
+   "question": "what are spot VMs good for?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/governance.md#6",
+   "key_facts": [
+    "workloads that can handle interruptions, such as batch jobs or dev/test environments"
+   ],
+   "reference_answer": "Workloads that can handle interruptions, such as batch jobs or dev/test environments."
+  },
+  {
+   "id": "t-53",
+   "question": "which tag type covers confidentiality?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#6",
+   "key_facts": [
+    "classification"
+   ],
+   "reference_answer": "Classification."
+  },
+  {
+   "id": "t-54",
+   "question": "What do we do about people's own laptops?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/security-zero-trust.md#4",
+   "key_facts": [
+    "enforce data loss prevention and access control for personal devices in BYOD programs"
+   ],
+   "reference_answer": "Enforce data loss prevention and access control for personal devices in BYOD programs."
+  },
+  {
+   "id": "t-55",
+   "question": "same service principal for test and prod?",
+   "answerable": true,
+   "source": "A:ready/considerations/environments.md#2",
+   "key_facts": [
+    "use separate service principals for test and production"
+   ],
+   "reference_answer": "Use separate service principals for test and production."
+  },
+  {
+   "id": "t-56",
+   "question": "how do we preview an IaC change?",
+   "answerable": true,
+   "source": "A:ready/considerations/development-strategy-development-lifecycle.md#7",
+   "key_facts": [
+    "include IaC pre-deployment checks to preview whether a resource is created, modified or deleted"
+   ],
+   "reference_answer": "Include IaC pre-deployment checks to preview whether a resource is created, modified or deleted."
+  },
+  {
+   "id": "t-57",
+   "question": "what should we ask each app about disaster recovery?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-business-continuity-disaster-recovery.md#1",
+   "key_facts": [
+    "the RTO and RPO requirements for each workload"
+   ],
+   "reference_answer": "The RTO and RPO requirements for each workload."
+  },
+  {
+   "id": "t-58",
+   "question": "do online landing zones connect to on-prem over vpn?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/subscription-vending-product-lines.md#7",
+   "key_facts": [
+    "the online product line does not provide connectivity to on-premises through ExpressRoute or VPN"
+   ],
+   "reference_answer": "The online product line does not provide connectivity to on-premises through ExpressRoute or VPN."
+  },
+  {
+   "id": "t-59",
+   "question": "microsoft-hosted or own agents, which is less work?",
+   "answerable": true,
+   "source": "A:ready/considerations/security-considerations-overview.md#4",
+   "key_facts": [
+    "Microsoft-hosted agents need no upgrades or maintenance"
+   ],
+   "reference_answer": "Microsoft-hosted agents need no upgrades or maintenance."
+  },
+  {
+   "id": "t-60",
+   "question": "when are self-hosted agents better?",
+   "answerable": true,
+   "source": "A:ready/considerations/security-considerations-overview.md#4",
+   "key_facts": [
+    "when flexibility to implement security guardrails or control over hardware and installed tools is needed"
+   ],
+   "reference_answer": "When flexibility to implement security guardrails or control over hardware and installed tools is needed."
+  },
+  {
+   "id": "tx-01",
+   "question": "what's the weather in Berlin tomorrow?",
+   "answerable": false
+  },
+  {
+   "id": "tx-02",
+   "question": "how do I share my screen in Teams?",
+   "answerable": false
+  },
+  {
+   "id": "tx-03",
+   "question": "what does Azure Firewall Premium cost per hour?",
+   "answerable": false
+  },
+  {
+   "id": "tx-04",
+   "question": "who owns the connectivity subscription in our company?",
+   "answerable": false
+  },
+  {
+   "id": "tx-05",
+   "question": "docker command to remove all stopped containers",
+   "answerable": false
+  },
+  {
+   "id": "tx-06",
+   "question": "what's the admin password for the jump host?",
+   "answerable": false
+  },
+  {
+   "id": "tx-07",
+   "question": "how do I make sourdough bread?",
+   "answerable": false
+  },
+  {
+   "id": "tx-08",
+   "question": "How many tickets did the platform team close last week?",
+   "answerable": false
+  },
+  {
+   "id": "tx-09",
+   "question": "how do I rebase a branch in git?",
+   "answerable": false
+  },
+  {
+   "id": "tx-10",
+   "question": "what's the maximum size of a blob?",
+   "answerable": false
+  },
+  {
+   "id": "tx-11",
+   "question": "error SkuNotAvailable when creating a VM, how do I fix it?",
+   "answerable": false
+  },
+  {
+   "id": "tx-12",
+   "question": "write me a regex for email addresses",
+   "answerable": false
+  },
+  {
+   "id": "tx-13",
+   "question": "when does our Enterprise Agreement renew?",
+   "answerable": false
+  },
+  {
+   "id": "tx-14",
+   "question": "which monitor should I buy for coding?",
+   "answerable": false
+  },
+  {
+   "id": "tx-15",
+   "question": "how do I create an IAM role in AWS?",
+   "answerable": false
+  },
+  {
+   "id": "tx-16",
+   "question": "what's the throughput of an S1 service bus?",
+   "answerable": false
+  },
+  {
+   "id": "tx-17",
+   "question": "who wrote War and Peace?",
+   "answerable": false
+  },
+  {
+   "id": "tx-18",
+   "question": "bash script to rotate our storage keys",
+   "answerable": false
+  },
+  {
+   "id": "tx-19",
+   "question": "what address range did we give the Frankfurt spoke?",
+   "answerable": false
+  },
+  {
+   "id": "tx-20",
+   "question": "how long is the AZ-700 exam?",
+   "answerable": false
+  },
+  {
+   "id": "tx-21",
+   "question": "how do I pin a dashboard in the portal?",
+   "answerable": false
+  },
+  {
+   "id": "tx-22",
+   "question": "which SQL index type is best for range queries?",
+   "answerable": false
+  },
+  {
+   "id": "tx-23",
+   "question": "can you raise a support ticket for me?",
+   "answerable": false
+  },
+  {
+   "id": "tx-24",
+   "question": "how do I merge two excel files?",
+   "answerable": false
+  },
+  {
+   "id": "tx-25",
+   "question": "bicep error BCP035, what does it mean?",
+   "answerable": false
+  },
+  {
+   "id": "tx-26",
+   "question": "is our landing zone ISO 27001 certified yet?",
+   "answerable": false
+  },
+  {
+   "id": "tx-27",
+   "question": "what is the default timeout of an azure function?",
+   "answerable": false
+  },
+  {
+   "id": "tx-28",
+   "question": "did last night's policy deployment succeed?",
+   "answerable": false
+  },
+  {
+   "id": "tx-29",
+   "question": "how do I renew a let's encrypt certificate?",
+   "answerable": false
+  },
+  {
+   "id": "tx-30",
+   "question": "what's the discount in our reserved instance contract?",
+   "answerable": false
+  }
+ ]
+}

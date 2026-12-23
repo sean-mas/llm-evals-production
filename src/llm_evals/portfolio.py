@@ -60,14 +60,14 @@ def verified_semantic_score(facts, validation):
 def guarded_followup():
     path = ROOT / "reports/runs/m7-version-decision-guarded.json"
     if not path.exists():
-        return [], None
+        return []
     run = scenario.read(path.stem)
     if (
         run["adoption"] != "hold"
         or run["facts"]["all_answerable"]["after"] is None
         or "changed" not in run["claim_support"]
     ):
-        return [], None
+        return []
     coverage = run["facts"]
     audit = run["claim_support"]
     scope = audit["changed"]
@@ -83,7 +83,7 @@ def guarded_followup():
         )
     )
     lines = [
-        "## Follow-up · Keep the baseline",
+        "## Follow-up · New prompt for changed documents, rejected",
         "",
         (
             f"The guarded prompt was evaluated on the same {run['answers']} questions with fixed retrieval. "
@@ -127,20 +127,7 @@ def guarded_followup():
         "[Paired scorecard](../reports/runs/m7-version-decision-guarded.json)",
         "",
     ]
-    slide = (
-        "I rejected my own improvement",
-        "An uncertain gain, with losses elsewhere",
-        (
-            f"Changed-document coverage rose to {coverage['changed']['after']:.1%}. "
-            f"Standard coverage fell to {coverage['normal']['after']:.1%}. "
-            + (
-                f"Overall claim support fell from {audit['before']:.1%} to {audit['after']:.1%}."
-                if audit["after"] is not None
-                else f"Claim support on changed documents fell to {claim_after:.1%}."
-            )
-        ),
-    )
-    return lines, slide
+    return lines
 
 
 def reference_sensitivity(facts):
@@ -262,7 +249,8 @@ def build():
     stale_label = "answers cite outdated guidance" if kb else "questions retrieve outdated guidance"
     claims = audit["supported_claims_seen"] / audit["claims_seen"]
     facts_line = f"{semantic['phrase_coverage']:.1%} → {semantic_text}"
-    followup_lines, followup_slide = guarded_followup()
+    followup_lines = guarded_followup()
+    gap = story.refusal_gap()
     trust = story.grader_trust(weeks)
     attempts = story.scorer_attempts()
     predicted = story.predictions(weeks, observed["recall_at_5"])
@@ -351,6 +339,7 @@ def build():
             "agreement can be on harder material."
         ),
         "",
+        *story.fix_lines(),
         *followup_lines,
         *(reference_sensitivity(facts) if followup_lines and not pending else []),
         "## Evidence",
@@ -362,6 +351,7 @@ def build():
         *(["- [Untouched confirmation](../reports/runs/fact-v2-unseen.json)"] if confirmation else []),
         "- [Incident measurements](../reports/runs/m5-scenario.json)",
         "- [Meaning-based rescore after the document refresh](../reports/runs/m5-knowledge-facts.json)",
+        "- [Wrong-refusal fixes](../reports/runs/m8-refusal-decision.json)",
         "- [Fault drill](../reports/runs/m4-fault-drill.json)",
         "- [Evidently measurements](../reports/runs/m5-evidently.json)",
         "",
@@ -449,16 +439,52 @@ def build():
             "",
             table(("Change", "Measured", "Prediction"), [(a, c, d) for a, _, c, d in predicted]),
         ),
-        (*followup_slide, ""),
         (
-            "What this does and does not show",
-            "A release decision I can defend",
+            "My launch questions were too tidy",
+            f"Wrong refusals: {gap['launch'] / gap['launch_n']:.0%} there, {gap['casual'] / gap['casual_n']:.0%} on casual questions",
             (
-                "Traffic is simulated and the assistant has no real users. The grader check rests on "
-                f"{trust['n']} labels. Three reference answers I had approved turned out to be wrong, and removing "
-                "them did not change the decision to keep the original prompt."
+                "The assistant refused real questions because its search looked unsure. New questions, typed the way "
+                "busy people type, showed a far bigger problem than my launch check had."
             ),
+            bars(
+                [
+                    ("Launch questions", gap["launch"] / gap["launch_n"]),
+                    ("Casual questions", gap["casual"] / gap["casual_n"]),
+                ]
+            ),
+        ),
+        (
+            "I tried two fixes and shipped neither",
+            "My limit: one more off-topic answer",
             "",
+            table(
+                ("On unseen questions", "Real ones answered", "Off-topic answered", "Decision"),
+                [
+                    (
+                        r["name"],
+                        f"{r['before']} → {r['after']} of {r['n']}",
+                        f"{r['off']['before']} → {r['off']['after']} of {r['off']['n']}",
+                        r["decision"].capitalize(),
+                    )
+                    for r in story.fix_attempts()
+                ],
+            ),
+        ),
+        (
+            "What I can’t claim yet",
+            "",
+            "",
+            table(
+                ("Open point", "What would settle it"),
+                [
+                    ("It works for real users", "Live traffic. Mine is simulated."),
+                    (
+                        "The AI grader is reliable",
+                        f"More than {trust['owner_fails']} bad answers in my labels.",
+                    ),
+                    ("Wrong refusals are fixed", "A fix that passes on new questions."),
+                ],
+            ),
         ),
     ]
     cards = [

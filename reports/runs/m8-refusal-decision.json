@@ -1,0 +1,193 @@
+{
+ "rule": "docs/adlc/refusal-fix.md",
+ "looser_threshold": {
+  "sweep": [
+   {
+    "threshold": 0.0,
+    "answered": 38,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -1.0,
+    "answered": 38,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -2.0,
+    "answered": 40,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -3.0,
+    "answered": 41,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -4.0,
+    "answered": 41,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -5.0,
+    "answered": 41,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -6.0,
+    "answered": 41,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": -8.0,
+    "answered": 43,
+    "off_topic_answered": 1
+   },
+   {
+    "threshold": null,
+    "answered": 43,
+    "off_topic_answered": 2
+   }
+  ],
+  "chosen": {
+   "threshold": -8.0,
+   "answered": 43,
+   "off_topic_answered": 1
+  },
+  "unseen": {
+   "answered": {
+    "n": 60,
+    "before": 0.5666666666666667,
+    "after": 0.9333333333333333,
+    "change": 0.36666666666666664,
+    "interval95": [
+     0.25,
+     0.5
+    ],
+    "blocked": false
+   },
+   "coverage": {
+    "n": 60,
+    "before": 0.48333333333333334,
+    "after": 0.8333333333333334,
+    "change": 0.35,
+    "interval95": [
+     0.23333333333333334,
+     0.4666666666666667
+    ],
+    "blocked": false
+   },
+   "facts_ungraded": 0,
+   "claims_ungraded": 14,
+   "off_topic": {
+    "n": 30,
+    "before": 1,
+    "after": 5
+   },
+   "new_claims": {
+    "supported": 20,
+    "claims": 20
+   }
+  },
+  "checks": {
+   "fewer_wrong_refusals": true,
+   "more_facts_covered": true,
+   "off_topic_still_refused": false,
+   "new_answers_supported": null,
+   "launch_set_holds": null
+  },
+  "decision": "reject"
+ },
+ "second_look": {
+  "sweep": [
+   {
+    "threshold": 0.0,
+    "answered": 72,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -1.0,
+    "answered": 76,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -2.0,
+    "answered": 84,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -3.0,
+    "answered": 86,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -4.0,
+    "answered": 90,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -5.0,
+    "answered": 94,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -6.0,
+    "answered": 95,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": -8.0,
+    "answered": 100,
+    "off_topic_answered": 2
+   },
+   {
+    "threshold": null,
+    "answered": 102,
+    "off_topic_answered": 3
+   }
+  ],
+  "chosen": {
+   "threshold": null,
+   "answered": 102,
+   "off_topic_answered": 3
+  },
+  "unseen": {
+   "answered": {
+    "n": 60,
+    "before": 0.6666666666666666,
+    "after": 0.9833333333333333,
+    "change": 0.31666666666666665,
+    "interval95": [
+     0.2,
+     0.43333333333333335
+    ],
+    "blocked": false
+   },
+   "coverage": null,
+   "facts_ungraded": 59,
+   "claims_ungraded": 19,
+   "off_topic": {
+    "n": 38,
+    "before": 0,
+    "after": 6
+   },
+   "new_claims": {
+    "supported": 0,
+    "claims": 0
+   }
+  },
+  "checks": {
+   "fewer_wrong_refusals": true,
+   "more_facts_covered": null,
+   "off_topic_still_refused": false,
+   "new_answers_supported": null,
+   "launch_set_holds": null
+  },
+  "launch_answers": {
+   "real_stopped": 9,
+   "real_now_answered": 8,
+   "off_topic_stopped": 23,
+   "off_topic_now_answered": 0
+  },
+  "decision": "reject"
+ }
+}

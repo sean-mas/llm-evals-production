@@ -16,8 +16,9 @@ Open [the scorecard and incident notes](results.md). The original launch measure
 2. Run `uv run evals scoring-check` to verify frozen inputs.
 3. Run `uv run evals launch-decision`, `uv run evals fault-drill`, and `uv run evals scenario-replay`.
 4. Run `uv run evals version-compare report --guarded` to regenerate the final paired comparison and adoption decision.
-5. Run `uv run evals portfolio-report` and open the result write-up and presentation. It also rewrites the README results block and chart. To refresh the PDF, open `docs/presentation.html` in Chrome and print to PDF without headers and footers.
-6. For the traffic comparison, run `uv run --extra monitoring evals scenario-replay --evidently`. The generated HTML is local. The JSON is checked in.
+5. Run `uv run evals refusal-fix report` to rebuild both wrong-refusal decisions.
+6. Run `uv run evals portfolio-report` and open the result write-up and presentation. It also rewrites the README results block and chart. To refresh the PDF, open `docs/presentation.html` in Chrome and print to PDF without headers and footers.
+7. For the traffic comparison, run `uv run --extra monitoring evals scenario-replay --evidently`. The generated HTML is local. The JSON is checked in.
 
 The historical corpus is included in `data/docs/`. The original GitHub source returned 404 during the release review, so rebuilding the snapshots with `evals snapshot` requires a local clone containing the pinned commits and their Markdown blobs. Use the checked-in corpus for the replay and local assistant.
 

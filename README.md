@@ -13,6 +13,8 @@ How do you decide whether an AI assistant is good enough to release, and what do
 **Then the docs changed.** With old and new pages mixed, 67% of answers cited outdated guidance. Removing the old pages brought that to 0%, with 75% of required facts covered.
 
 **Can the AI grader be trusted?** I labelled 20 answers myself and compared. 90% agreement sounds good, but always saying “pass” would score 85%. What matters is that it let through 0 of the 3 bad answers. 3 is a small number, so I treat this as a minimum check.
+
+**Then I tried to fix a weakness, and my own test stopped me.** The assistant refused 8% of the answerable launch questions. On short, casual questions it refused 33%, so the launch set had hidden the problem. Two fixes answered far more real questions (34 → 56 and 40 → 59 of 60). Both also answered more off-topic ones (1 → 5 of 30 and 0 → 6 of 38). My rule, written before the runs, allowed one more. I shipped neither.
 <!-- results:end -->
 
 [Full results](docs/results.md) · [Slides](docs/presentation.pdf) · [Speaker notes](docs/presentation-notes.md) · [How to reproduce it](docs/runbook.md) · [Launch rules, written first](docs/adlc/gate.md)
@@ -23,7 +25,7 @@ How do you decide whether an AI assistant is good enough to release, and what do
 |---|---|
 | The phrase scorer missed correct paraphrases and blocked the launch check. | Validated a fact-by-fact scorer on separate examples and rescored the same saved answers. Both scorecards remain available. |
 | After a documentation refresh, the assistant cited superseded guidance. | Compared the same questions against mixed and current-only indexes. Removing old pages eliminated stale citations, and fact coverage stayed above the release floor. |
-| A guarded prompt recovered some facts on changed guidance but weakened other answers. | Kept the baseline after comparing both versions on the same questions, with retrieval held fixed. |
+| Two fixes for wrong refusals answered far more real questions, but also questions the assistant should refuse. | Shipped neither. The limit was [written and committed before the runs](docs/adlc/refusal-fix.md). |
 
 Start with [one scored answer and the release decision](docs/runbook.md#walk-through-one-answer), then open the [full scorecard](docs/results.md).
 
@@ -36,6 +38,7 @@ uv sync --locked
 uv run evals scoring-check
 uv run evals launch-decision
 uv run evals version-compare report --guarded
+uv run evals refusal-fix report
 uv run evals fault-drill
 uv run evals scenario-replay
 uv run evals portfolio-report
@@ -98,6 +101,7 @@ Inspired by a landing zone assistant I built at a previous job. This project use
 - Traffic is a replay with altered proportions. The 20 fault drills change one recorded value and confirm the matching check reacts, so they test wiring and say nothing about detection rates in production.
 - Human review covers a sample of the dataset and answer verdicts. Full claim-support and fact-coverage scores use a model grader. The small confirmation set gives limited evidence about errors in other domains.
 - A release review found errors in some changed-document references. The baseline decision held in a [sensitivity check](docs/results.md#reference-quality-audit) that excluded those cases from both versions.
+- The assistant still refuses too many short, casual questions. Two fixes were measured and rejected. The questions for that work were written by Claude and not reviewed by me.
 - Page recall can overstate useful evidence. Exact phrase coverage can miss equivalent answers. Model-based coverage can still misread scope or conflicting guidance.
 - The document-refresh check covers 30 questions, and the cheaper-model check covers 16 and uses exact wording only. Small slices show direction. They do not support strong claims about production reliability.
 - The two document snapshots are historical. Treat live Azure design decisions as a separate task using up-to-date guidance.

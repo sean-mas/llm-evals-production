@@ -39,15 +39,17 @@ jobs:
           git ls-files --error-unmatch -- docs/results.md docs/presentation.html reports/scoring-v1.json \
             reports/runs/m3-launch-decision.json reports/runs/m4-fault-drill.json \
             reports/runs/m5-scenario.json reports/runs/m7-version-decision-guarded.json \
-            README.md docs/images/coverage.svg
+            reports/runs/m8-refusal-decision.json README.md docs/images/coverage.svg
           uv run evals scoring-check
           uv run evals launch-decision
           uv run evals version-compare report --guarded
+          uv run evals refusal-fix report
           uv run evals fault-drill
           uv run evals portfolio-report
           git diff --exit-code -- README.md docs/images/coverage.svg docs/results.md docs/presentation.html reports/scoring-v1.json \
             reports/runs/m3-launch-decision.json reports/runs/m4-fault-drill.json \
-            reports/runs/m5-scenario.json reports/runs/m7-version-decision-guarded.json
+            reports/runs/m5-scenario.json reports/runs/m7-version-decision-guarded.json \
+            reports/runs/m8-refusal-decision.json
 
   compose:
     runs-on: ubuntu-latest
