@@ -1,0 +1,591 @@
+{
+ "purpose": "Practice set: choose the evidence threshold. Short, casually worded questions written by Claude from randomly drawn snapshot A passages that no launch question uses. Written before any search or model run on them. Not reviewed by the owner.",
+ "snapshot": "A",
+ "questions": [
+  {
+   "id": "p-01",
+   "question": "what can defender for cloud pull security data from?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/govern-org-compliance.md#3",
+   "key_facts": [
+    "it collects security data from various sources including firewalls and other partner solutions"
+   ],
+   "reference_answer": "It collects security data from various sources including firewalls and other partner solutions."
+  },
+  {
+   "id": "p-02",
+   "question": "Is Defender for Cloud free?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/govern-org-compliance.md#3",
+   "key_facts": [
+    "many security features such as security policy and recommendations are free",
+    "some advanced features are not free"
+   ],
+   "reference_answer": "Many security features such as security policy and recommendations are free. Some advanced features are not free."
+  },
+  {
+   "id": "p-03",
+   "question": "when should we pick virtual wan?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/define-an-azure-network-topology.md#1",
+   "key_facts": [
+    "when global connectivity is needed between virtual networks in several Azure regions and multiple on-premises locations",
+    "when more than 30 branch sites need native IPSec termination"
+   ],
+   "reference_answer": "When global connectivity is needed between virtual networks in several Azure regions and multiple on-premises locations. When more than 30 branch sites need native IPSec termination."
+  },
+  {
+   "id": "p-04",
+   "question": "GDAP or DAP for our partner?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#2",
+   "key_facts": [
+    "partners should use or migrate to granular delegated admin privileges (GDAP) instead of DAP"
+   ],
+   "reference_answer": "Partners should use or migrate to granular delegated admin privileges (GDAP) instead of DAP."
+  },
+  {
+   "id": "p-05",
+   "question": "does EPAC work with several tenants?",
+   "answerable": true,
+   "source": "A:ready/policy-management/enterprise-policy-as-code.md#3",
+   "key_facts": [
+    "multiple tenancies are supported"
+   ],
+   "reference_answer": "Multiple tenancies are supported."
+  },
+  {
+   "id": "p-06",
+   "question": "Should we extend our old on-prem domain or make a new one for cloud apps?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#3",
+   "key_facts": [
+    "consider creating a new domain with Domain Services instead of extending the on-premises domain"
+   ],
+   "reference_answer": "Consider creating a new domain with Domain Services instead of extending the on-premises domain."
+  },
+  {
+   "id": "p-07",
+   "question": "imperative vs declarative, what's the difference?",
+   "answerable": true,
+   "source": "A:ready/considerations/infrastructure-as-code.md#1",
+   "key_facts": [
+    "imperative means writing scripts that explicitly state the commands to run",
+    "declarative means defining the desired outcome and the tooling works out how to reach it"
+   ],
+   "reference_answer": "Imperative means writing scripts that explicitly state the commands to run. Declarative means defining the desired outcome and the tooling works out how to reach it."
+  },
+  {
+   "id": "p-08",
+   "question": "what storage redundancy can I use if my region has no pair?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/regions.md#18",
+   "key_facts": [
+    "LRS or ZRS can be used",
+    "GRS is not supported"
+   ],
+   "reference_answer": "LRS or ZRS can be used. GRS is not supported."
+  },
+  {
+   "id": "p-09",
+   "question": "can I put tags on classic resources?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/scale-subscriptions.md#2",
+   "key_facts": [
+    "tags cannot be applied to classic model resources"
+   ],
+   "reference_answer": "Tags cannot be applied to classic model resources."
+  },
+  {
+   "id": "p-10",
+   "question": "What do I do when a subscription is close to its limits?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/scale-subscriptions.md#2",
+   "key_facts": [
+    "create another subscription and put additional resources there"
+   ],
+   "reference_answer": "Create another subscription and put additional resources there."
+  },
+  {
+   "id": "p-11",
+   "question": "how many private DNS zones can a vnet auto-register with?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/dns-for-on-premises-and-azure-resources.md#0",
+   "key_facts": [
+    "one"
+   ],
+   "reference_answer": "One."
+  },
+  {
+   "id": "p-12",
+   "question": "our office and azure IP ranges overlap, can VPN gateway cope?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-ip-addressing.md#0",
+   "key_facts": [
+    "Azure VPN Gateway can connect overlapping sites through NAT"
+   ],
+   "reference_answer": "Azure VPN Gateway can connect overlapping sites through NAT."
+  },
+  {
+   "id": "p-13",
+   "question": "do I need downtime to add address space to a vnet?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-ip-addressing.md#0",
+   "key_facts": [
+    "adding address space does not need an outage if the network is already connected by peering"
+   ],
+   "reference_answer": "Adding address space does not need an outage if the network is already connected by peering."
+  },
+  {
+   "id": "p-14",
+   "question": "what should go in version control?",
+   "answerable": true,
+   "source": "A:ready/considerations/automation.md#2",
+   "key_facts": [
+    "infrastructure as code",
+    "policy as code"
+   ],
+   "reference_answer": "Infrastructure as code. Policy as code."
+  },
+  {
+   "id": "p-15",
+   "question": "what's the 4-eyes principle for?",
+   "answerable": true,
+   "source": "A:ready/considerations/automation.md#2",
+   "key_facts": [
+    "code changes are reviewed by the team before deployment to production"
+   ],
+   "reference_answer": "Code changes are reviewed by the team before deployment to production."
+  },
+  {
+   "id": "p-16",
+   "question": "who looks after the identity foundation?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access.md#1",
+   "key_facts": [
+    "the platform team is responsible for the foundation of identity and access management"
+   ],
+   "reference_answer": "The platform team is responsible for the foundation of identity and access management."
+  },
+  {
+   "id": "p-17",
+   "question": "what is the deployment location tab for?",
+   "answerable": true,
+   "source": "A:ready/enterprise-scale/faq.md#8",
+   "key_facts": [
+    "it determines where the deployment data or metadata is stored"
+   ],
+   "reference_answer": "It determines where the deployment data or metadata is stored."
+  },
+  {
+   "id": "p-18",
+   "question": "how long are Entra P1 reports kept?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/security.md#7",
+   "key_facts": [
+    "30 days"
+   ],
+   "reference_answer": "30 days."
+  },
+  {
+   "id": "p-19",
+   "question": "which tag shows who approves the spend?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-tagging.md#2",
+   "key_facts": [
+    "the approver name tag, Approver"
+   ],
+   "reference_answer": "The approver name tag, Approver."
+  },
+  {
+   "id": "p-20",
+   "question": "What scales up in the DMZ hub?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/perimeter-networks.md#1",
+   "key_facts": [
+    "the perimeter network to the internet",
+    "it uses multiple farms of web application firewalls and Azure Firewall instances"
+   ],
+   "reference_answer": "The perimeter network to the internet. It uses multiple farms of web application firewalls and Azure Firewall instances."
+  },
+  {
+   "id": "p-21",
+   "question": "can a global admin take over any subscription?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/overview.md#4",
+   "key_facts": [
+    "any Global Admin can assume control of any Azure subscription linked to the tenant"
+   ],
+   "reference_answer": "Any Global Admin can assume control of any Azure subscription linked to the tenant."
+  },
+  {
+   "id": "p-22",
+   "question": "we have three tenants, is one landing zone deployment enough?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/considerations-recommendations.md#2",
+   "key_facts": [
+    "landing zones must be deployed within each tenant individually"
+   ],
+   "reference_answer": "Landing zones must be deployed within each tenant individually."
+  },
+  {
+   "id": "p-23",
+   "question": "who handles compliance if we sell pure SaaS?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/landing-zone-multinational.md#2",
+   "key_facts": [
+    "the ISV is responsible for managing compliance on behalf of the customer"
+   ],
+   "reference_answer": "The ISV is responsible for managing compliance on behalf of the customer."
+  },
+  {
+   "id": "p-24",
+   "question": "Which three teams are involved in vending a subscription?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/subscription-vending.md#2",
+   "key_facts": [
+    "the Cloud Center of Excellence",
+    "the application teams",
+    "the platform team"
+   ],
+   "reference_answer": "The Cloud Center of Excellence. The application teams. The platform team."
+  },
+  {
+   "id": "p-25",
+   "question": "who sets the approval logic for new subscriptions?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/subscription-vending.md#2",
+   "key_facts": [
+    "the Cloud Center of Excellence (CCoE)"
+   ],
+   "reference_answer": "The Cloud Center of Excellence (CCoE)."
+  },
+  {
+   "id": "p-26",
+   "question": "how do we measure if our devops is getting better?",
+   "answerable": true,
+   "source": "A:ready/considerations/devops-principles-and-practices.md#1",
+   "key_facts": [
+    "establish metrics such as deployment frequency, mean time to apply a change, or time to restore a degraded service"
+   ],
+   "reference_answer": "Establish metrics such as deployment frequency, mean time to apply a change, or time to restore a degraded service."
+  },
+  {
+   "id": "p-27",
+   "question": "what do names and tags need to tell us?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/naming-and-tagging.md#2",
+   "key_facts": [
+    "the business side identifies the teams or owners responsible for resource costs",
+    "the operational side identifies the workload, application, environment or criticality"
+   ],
+   "reference_answer": "The business side identifies the teams or owners responsible for resource costs. The operational side identifies the workload, application, environment or criticality."
+  },
+  {
+   "id": "p-28",
+   "question": "groups or individual users for access?",
+   "answerable": true,
+   "source": "A:ready/considerations/roles.md#0",
+   "key_facts": [
+    "use groups rather than individual users"
+   ],
+   "reference_answer": "Use groups rather than individual users."
+  },
+  {
+   "id": "p-29",
+   "question": "why bother with naming standards?",
+   "answerable": true,
+   "source": "A:ready/considerations/landing-zone-governance.md#1",
+   "key_facts": [
+    "consistent naming and tagging is foundational data for governance practices"
+   ],
+   "reference_answer": "Consistent naming and tagging is foundational data for governance practices."
+  },
+  {
+   "id": "p-30",
+   "question": "does virtual wan need route tables set up by hand?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/virtual-wan-network-topology.md#1",
+   "key_facts": [
+    "user-defined routes do not need to be managed manually to enable global transit connectivity"
+   ],
+   "reference_answer": "User-defined routes do not need to be managed manually to enable global transit connectivity."
+  },
+  {
+   "id": "p-31",
+   "question": "what access does the ops team need to track costs?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/track-costs.md#7",
+   "key_facts": [
+    "Cost Management Contributor access"
+   ],
+   "reference_answer": "Cost Management Contributor access."
+  },
+  {
+   "id": "p-32",
+   "question": "what logs should we turn on for sandboxes?",
+   "answerable": true,
+   "source": "A:ready/considerations/sandbox-environments.md#3",
+   "key_facts": [
+    "at least the administrative and security log categories"
+   ],
+   "reference_answer": "At least the administrative and security log categories."
+  },
+  {
+   "id": "p-33",
+   "question": "abbreviation for app insights?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-abbreviations.md#8",
+   "key_facts": [
+    "appi"
+   ],
+   "reference_answer": "Appi."
+  },
+  {
+   "id": "p-34",
+   "question": "short name for a log analytics workspace",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-abbreviations.md#8",
+   "key_facts": [
+    "log"
+   ],
+   "reference_answer": "Log."
+  },
+  {
+   "id": "p-35",
+   "question": "Where does the ExpressRoute circuit for Oracle go?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/connectivity-to-other-providers-oci.md#1",
+   "key_facts": [
+    "in the connectivity subscription"
+   ],
+   "reference_answer": "In the connectivity subscription."
+  },
+  {
+   "id": "p-36",
+   "question": "do vnet injected services still use public IPs?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/connectivity-to-azure-paas-services.md#1",
+   "key_facts": [
+    "they still perform management plane operations using service-specific public IP addresses"
+   ],
+   "reference_answer": "They still perform management plane operations using service-specific public IP addresses."
+  },
+  {
+   "id": "p-37",
+   "question": "one tenant or two for testing?",
+   "answerable": true,
+   "source": "A:ready/enterprise-scale/testing-approach.md#5",
+   "key_facts": [
+    "a single Microsoft Entra tenant is best practice for most"
+   ],
+   "reference_answer": "A single Microsoft Entra tenant is best practice for most."
+  },
+  {
+   "id": "p-38",
+   "question": "how do I log traffic between landing zones on vwan?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-landing-zone-network-segmentation.md#1",
+   "key_facts": [
+    "route traffic across landing zones via Azure Firewall"
+   ],
+   "reference_answer": "Route traffic across landing zones via Azure Firewall."
+  },
+  {
+   "id": "p-39",
+   "question": "Why have an intermediate root group?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/resource-org-management-groups.md#5",
+   "key_facts": [
+    "so the organization does not have to use the root group",
+    "existing subscriptions can be moved into the hierarchy"
+   ],
+   "reference_answer": "So the organization does not have to use the root group. Existing subscriptions can be moved into the hierarchy."
+  },
+  {
+   "id": "p-40",
+   "question": "where do prototypes belong?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-application-environments.md#2",
+   "key_facts": [
+    "in the sandbox environment or Sandbox management group"
+   ],
+   "reference_answer": "In the sandbox environment or Sandbox management group."
+  },
+  {
+   "id": "p-41",
+   "question": "what does x-as-a-service mean between teams?",
+   "answerable": true,
+   "source": "A:ready/considerations/devops-teams-topologies.md#7",
+   "key_facts": [
+    "teams consume or provide something with minimum collaboration, like a third-party vendor"
+   ],
+   "reference_answer": "Teams consume or provide something with minimum collaboration, like a third-party vendor."
+  },
+  {
+   "id": "p-42",
+   "question": "What are the risks with private endpoints and other tenants?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#1",
+   "key_facts": [
+    "a rogue administrator can create private endpoints that link to services in another tenant or outside the customer environment"
+   ],
+   "reference_answer": "A rogue administrator can create private endpoints that link to services in another tenant or outside the customer environment."
+  },
+  {
+   "id": "p-43",
+   "question": "does lighthouse eligible access need a P2 licence?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/lighthouse.md#2",
+   "key_facts": [
+    "Microsoft Entra ID P2 licensing is required"
+   ],
+   "reference_answer": "Microsoft Entra ID P2 licensing is required."
+  },
+  {
+   "id": "p-44",
+   "question": "what's a network group?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/azure-virtual-network-manager.md#2",
+   "key_facts": [
+    "a set of virtual networks selected manually or through conditional statements"
+   ],
+   "reference_answer": "A set of virtual networks selected manually or through conditional statements."
+  },
+  {
+   "id": "p-45",
+   "question": "we're brand new to azure, where do we start?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/landing-zone-journey.md#2",
+   "key_facts": [
+    "start with the Azure landing zone conceptual architecture"
+   ],
+   "reference_answer": "Start with the Azure landing zone conceptual architecture."
+  },
+  {
+   "id": "px-01",
+   "question": "what's a good lunch spot near the office?",
+   "answerable": false
+  },
+  {
+   "id": "px-02",
+   "question": "how do I reset my outlook password?",
+   "answerable": false
+  },
+  {
+   "id": "px-03",
+   "question": "How much does an ExpressRoute circuit cost per month?",
+   "answerable": false
+  },
+  {
+   "id": "px-04",
+   "question": "who in our team approved the hub firewall change?",
+   "answerable": false
+  },
+  {
+   "id": "px-05",
+   "question": "kubectl command to restart a deployment",
+   "answerable": false
+  },
+  {
+   "id": "px-06",
+   "question": "what is our VPN gateway's public IP?",
+   "answerable": false
+  },
+  {
+   "id": "px-07",
+   "question": "how long does it take to train for a 10k?",
+   "answerable": false
+  },
+  {
+   "id": "px-08",
+   "question": "Which of our subscriptions is over budget this month?",
+   "answerable": false
+  },
+  {
+   "id": "px-09",
+   "question": "how do I undo my last git commit?",
+   "answerable": false
+  },
+  {
+   "id": "px-10",
+   "question": "what's the storage limit of a free OneDrive account?",
+   "answerable": false
+  },
+  {
+   "id": "px-11",
+   "question": "error AuthorizationFailed when I run az group create, what now?",
+   "answerable": false
+  },
+  {
+   "id": "px-12",
+   "question": "how do I write a KQL query for failed logins?",
+   "answerable": false
+  },
+  {
+   "id": "px-13",
+   "question": "when is our next change freeze?",
+   "answerable": false
+  },
+  {
+   "id": "px-14",
+   "question": "best laptop for a developer?",
+   "answerable": false
+  },
+  {
+   "id": "px-15",
+   "question": "how do I set up an S3 bucket policy?",
+   "answerable": false
+  },
+  {
+   "id": "px-16",
+   "question": "What IOPS do I get with a P30 disk?",
+   "answerable": false
+  },
+  {
+   "id": "px-17",
+   "question": "who won the last world cup?",
+   "answerable": false
+  },
+  {
+   "id": "px-18",
+   "question": "python script to list all my VMs",
+   "answerable": false
+  },
+  {
+   "id": "px-19",
+   "question": "how many vCPUs does our prod AKS cluster have?",
+   "answerable": false
+  },
+  {
+   "id": "px-20",
+   "question": "what is the pass mark for AZ-104?",
+   "answerable": false
+  },
+  {
+   "id": "px-21",
+   "question": "how do I turn on dark mode in the portal?",
+   "answerable": false
+  },
+  {
+   "id": "px-22",
+   "question": "which cosmos db consistency level is fastest?",
+   "answerable": false
+  },
+  {
+   "id": "px-23",
+   "question": "can you book me a meeting with the platform team?",
+   "answerable": false
+  },
+  {
+   "id": "px-24",
+   "question": "how do I convert a word file to pdf?",
+   "answerable": false
+  },
+  {
+   "id": "px-25",
+   "question": "terraform error: state lock could not be acquired",
+   "answerable": false
+  }
+ ]
+}
