@@ -392,7 +392,7 @@ def version_compare(step: str, guarded: bool) -> None:
 
 
 @main.command("refusal-fix")
-@click.argument("step", type=click.Choice(["practice", "test", "launch", "report"]))
+@click.argument("step", type=click.Choice(["practice", "test", "second_tune", "fresh", "launch", "report"]))
 def refusal_fix(step: str) -> None:
     """Tune the evidence threshold on practice questions, then prove it on unseen and launch questions."""
     from llm_evals import refusal_fix as fix

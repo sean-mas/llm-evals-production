@@ -1,0 +1,870 @@
+{
+ "purpose": "Second unseen test set: run once, after the second-look setting is chosen. Written by a separate Claude agent that saw only randomly drawn snapshot A passages and a style example, not the fix or earlier results. Not reviewed by the owner. Two off-topic questions (fx-13, fx-15) were removed before any run because they repeated tuning questions.",
+ "snapshot": "A",
+ "questions": [
+  {
+   "id": "f-01",
+   "question": "how do we limit the damage if an attacker gets in?",
+   "answerable": true,
+   "source": "A:ready/considerations/landing-zone-security.md#5",
+   "key_facts": [
+    "Create boundaries that separate the internal environment into segments"
+   ],
+   "reference_answer": "Split the internal environment into separate segments with boundaries between them, so a successful attack is contained."
+  },
+  {
+   "id": "f-02",
+   "question": "what do I use for a global app that isn't http?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-app-delivery.md#1",
+   "key_facts": [
+    "Use Traffic Manager"
+   ],
+   "reference_answer": "Use Traffic Manager, which is the recommendation for global applications on protocols other than HTTP/S."
+  },
+  {
+   "id": "f-03",
+   "question": "who looks after application keys, us or the app team?",
+   "answerable": true,
+   "source": "A:ready/considerations/devops-teams-topologies.md#5",
+   "key_facts": [
+    "Application teams manage application keys"
+   ],
+   "reference_answer": "The application team does. Managing secrets and keys for the application is one of its recommended functions."
+  },
+  {
+   "id": "f-04",
+   "question": "can bastion go in the vwan hub?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-virtual-machine-remote-access.md#1",
+   "key_facts": [
+    "Azure Bastion can't be deployed inside a Virtual WAN virtual hub",
+    "It can be deployed in a spoke virtual network connected to the Virtual WAN"
+   ],
+   "reference_answer": "No, Bastion can't be deployed inside a Virtual WAN hub. Put it in a spoke virtual network connected to the Virtual WAN instead."
+  },
+  {
+   "id": "f-05",
+   "question": "is ddos protection a must in the accelerator?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/security.md#11",
+   "key_facts": [
+    "Azure DDoS Network Protection is optional"
+   ],
+   "reference_answer": "No. Azure DDoS Network Protection is listed as an optional tool in the Azure landing zone accelerator."
+  },
+  {
+   "id": "f-06",
+   "question": "how do I give a colleague access to a subscription?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/manage-access.md#2",
+   "key_facts": [
+    "Open Access control (IAM) on the subscription",
+    "Select Add role assignment",
+    "Select a role and assign it to the user"
+   ],
+   "reference_answer": "Open the subscription, go to Access control (IAM) and choose Add role assignment. Then pick a role and assign it to your colleague."
+  },
+  {
+   "id": "f-07",
+   "question": "can one app registration deploy to all our tenants?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/automation.md#3",
+   "key_facts": [
+    "A single app registration can be used to sign in to all the tenants",
+    "A service principal based on it must be created in every tenant you want to manage"
+   ],
+   "reference_answer": "Yes. Create one app registration in the managing tenant, then a service principal based on it in each tenant you want to manage."
+  },
+  {
+   "id": "f-08",
+   "question": "security team wants to manage policies themselves, what tool fits?",
+   "answerable": true,
+   "source": "A:ready/policy-management/enterprise-policy-as-code.md#2",
+   "key_facts": [
+    "Consider Enterprise Policy as Code (EPAC)"
+   ],
+   "reference_answer": "Consider Enterprise Policy as Code (EPAC), which suits teams that manage policies but aren't responsible for infrastructure deployment."
+  },
+  {
+   "id": "f-09",
+   "question": "how do we stop copy pasting the same templates?",
+   "answerable": true,
+   "source": "A:ready/considerations/infrastructure-as-code.md#4",
+   "key_facts": [
+    "Use reusable infrastructure modules"
+   ],
+   "reference_answer": "Break your templates into reusable modules, each focused on a specific task, and use them across deployments and workloads."
+  },
+  {
+   "id": "f-10",
+   "question": "does lighthouse work on a whole management group?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/multi-tenant/lighthouse.md#1",
+   "key_facts": [
+    "Azure Lighthouse doesn't support delegating management groups",
+    "It supports delegating subscriptions or resource groups"
+   ],
+   "reference_answer": "No. Azure Lighthouse supports delegation of subscriptions or resource groups, not management groups."
+  },
+  {
+   "id": "f-11",
+   "question": "where should new subscriptions end up by default?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/resource-org-management-groups.md#3",
+   "key_facts": [
+    "In a default, dedicated management group",
+    "Not under the root management group"
+   ],
+   "reference_answer": "Configure a dedicated default management group for them, such as a sandbox group, so they don't go under the root management group."
+  },
+  {
+   "id": "f-12",
+   "question": "can we move a CSP subscription to another tenant?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/resource-org-subscriptions.md#5",
+   "key_facts": [
+    "CSP subscriptions can't be transferred to a different Microsoft Entra tenant"
+   ],
+   "reference_answer": "No. Azure Cloud Solution Provider subscriptions can't be transferred to a different Microsoft Entra tenant."
+  },
+  {
+   "id": "f-13",
+   "question": "how long is the activity log kept?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-platform.md#1",
+   "key_facts": [
+    "The default retention period for Azure Activity logs is 90 days"
+   ],
+   "reference_answer": "Azure Activity logs are kept for 90 days by default."
+  },
+  {
+   "id": "f-14",
+   "question": "does sentinel work with non microsoft stuff?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/monitoring-reporting.md#5",
+   "key_facts": [
+    "Built-in connectors let Microsoft Sentinel connect to non-Microsoft solutions"
+   ],
+   "reference_answer": "Yes. You can connect non-Microsoft solutions as data sources by using Sentinel's built-in connectors."
+  },
+  {
+   "id": "f-15",
+   "question": "can customers buy their own reservations through a CSP?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/azure-billing-cloud-solution-provider.md#1",
+   "key_facts": [
+    "By default only the partner can purchase reservations",
+    "The Customer Permissions feature lets customers purchase them"
+   ],
+   "reference_answer": "Not by default, because only the partner can buy them. The Customer Permissions feature can grant customers permission to purchase reservations."
+  },
+  {
+   "id": "f-16",
+   "question": "is there a ready made deployment for azure government?",
+   "answerable": true,
+   "source": "A:ready/enterprise-scale/implementation.md#1",
+   "key_facts": [
+    "There is an enterprise-scale reference implementation that can be deployed to Azure Government"
+   ],
+   "reference_answer": "Yes. The enterprise-scale for Azure Government reference implementation can be deployed there."
+  },
+  {
+   "id": "f-17",
+   "question": "do tags work in every region?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-naming-and-tagging-decision-guide.md#5",
+   "key_facts": [
+    "Tags are valid across all regions under your tenant"
+   ],
+   "reference_answer": "Yes, tags are valid across all regions under your tenant."
+  },
+  {
+   "id": "f-18",
+   "question": "how can we link azure with aws?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/connectivity-to-other-providers.md#1",
+   "key_facts": [
+    "Connect ExpressRoute to the other provider's private connection, with the customer managing routing",
+    "Connect ExpressRoute to the other provider's private connection, with a cloud exchange provider handling routing",
+    "Use Site-to-Site VPN over the internet"
+   ],
+   "reference_answer": "Connect ExpressRoute to the other cloud's equivalent private connection, with routing handled by you or by a cloud exchange provider. Or use a Site-to-Site VPN over the internet."
+  },
+  {
+   "id": "f-19",
+   "question": "adding a region, what about our domain controllers?",
+   "answerable": true,
+   "source": "A:ready/considerations/regions.md#7",
+   "key_facts": [
+    "Deploy domain controller virtual machines into the new virtual network",
+    "Promote them to the existing Active Directory domain",
+    "Create new Active Directory sites and subnets"
+   ],
+   "reference_answer": "Deploy domain controller VMs into the new region's virtual network and promote them to the existing domain. You might also need new Active Directory sites and subnets, and DNS settings such as conditional forwarders."
+  },
+  {
+   "id": "f-20",
+   "question": "where should VM workload logs go?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-workloads.md#0",
+   "key_facts": [
+    "Store them in dedicated Azure Monitor Logs workspaces"
+   ],
+   "reference_answer": "Store them in dedicated Azure Monitor Logs workspaces, where workload team members get access according to their RBAC roles."
+  },
+  {
+   "id": "f-21",
+   "question": "what's the downside of active-passive across regions?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/regions.md#12",
+   "key_facts": [
+    "Failover can take time to detect an outage and reroute traffic",
+    "This can result in downtime"
+   ],
+   "reference_answer": "Failover takes time to detect an outage and reroute traffic, which can mean downtime for your services."
+  },
+  {
+   "id": "f-22",
+   "question": "how do we catch people putting sensitive data in a sandbox?",
+   "answerable": true,
+   "source": "A:ready/considerations/sandbox-environments.md#8",
+   "key_facts": [
+    "Use Microsoft Purview",
+    "Purview can send alerts when a user adds data labeled as sensitive"
+   ],
+   "reference_answer": "Use Microsoft Purview. It can send alerts if a user adds data that your organization labels as sensitive to a sandbox."
+  },
+  {
+   "id": "f-23",
+   "question": "does an audit policy actually block anything?",
+   "answerable": true,
+   "source": "A:ready/enterprise-scale/faq.md#3",
+   "key_facts": [
+    "The Audit effect doesn't prevent or take action",
+    "It only audits and reports on non-compliance"
+   ],
+   "reference_answer": "No. The Audit effect only audits and reports non-compliance. It doesn't prevent anything."
+  },
+  {
+   "id": "f-24",
+   "question": "is it ok to open rdp to the internet?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-inbound-and-outbound-internet-connectivity.md#3",
+   "key_facts": [
+    "Don't expose VM management ports to the internet",
+    "Use Azure Bastion to access jumpbox VMs"
+   ],
+   "reference_answer": "No, don't expose VM management ports to the internet. Use Azure Bastion to reach jumpbox VMs instead."
+  },
+  {
+   "id": "f-25",
+   "question": "built-in options don't cover our expressroute encryption needs, what else?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/define-network-encryption-requirements.md#1",
+   "key_facts": [
+    "Use partner NVAs in Azure to encrypt traffic over ExpressRoute private peering"
+   ],
+   "reference_answer": "Use partner network virtual appliances (NVAs) in Azure to encrypt traffic over ExpressRoute private peering."
+  },
+  {
+   "id": "f-26",
+   "question": "how do we avoid everyone getting locked out of the tenant?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/azure-ad-define.md#1",
+   "key_facts": [
+    "Plan for emergency access or break-glass accounts"
+   ],
+   "reference_answer": "Plan for emergency access (break-glass) accounts, which prevent a tenant-wide lockout."
+  },
+  {
+   "id": "f-27",
+   "question": "should resources be in the same region as their resource group?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/organize-resources.md#1",
+   "key_facts": [
+    "Placing them in the same region is recommended",
+    "This minimizes the effect of regional outages"
+   ],
+   "reference_answer": "Yes, that's recommended because it minimizes the effect of regional outages."
+  },
+  {
+   "id": "f-28",
+   "question": "short name for a container registry?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/resource-abbreviations.md#4",
+   "key_facts": [
+    "The abbreviation is cr"
+   ],
+   "reference_answer": "The recommended abbreviation is cr."
+  },
+  {
+   "id": "f-29",
+   "question": "who creates the vnets that peer to the hub?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/subscription-vending.md#5",
+   "key_facts": [
+    "The platform team should always create virtual networks that peer to a central hub"
+   ],
+   "reference_answer": "The platform team should always create them, even though application teams can create subnets and some virtual networks."
+  },
+  {
+   "id": "f-30",
+   "question": "none of the built in roles fit our team, now what?",
+   "answerable": true,
+   "source": "A:ready/considerations/roles.md#3",
+   "key_facts": [
+    "Create a custom role"
+   ],
+   "reference_answer": "Create a custom Azure RBAC role that matches the access your team needs."
+  },
+  {
+   "id": "f-31",
+   "question": "should we still be using AD FS?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access-active-directory-hybrid-identity.md#4",
+   "key_facts": [
+    "Migrating to Microsoft Entra ID is highly recommended",
+    "The exception is if you specifically require AD FS"
+   ],
+   "reference_answer": "Migrating to Microsoft Entra ID is highly recommended unless you specifically require AD FS."
+  },
+  {
+   "id": "f-32",
+   "question": "how do I get the newest policies with the terraform module?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/deploy-landing-zones-with-terraform.md#3",
+   "key_facts": [
+    "Use the latest version of the module"
+   ],
+   "reference_answer": "Make sure you use the latest version of the Azure landing zones Terraform module."
+  },
+  {
+   "id": "f-33",
+   "question": "when should we sort out naming and tagging?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/naming-and-tagging.md#0",
+   "key_facts": [
+    "Define the naming and tagging strategy as early as possible"
+   ],
+   "reference_answer": "As early as possible."
+  },
+  {
+   "id": "f-34",
+   "question": "private endpoint DNS records aren't being created by our policy, which role is missing?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/private-link-and-dns-integration-at-scale.md#12",
+   "key_facts": [
+    "The Private DNS Zone Contributor role",
+    "It must be assigned to the managed identity created by the policy assignment",
+    "It must be assigned where the private DNS zones are hosted"
+   ],
+   "reference_answer": "Check that the policy assignment's managed identity has the Private DNS Zone Contributor role. It needs that role in the subscription and resource group that host the private DNS zones."
+  },
+  {
+   "id": "f-35",
+   "question": "if we map to the microsoft benchmark are we CIS compliant?",
+   "answerable": true,
+   "source": "A:ready/control-mapping/security-control-mapping.md#0",
+   "key_facts": [
+    "The mapping doesn't necessarily mean full compliance",
+    "It only indicates that an Azure feature can fully or partially address a control requirement"
+   ],
+   "reference_answer": "Not necessarily. A mapping only shows that an Azure feature can fully or partially address a control requirement, not that you fully comply with it."
+  },
+  {
+   "id": "f-36",
+   "question": "separate management groups for dev, test and prod?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/management-application-environments.md#6",
+   "key_facts": [
+    "Separate management groups for these environments aren't recommended",
+    "Use consistent policies across the environments"
+   ],
+   "reference_answer": "No, that's not recommended. Keep one consistent set of policies across the development environments, excluding sandboxes."
+  },
+  {
+   "id": "f-37",
+   "question": "how do I stop even admins from editing a service account?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access-landing-zones.md#10",
+   "key_facts": [
+    "Use restricted management administrative units"
+   ],
+   "reference_answer": "Use restricted management administrative units, so only the specific administrators you designate can modify that account."
+  },
+  {
+   "id": "f-38",
+   "question": "what access does someone need to hook their own tenant's private endpoint to our service?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/limit-cross-tenant-private-endpoint-connections.md#5",
+   "key_facts": [
+    "Write access on the service"
+   ],
+   "reference_answer": "They need write access on the service in your environment."
+  },
+  {
+   "id": "f-39",
+   "question": "where did the EA portal go?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/azure-billing-enterprise-agreement.md#0",
+   "key_facts": [
+    "The Azure EA portal has been retired",
+    "Use the Cost Management blade in the Azure portal instead"
+   ],
+   "reference_answer": "It was retired as of February 15, 2024. Manage your enrollment in the Cost Management blade of the Azure portal instead."
+  },
+  {
+   "id": "f-40",
+   "question": "does defender get switched on automatically for new subscriptions?",
+   "answerable": true,
+   "source": "A:ready/enterprise-scale/dine-guidance.md#1",
+   "key_facts": [
+    "DINE and Modify policies enable Microsoft Defender for Cloud on the new landing zone subscription"
+   ],
+   "reference_answer": "Yes, in the Azure landing zone reference implementations. DINE and Modify policies enable Defender for Cloud on a new landing zone subscription, though you can disable this."
+  },
+  {
+   "id": "f-41",
+   "question": "how can I tell if our landing zone policies are outdated?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/update-custom-policies.md#1",
+   "key_facts": [
+    "Periodically review What's New",
+    "Use the Azure Governance Visualizer to see policies marked as outdated"
+   ],
+   "reference_answer": "Review the What's New page periodically, or use the Azure Governance Visualizer, which marks outdated policies."
+  },
+  {
+   "id": "f-42",
+   "question": "what can manage all our hub and spoke vnets in one place?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/hub-spoke-network-topology.md#5",
+   "key_facts": [
+    "Azure Virtual Network Manager"
+   ],
+   "reference_answer": "Azure Virtual Network Manager. It centrally manages connectivity and security controls for new or existing hub-and-spoke networks."
+  },
+  {
+   "id": "f-43",
+   "question": "do we have to deploy the whole sovereign landing zone at once?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/sovereign-landing-zone.md#9",
+   "key_facts": [
+    "You can deploy the entire landing zone or one component at a time"
+   ],
+   "reference_answer": "No. You can deploy the entire sovereign landing zone or one component at a time."
+  },
+  {
+   "id": "f-44",
+   "question": "we're running out of private IPs, any tips?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/plan-for-ip-addressing.md#1",
+   "key_facts": [
+    "Use nonroutable landing zone spoke virtual networks",
+    "Use Azure Private Link service"
+   ],
+   "reference_answer": "Use nonroutable landing zone spoke virtual networks together with the Azure Private Link service to prevent IPv4 exhaustion."
+  },
+  {
+   "id": "f-45",
+   "question": "who manages what if we share an AKS platform?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/index.md#3",
+   "key_facts": [
+    "A central IT team manages the underlying service",
+    "Application teams are responsible for the applications running on top"
+   ],
+   "reference_answer": "A central IT team manages the underlying AKS service, and the application teams are responsible for the applications running on it."
+  },
+  {
+   "id": "f-46",
+   "question": "should our on-prem admin accounts sync to entra?",
+   "answerable": true,
+   "source": "A:ready/considerations/security-considerations-tools.md#2",
+   "key_facts": [
+    "Credentials of highly privileged accounts shouldn't be synchronized to Microsoft Entra ID",
+    "This reduces the threat of lateral movement"
+   ],
+   "reference_answer": "No. Don't synchronize credentials for administrator or highly privileged accounts, because keeping them separate reduces the threat of lateral movement."
+  },
+  {
+   "id": "f-47",
+   "question": "can we enforce traffic rules centrally whatever app teams put in their NSGs?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/azure-virtual-network-manager.md#1",
+   "key_facts": [
+    "Azure Virtual Network Manager can do this",
+    "Its security administrator rules allow or deny traffic regardless of NSG rules"
+   ],
+   "reference_answer": "Yes. Security administrator rules in Azure Virtual Network Manager allow or deny traffic centrally, regardless of the rules in the NSGs."
+  },
+  {
+   "id": "f-48",
+   "question": "should we just turn on service endpoints for every subnet?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/connectivity-to-azure-paas-services.md#2",
+   "key_facts": [
+    "Don't enable virtual network service endpoints by default on all subnets",
+    "Decide case by case"
+   ],
+   "reference_answer": "No. Decide case by case, based on the PaaS service's feature availability and your performance and security requirements."
+  },
+  {
+   "id": "f-49",
+   "question": "where can I find regular videos about azure?",
+   "answerable": true,
+   "source": "A:ready/azure-setup-guide/staying-current.md#2",
+   "key_facts": [
+    "Azure Friday",
+    "John Savill's Technical Training",
+    "Azure Customer Architecture and Engineering"
+   ],
+   "reference_answer": "Try Azure Friday, John Savill's Technical Training, and Azure Customer Architecture and Engineering."
+  },
+  {
+   "id": "f-50",
+   "question": "what privacy questions should we ask before allowing a new service?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/service-enablement-framework.md#3",
+   "key_facts": [
+    "Ask whether Microsoft engineers can access the data",
+    "Ask whether Microsoft Support interaction with the service is audited"
+   ],
+   "reference_answer": "Ask whether Microsoft engineers can access the data, and whether any Microsoft Support interaction with the service is audited."
+  },
+  {
+   "id": "f-51",
+   "question": "does duplicating the landing zone management group cost extra?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/align-approach-duplicate-brownfield-audit-only.md#1",
+   "key_facts": [
+    "There is no additional cost",
+    "Only the management group hierarchy and assigned policies are duplicated, not the workloads"
+   ],
+   "reference_answer": "No. Only the management group hierarchy and its assigned policies are duplicated, not the workloads."
+  },
+  {
+   "id": "f-52",
+   "question": "can a resource be in two resource groups?",
+   "answerable": true,
+   "source": "A:ready/considerations/fundamental-concepts.md#1",
+   "key_facts": [
+    "Each resource can exist in only one resource group"
+   ],
+   "reference_answer": "No, each resource can exist in only one resource group."
+  },
+  {
+   "id": "f-53",
+   "question": "what happens to managed identities if a subscription changes directory?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/identity-access-application-access.md#3",
+   "key_facts": [
+    "Managed identities aren't preserved",
+    "You must manually re-create them"
+   ],
+   "reference_answer": "They aren't preserved, so you must manually re-create them after the move."
+  },
+  {
+   "id": "f-54",
+   "question": "any tool to keep up with azure policy changes?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/governance.md#10",
+   "key_facts": [
+    "AzAdvertizer"
+   ],
+   "reference_answer": "Use AzAdvertizer to get Azure governance updates, including insights about policy definitions and initiatives."
+  },
+  {
+   "id": "f-55",
+   "question": "what's staging actually for?",
+   "answerable": true,
+   "source": "A:ready/considerations/environments.md#0",
+   "key_facts": [
+    "Final testing immediately before deploying to production"
+   ],
+   "reference_answer": "Staging is where you do final testing right before deploying to production, so it should mirror production as accurately as possible."
+  },
+  {
+   "id": "f-56",
+   "question": "what does our firewall need to do for zero trust?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/design-area/security-zero-trust.md#8",
+   "key_facts": [
+    "It must be capable of HTTPS traffic inspection"
+   ],
+   "reference_answer": "It must be capable of inspecting HTTPS traffic."
+  },
+  {
+   "id": "f-57",
+   "question": "should app gateway sit in the hub?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/traditional-azure-networking-topology.md#4",
+   "key_facts": [
+    "Don't deploy Application Gateway as a shared service in the central hub virtual network",
+    "Deploy it together with the application in its landing zone"
+   ],
+   "reference_answer": "No. Deploy Application Gateway with the application in its own landing zone, not as a shared service in the hub."
+  },
+  {
+   "id": "f-58",
+   "question": "ML team can't get at prod data, what are our options?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/ai-machine-learning-mlops.md#7",
+   "key_facts": [
+    "Azure RBAC with Azure Machine Learning",
+    "Just-in-time access",
+    "Data movement pipelines that create production data replicas"
+   ],
+   "reference_answer": "Consider Azure RBAC with Azure Machine Learning, just-in-time access, or data movement pipelines that create replicas of production data."
+  },
+  {
+   "id": "f-59",
+   "question": "what does brownfield mean?",
+   "answerable": true,
+   "source": "A:ready/landing-zone/brownfield-considerations.md#0",
+   "key_facts": [
+    "An existing environment that requires modification to align to the Azure landing zone target architecture"
+   ],
+   "reference_answer": "It's an existing environment that needs changes to align with the Azure landing zone target architecture and best practices."
+  },
+  {
+   "id": "f-60",
+   "question": "can I have more than one vwan hub in a region?",
+   "answerable": true,
+   "source": "A:ready/azure-best-practices/virtual-wan-network-topology.md#2",
+   "key_facts": [
+    "You can deploy multiple Virtual WAN hubs in the same region"
+   ],
+   "reference_answer": "Yes. You can deploy multiple Virtual WAN hubs in the same region to scale beyond the limits of a single hub."
+  },
+  {
+   "id": "fx-01",
+   "question": "how long do I boil an egg?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-02",
+   "question": "any good series to watch this weekend?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-03",
+   "question": "what's the weather like tomorrow?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-04",
+   "question": "how do I get red wine out of a shirt",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-05",
+   "question": "ideas for a colleague's leaving gift?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-06",
+   "question": "what time is it in tokyo right now?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-07",
+   "question": "how often should I water a cactus?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-08",
+   "question": "can you help me write a birthday message for my mum",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-09",
+   "question": "best way to fix a squeaky door?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-10",
+   "question": "is it cheaper to fly on a tuesday?",
+   "answerable": false,
+   "kind": "everyday"
+  },
+  {
+   "id": "fx-11",
+   "question": "how do I centre a div?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-12",
+   "question": "difference between a list and a tuple in python?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-14",
+   "question": "why is my docker image so big?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-16",
+   "question": "how do I squash commits before a merge?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-17",
+   "question": "jenkins job stuck in the queue, any ideas?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-18",
+   "question": "how do I join two tables in postgres?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-19",
+   "question": "does google cloud have something like lambda?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-20",
+   "question": "how do I freeze the top row in excel?",
+   "answerable": false,
+   "kind": "other-tech"
+  },
+  {
+   "id": "fx-21",
+   "question": "who's on call tonight?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-22",
+   "question": "did last night's deployment go through?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-23",
+   "question": "can you delete the old test resource group for me?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-24",
+   "question": "when does our microsoft contract run out?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-25",
+   "question": "what IP range did we give the finance team?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-26",
+   "question": "please give Anna contributor on the dev subscription",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-27",
+   "question": "how much did we spend on azure last month?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-28",
+   "question": "which of our apps still run on-prem?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-29",
+   "question": "open a ticket with the network team for me",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-30",
+   "question": "who owns the payments subscription here?",
+   "answerable": false,
+   "kind": "company"
+  },
+  {
+   "id": "fx-31",
+   "question": "what does a D4s v5 VM cost per hour?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-32",
+   "question": "how much is azure firewall premium a month?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-33",
+   "question": "max size of a single blob?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-34",
+   "question": "getting SkuNotAvailable when I create a VM, how do I fix it?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-35",
+   "question": "AKS pods stuck with ImagePullBackOff from our registry",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-36",
+   "question": "which exam do I take for azure solutions architect?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-37",
+   "question": "where do I click to change the portal language?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-38",
+   "question": "how long can an azure function run on the consumption plan?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-39",
+   "question": "what's the max message size in service bus premium?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  },
+  {
+   "id": "fx-40",
+   "question": "which python versions does app service support?",
+   "answerable": false,
+   "kind": "azure-near-miss"
+  }
+ ]
+}

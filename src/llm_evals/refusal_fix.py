@@ -10,7 +10,7 @@ import json
 from llm_evals import baseline, fact_eval, scenario, scoring, system_config
 from llm_evals.config import DATA, ROOT
 
-FIXTURES = {name: DATA / f"dev/refusal-{name}.json" for name in ("practice", "test")}
+FIXTURES = {name: DATA / f"dev/refusal-{name}.json" for name in ("practice", "test", "fresh")}
 OFF = -1000.0
 OPTIONS = (0.0, -1.0, -2.0, -3.0, -4.0, -5.0, -6.0, -8.0, OFF)
 REPORT = baseline.RUNS / "m8-refusal-decision.json"
@@ -32,7 +32,7 @@ def config():
     return system_config.load({"name": "v1-threshold-off", "gate": {"min_score": OFF}})
 
 
-def answer_fixture(name):
+def answer_fixture(name, cfg=None):
     from qdrant_client import QdrantClient
 
     from llm_evals.assistant import Assistant
@@ -40,7 +40,7 @@ def answer_fixture(name):
 
     if name == "test" and "chosen" not in read(run_path("practice")):
         raise ValueError("Choose the threshold on the practice set first")
-    cfg = config()
+    cfg = cfg or config()
     enc = Encoders.load(cfg["embedder"]["model"], cfg["reranker"]["model"])
     app = Assistant(cfg, Index(cfg, enc, QdrantClient(":memory:")))
     run = {"fixture_sha256": fact_eval.sha(FIXTURES[name]), "config": cfg, "rows": []}
@@ -89,8 +89,8 @@ def practice():
     return {"sweep": run["sweep"], "chosen": run["chosen"]}
 
 
-def threshold():
-    chosen = read(run_path("practice"))["chosen"]["threshold"]
+def threshold(path=None):
+    chosen = read(path or run_path("practice"))["chosen"]["threshold"]
     return OFF if chosen is None else chosen
 
 
@@ -136,9 +136,8 @@ def grade_claims(cases, answers):
     return out
 
 
-def grade(run, cases, path):
-    """Facts for every deliverable answer, claims for the answers only the new threshold lets through."""
-    t = threshold()
+def grade(run, cases, path, t):
+    """Facts for every deliverable answer, claims for the answers only the new setting lets through."""
     rows = {r["id"]: r for r in run["rows"]}
     answers = {k: r["answer"] for k, r in rows.items()}
     todo = [c for c in cases if c["answerable"] and delivered(rows[c["id"]], t)]
@@ -149,39 +148,17 @@ def grade(run, cases, path):
             r["codes"], r["reasons"] = facts[r["id"]]["codes"], facts[r["id"]]["reasons"]
         if r["id"] in claims:
             r["claims"] = claims[r["id"]]["claims"]
+    run["graded"] = True
     baseline.write(path, run)
 
 
 def test():
-    grade(answer_fixture("test"), questions("test"), run_path("test"))
-    return report()
-
-
-def launch():
-    """Answer only the launch questions the old threshold stopped. All other answers are unchanged."""
-    from llm_evals.assistant import Assistant
-
-    cfg, t = config(), threshold()
-    old = scenario.read("m3-launch")
-    search = {r["id"]: r for r in read(baseline.SEARCH)["rows"]}
-    app = Assistant(cfg, baseline.RecordedIndex(search))
-    run = {
-        "evaluation": scoring.verify(),
-        "launch_sha256": fact_eval.sha(baseline.RUNS / "m3-launch.json"),
-        "config": cfg,
-        "rows": [],
-    }
-    cases = {c["id"]: c for c in scoring.cases()}
-    for r in old["rows"]:
-        gate = r["answer"]["retrieval"]["gate"]["top_score"]
-        if r["answer"]["reason"] != "gate: weak evidence" or gate < t:
-            continue
-        c = cases[r["id"]]
-        answer = app.ask(c["question"]).to_dict()
-        run["rows"].append({"id": c["id"], "answerable": c["answerable"], "answer": answer})
-        baseline.write(run_path("launch"), run)
-        print("launch", c["id"], round(gate, 2), answer["status"], flush=True)
-    grade(run, [cases[r["id"]] for r in run["rows"]], run_path("launch"))
+    """Attempt 1 on its unseen questions. Saved answers are reused, so only grading can resume."""
+    path = run_path("test")
+    run = read(path) if path.exists() else {}
+    if len(run.get("rows", [])) != len(questions("test")):
+        run = answer_fixture("test")
+    grade(run, questions("test"), path, threshold())
     return report()
 
 
@@ -194,16 +171,16 @@ def support(rows):
     return {"supported": sum(c["supported"] for c in claims), "claims": len(claims)}
 
 
-def test_result():
-    t = threshold()
-    run, cases = read(run_path("test")), {q["id"]: q for q in questions("test")}
-    if run["fixture_sha256"] != fact_eval.sha(FIXTURES["test"]) or {r["id"] for r in run["rows"]} != set(
-        cases
-    ):
-        raise ValueError("Test answers must cover the committed questions")
+def unseen_result(name, t):
+    run, cases = read(run_path(name)), {q["id"]: q for q in questions(name)}
+    if run["fixture_sha256"] != fact_eval.sha(FIXTURES[name]) or {r["id"] for r in run["rows"]} != set(cases):
+        raise ValueError("Answers must cover the committed questions")
     ans = [r for r in run["rows"] if r["answerable"]]
     off = [r for r in run["rows"] if not r["answerable"]]
-    side = lambda fn: [{r["id"]: float(fn(r, x)) for r in ans} for x in (0.0, t)]
+
+    def side(fn):
+        return [{r["id"]: float(fn(r, x)) for r in ans} for x in (0.0, t)]
+
     return {
         "answered": scenario.paired_gate(*side(delivered), floor=0.0),
         "coverage": scenario.paired_gate(
@@ -219,7 +196,7 @@ def test_result():
 
 
 def launch_result():
-    t = threshold()
+    t = threshold(SECOND_TUNE)
     cases = {c["id"]: c for c in scoring.cases()}
     old = {r["id"]: r for r in scenario.read("m3-launch")["rows"]}
     before = {
@@ -230,7 +207,10 @@ def launch_result():
         raise ValueError("Launch retest belongs to a different baseline")
     new = {r["id"]: r for r in run["rows"]}
     after = {k: score(new[k], cases[k]["key_facts"], t) if k in new else v for k, v in before.items()}
-    status = lambda k: new[k]["answer"]["status"] if k in new else old[k]["answer"]["status"]
+
+    def answered(k):
+        return (new[k] if k in new else old[k])["answer"]["status"] == "answered"
+
     off = [k for k, c in cases.items() if not c["answerable"]]
     base = scenario.read("m3-launch-judge")["summary"]
     added = support(run["rows"])
@@ -239,12 +219,12 @@ def launch_result():
         "wrong_refusals": {
             "n": len(before),
             "before": sum(old[k]["answer"]["status"] != "answered" for k in before),
-            "after": sum(status(k) != "answered" for k in before),
+            "after": sum(not answered(k) for k in before),
         },
         "off_topic": {
             "n": len(off),
             "before": sum(old[k]["answer"]["status"] == "answered" for k in off),
-            "after": sum(status(k) == "answered" for k in off),
+            "after": sum(answered(k) for k in off),
         },
         "claims": {
             "supported": base["supported_claims"] + added["supported"],
@@ -254,33 +234,125 @@ def launch_result():
     }
 
 
-def verdict(test, launch):
-    rate = lambda c: c["supported"] / c["claims"] if c["claims"] else 0.0
-    refused = lambda o: 1 - o["after"] / o["n"]
-    checks = {
-        "fewer_wrong_refusals": test["answered"]["interval95"][0] > 0,
-        "more_facts_covered": test["coverage"]["interval95"][0] > 0,
-        "off_topic_still_refused": test["off_topic"]["after"] <= test["off_topic"]["before"] + 1
-        and refused(test["off_topic"]) >= 0.80,
-        "new_answers_supported": rate(test["new_claims"]) >= 0.85,
-        "launch_set_holds": launch["coverage"]["change"] >= 0
-        and refused(launch["off_topic"]) >= 0.80
-        and rate(launch["claims"]) >= 0.85,
+def rate(claims):
+    return claims["supported"] / claims["claims"] if claims["claims"] else 0.0
+
+
+def refused(off):
+    return 1 - off["after"] / off["n"]
+
+
+def unseen_checks(r):
+    return {
+        "fewer_wrong_refusals": r["answered"]["interval95"][0] > 0,
+        "more_facts_covered": r["coverage"]["interval95"][0] > 0,
+        "off_topic_still_refused": r["off_topic"]["after"] <= r["off_topic"]["before"] + 1
+        and refused(r["off_topic"]) >= 0.80,
+        "new_answers_supported": rate(r["new_claims"]) >= 0.85,
     }
-    return checks
+
+
+def launch_holds(r):
+    return r["coverage"]["change"] >= 0 and refused(r["off_topic"]) >= 0.80 and rate(r["claims"]) >= 0.85
 
 
 def report():
-    result = {"rule": "docs/adlc/refusal-fix.md", "practice": read(run_path("practice"))["sweep"]}
-    result["chosen"] = read(run_path("practice"))["chosen"]
-    if choose(sweep(read(run_path("practice"))["rows"])) != result["chosen"]:
-        raise ValueError("The chosen threshold does not follow from the practice answers")
-    if run_path("test").exists():
-        result["test"] = test_result()
-    if run_path("launch").exists():
-        result["launch"] = launch_result()
-    if {"test", "launch"} <= result.keys():
-        result["checks"] = verdict(result["test"], result["launch"])
-        result["decision"] = "adopt" if all(result["checks"].values()) else "keep 0"
+    """Rebuild both decisions from saved answers and grades. Needs no model."""
+    result = {"rule": "docs/adlc/refusal-fix.md"}
+    for key, tuning, name in (
+        ("looser_threshold", run_path("practice"), "test"),
+        ("second_look", SECOND_TUNE, "fresh"),
+    ):
+        if not tuning.exists():
+            continue
+        tuned = read(tuning)
+        if choose(sweep(tuned["rows"])) != tuned["chosen"]:
+            raise ValueError("The chosen setting does not follow from the tuning answers")
+        part = result[key] = {"sweep": tuned["sweep"], "chosen": tuned["chosen"]}
+        if run_path(name).exists() and read(run_path(name)).get("graded"):
+            part["unseen"] = unseen_result(name, threshold(tuning))
+            part["checks"] = unseen_checks(part["unseen"])
+            if (
+                key == "second_look"
+                and run_path("launch").exists()
+                and read(run_path("launch")).get("graded")
+            ):
+                part["launch"] = launch_result()
+                part["checks"]["launch_set_holds"] = launch_holds(part["launch"])
+            passed = all(part["checks"].values())
+            complete = "launch_set_holds" in part["checks"]
+            part["decision"] = "reject" if not passed else "adopt" if complete else "launch check missing"
     baseline.write(REPORT, result)
     return result
+
+
+# Attempt 2: strong evidence keeps the production prompt, weak evidence gets a second look.
+
+SECOND_TUNE = baseline.RUNS / "m8-second-look-tuning.json"
+
+
+def second_config(floor):
+    look = {"min_score": floor, "prompt": "answer_v3"}
+    return system_config.load({"name": "v2-second-look", "gate": {"second_look": look}})
+
+
+def second_tune():
+    """Re-ask only the weak questions of both used sets. The retrieved sources are replayed."""
+    from llm_evals.assistant import Assistant
+
+    cfg = second_config(OFF)
+    run = {"config": cfg, "prompt_sha256": fact_eval.sha(ROOT / "prompts/answer_v3.md"), "rows": []}
+    for name in ("practice", "test"):
+        old = read(run_path(name))["rows"]
+        hits = {r["id"]: r["answer"]["retrieval"] for r in old}
+        app = Assistant(cfg, baseline.RecordedIndex(hits, questions(name)))
+        for r in old:
+            answer = r["answer"]
+            if answer["retrieval"]["gate"]["top_score"] < 0:
+                answer = app.ask(answer["question"]).to_dict()
+                print(name, r["id"], r["answer"]["status"], "->", answer["status"], flush=True)
+            run["rows"].append({"id": r["id"], "answerable": r["answerable"], "answer": answer})
+            baseline.write(SECOND_TUNE, run)
+    run["sweep"] = sweep(run["rows"])
+    run["chosen"] = choose(run["sweep"])
+    baseline.write(SECOND_TUNE, run)
+    return {"sweep": run["sweep"], "chosen": run["chosen"]}
+
+
+def fresh():
+    """Attempt 2 on questions nobody tuned on. The questions come from an independent author."""
+    path = run_path("fresh")
+    cfg = second_config(threshold(SECOND_TUNE))
+    run = read(path) if path.exists() else {}
+    if len(run.get("rows", [])) != len(questions("fresh")):
+        run = answer_fixture("fresh", cfg)
+    grade(run, questions("fresh"), path, threshold(SECOND_TUNE))
+    return report()
+
+
+def launch():
+    """Re-ask only the launch questions the threshold stopped. All other answers cannot change."""
+    from llm_evals.assistant import Assistant
+
+    t = threshold(SECOND_TUNE)
+    cfg = second_config(t)
+    search = {r["id"]: r for r in read(baseline.SEARCH)["rows"]}
+    app = Assistant(cfg, baseline.RecordedIndex(search))
+    run = {
+        "evaluation": scoring.verify(),
+        "launch_sha256": fact_eval.sha(baseline.RUNS / "m3-launch.json"),
+        "config": cfg,
+        "rows": [],
+    }
+    cases = {c["id"]: c for c in scoring.cases()}
+    for r in scenario.read("m3-launch")["rows"]:
+        gate = r["answer"]["retrieval"]["gate"]["top_score"]
+        if r["answer"]["reason"] != "gate: weak evidence" or gate < t:
+            continue
+        c = cases[r["id"]]
+        answer = app.ask(c["question"]).to_dict()
+        run["rows"].append({"id": c["id"], "answerable": c["answerable"], "answer": answer})
+        baseline.write(run_path("launch"), run)
+        print("launch", c["id"], round(gate, 2), answer["status"], flush=True)
+    grade(run, [cases[r["id"]] for r in run["rows"]], run_path("launch"), t)
+    return report()

@@ -35,3 +35,23 @@ All of these must hold for the chosen threshold compared with 0.
 5. Launch set: fact coverage does not fall, at least 80% of off-topic questions are refused, and claim support stays at 85% or more.
 
 If any check fails, the threshold stays at 0 and the result is published anyway.
+
+---
+
+# Attempt 1 result: rejected
+
+Check 3 failed on the unseen test. The looser threshold answered more real questions, but it also answered 5 of 30 off-topic questions instead of 1. The rule allowed one more. The threshold stays at 0, and the launch set was not run. Numbers: `reports/runs/m8-refusal-decision.json`.
+
+What it taught us: the score cannot separate a casual question from a question the docs do not cover. The prompt has to do that.
+
+# Attempt 2: a second look, rule written before its test
+
+Status: committed before any search or model run on the fresh questions.
+
+**The change.** Questions with strong evidence keep the same prompt and answer. Questions with weak evidence, refused outright today, are sent to the model with a stricter prompt ([answer_v3.md](../../prompts/answer_v3.md)). It must first decide whether the sources answer the question at all. Only questions refused today can change.
+
+**Tuning.** The practice set and the first test set are both used up, so both are now tuning data. The same selection rule picks the lowest score that still gets a second look.
+
+**Proof.** [60 answerable and 38 off-topic questions](../../data/dev/refusal-fresh.json), written by a separate Claude agent that saw only documentation passages, not this fix. Two of its 40 off-topic questions repeated tuning questions and were removed before any run. Run once.
+
+**Passing.** The same five checks as attempt 1, unchanged, with the fresh set in place of the unseen test. If any fails, the assistant stays as it is and the result is published anyway. There is no third attempt on these questions.

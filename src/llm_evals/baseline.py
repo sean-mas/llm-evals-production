@@ -94,11 +94,11 @@ def label_ids():
 class RecordedIndex:
     """Feed the same ordered chunks to the production assistant without rerunning retrieval."""
 
-    def __init__(self, rows):
+    def __init__(self, rows, cases=None):
         from llm_evals.chunking import chunk_snapshot
 
         self.chunks = {c.id: c for c in chunk_snapshot("A")}
-        self.rows = {r["question"]: rows[r["id"]] for r in scoring.cases()}
+        self.rows = {r["question"]: rows[r["id"]] for r in cases or scoring.cases()}
 
     def search(self, query):
         from llm_evals.retrieval import Hit, SearchResult

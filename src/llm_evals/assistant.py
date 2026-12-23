@@ -108,20 +108,27 @@ class Assistant:
             top = hits[0].rerank_score if hits and hits[0].rerank_score is not None else None
             threshold = cfg["gate"]["min_score"]
             retrieval["gate"] = {"top_score": top, "threshold": threshold}
-            if not hits or (top is not None and top < threshold):
+            prompt_version = cfg["prompt"]["version"]
+            weak = top is not None and top < threshold
+            # Optional second look: weak evidence gets a stricter prompt instead of an instant refusal.
+            second = cfg["gate"].get("second_look")
+            if weak and second and top >= second["min_score"]:
+                weak, prompt_version = False, second["prompt"]
+                retrieval["gate"]["second_look"] = prompt_version
+            if not hits or weak:
                 answer = Answer(
                     question, "abstained", NO_ANSWER, "gate: weak evidence", sources, [], retrieval
                 )
             else:
                 gen = cfg["generator"]
-                prompt = render_prompt(cfg["prompt"]["version"], question, hits)
+                prompt = render_prompt(prompt_version, question, hits)
                 with self.tracer.observe(
                     "generate",
                     as_type="generation",
                     model=gen["model"],
                     input=prompt,
                     model_parameters={"temperature": gen["temperature"], "max_tokens": gen["max_tokens"]},
-                    metadata={"prompt_version": cfg["prompt"]["version"]},
+                    metadata={"prompt_version": prompt_version},
                 ) as obs:
                     reply = generate(gen, prompt)
                     obs.update(
