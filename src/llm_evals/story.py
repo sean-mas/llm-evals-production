@@ -13,6 +13,16 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 LAUNCH_BAR, RELEASE_FLOOR = 0.70, 0.65
 
 
+# How the project is meant to be read. Shared by the slides and checked against the README.
+PROCESS = (
+    ("Break the system into parts", "Search, decide, answer, each with its own check"),
+    ("Set the minimums first", "Pass marks written down before any run"),
+    ("Test the tests", "Scorer and AI grader checked before I trust them"),
+    ("Change something, measure again", "Five simulated changes after launch"),
+    ("Decide by the rule", "Two fixes rejected, although they answered more real questions"),
+)
+
+
 def kappa(pairs):
     """Cohen's kappa: agreement left over after removing what chance alone would give."""
     n = len(pairs)

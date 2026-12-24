@@ -195,3 +195,7 @@ The launch run refused 12 of 150 answerable questions. New casually worded quest
 The rule and questions were committed before any run. Attempt 1 loosened the evidence threshold to -8, chosen on 70 practice questions. On 90 unseen questions it raised answered real questions from 34 to 56 of 60 and off-topic answers from 1 to 5 of 30. Attempt 2 kept the threshold and gave weak evidence a second look with a stricter prompt. On 98 fresh questions, answered real questions rose from 40 to 59 of 60 and off-topic answers from 0 to 6 of 38. The limit was one more. Both were rejected and production is unchanged.
 
 Surprise: on the launch set the second look answered 8 of 9 stopped questions with no extra off-topic answer. That set alone would have hidden the side effect. The grader quota ran out, so the second look has no fact or claim scores. See the [rule](refusal-fix.md) and the [decision record](../../reports/runs/m8-refusal-decision.json).
+
+## 2026-12-24 · Purpose stated up front
+
+The slides and README now open with what the project is for: showing the evaluation process, with the assistant as the example. The owner decided to stop the wrong-refusal work after two rejected fixes.

@@ -36,3 +36,8 @@ def test_readme_and_chart_match_the_recorded_runs():
     block = story.readme_block(groups, story.grader_trust(weeks), weeks, story.scorer_attempts())
     assert "\n".join(block) in story.README.read_text()
     assert story.CHART.read_text() == story.chart(groups)
+
+
+def test_readme_explains_the_same_process_as_the_slides():
+    readme = story.README.read_text()
+    assert all(f"| **{step}** | {example} |" in readme for step, example in story.PROCESS)
