@@ -370,6 +370,12 @@ def build():
             "",
         ),
         (
+            "What this project is for",
+            "To show how I evaluate an AI system",
+            "The assistant is the example. The process is the point, including where the results were bad.",
+            table(("Step", "In this project"), story.PROCESS),
+        ),
+        (
             "Test each part, so a failure has an address",
             "Search → decide → answer → check",
             "",
